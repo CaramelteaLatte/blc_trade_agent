@@ -23,6 +23,8 @@
       for unavailable live data. Use get_volatility_study for the historical large-swap
       and next-hour volatility research case. Its fitted historical baselines are
       exploratory, not a validated live forecast or trading-return backtest.
+      Use get_research_questions for amount concentration, signed flows, descriptive
+      return correlations and the three additional volatility hypothesis tests.
 - insert:
     - id: research-progress
       name: './progress-bridge.mjs'

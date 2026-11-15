@@ -27,7 +27,7 @@ class Memory:
                         break
         return {"status": "ok", "project": {"pool": POOL, "timezone": "UTC", "definitions": DEFINITIONS,
                  "historical_snapshot_limitations": LIMITATIONS,
-                 "research_tool": "get_volatility_study recomputes the historical pilot; it is not a live directional forecast or a trading-return backtest.",
+                 "research_tool": "get_volatility_study recomputes the original pilot; get_research_questions computes expanded concentration/flow descriptions and three new volatility tests. Both are exploratory; neither is a live directional forecast or a trading-return backtest.",
                  "live_tools": "get_live_metrics / get_live_day_metrics query RPC on demand. Report cutoff, finality and coverage from the new result."}, "notes": notes,
                 "memory_policy": "Prior notes are leads, not current evidence. Re-query tools for factual claims. Interpretations are unreviewed."}
 

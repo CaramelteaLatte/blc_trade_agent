@@ -30,6 +30,7 @@ def main() -> int:
     commands.add_parser("evaluate", help="Run the fixed offline tool cases (no model API)")
     study = commands.add_parser("research", help="Run the historical large-swap / next-hour volatility study without an LLM")
     study.add_argument("--plot", action="store_true", help="Also export PNG/SVG figures (requirements-research.txt)")
+    commands.add_parser("questions", help="Run seven expanded historical research questions without an LLM or RPC")
     live = commands.add_parser("live", help="Collect fresh pool data via RPC without calling a model")
     window = live.add_mutually_exclusive_group()
     window.add_argument("--minutes", type=int, default=60, help="Look back 1–1440 minutes from chain head")
@@ -77,6 +78,15 @@ def main() -> int:
                               "test_groups": result["test_groups"], "prediction_scores": result["prediction_scores"],
                               "uncertainty": result["uncertainty"]}, ensure_ascii=False, indent=2))
             print(f"\nResearch report and evidence: {directory}")
+        elif args.command == "questions":
+            from .research_questions import run_questions
+            from .progress import ConsoleProgress
+            with ConsoleProgress() as progress:
+                result, directory = run_questions(progress=progress.emit)
+            print(json.dumps({"descriptive": result["descriptive"], "predictions": [
+                {"id": q["id"], "mae_change_bps": q["mae_change_bps"], "conclusion": q["conclusion"]}
+                for q in result["questions"]]}, ensure_ascii=False, indent=2))
+            print(f"\nExpanded research report and evidence: {directory}")
         elif args.command == "live":
             from .live_data import get_live_metrics, get_live_day_metrics
             from .progress import ConsoleProgress

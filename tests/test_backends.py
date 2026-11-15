@@ -64,13 +64,14 @@ class MCPIntegrationTests(unittest.TestCase):
                 listing = await client.list_tools()
                 self.assertEqual({tool.name for tool in listing.tools},
                                  {"get_daily_metrics", "compare_periods", "get_large_trades", "read_memory",
-                                  "get_live_metrics", "get_live_day_metrics", "get_volatility_study"})
+                                  "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"})
                 for name, arguments in [
                     ("read_memory", {}),
                     ("get_daily_metrics", {"day": "2026-10-08"}),
                     ("get_large_trades", {"day": "2026-10-09", "limit": 3}),
                     ("get_daily_metrics", {"day": "2026-10-11"}),
                     ("get_volatility_study", {}),
+                    ("get_research_questions", {}),
                 ]:
                     result = await client.call_tool(name, arguments)
                     wire = result.model_dump(by_alias=True)
@@ -84,6 +85,8 @@ class MCPIntegrationTests(unittest.TestCase):
             self.assertEqual(rows[4]["result"]["data_mode"], "historical_research")
             self.assertTrue(rows[4]["result"]["study_complete"])
             self.assertEqual(rows[4]["result"]["test_hours"], 96)
+            self.assertTrue(rows[5]["result"]["study_complete"])
+            self.assertEqual(len(rows[5]["result"]["questions"]), 3)
         with tempfile.TemporaryDirectory() as folder:
             asyncio.run(check(folder))
 

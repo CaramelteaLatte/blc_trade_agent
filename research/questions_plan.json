@@ -1,0 +1,32 @@
+{
+  "suite_id": "expanded_onchain_questions_v1",
+  "signal_quantile": 0.9,
+  "minimum_test_group_hours": 10,
+  "family_alpha": 0.05,
+  "history_policy": "Exploratory extension on the already-inspected October 1–10 snapshots. Rules are fixed before running this suite, but this is not a fresh independent holdout or preregistered discovery study. Report every question; do not select the best result.",
+  "calibration_policy": "Thresholds and OLS parameters use eligible training rows only. All three added prediction questions use the same eligible hours, current-RV baseline, split and next-hour RV target. Ties may cause more than 10 percent of hours to trigger.",
+  "multiplicity_policy": "Three group differences and three paired MAE changes form one family of six comparisons. Report nominal 95 percent and Bonferroni-widened percentile block-bootstrap intervals. These are approximate exploratory intervals, conditional on training fits and the six-hour block length; adjustment cannot repair prior reuse of this dataset.",
+  "questions": [
+    {
+      "id": "high_volume",
+      "question": "成交量较高的小时之后，下一小时波动是否更高？它能改善当前波动率基线吗？",
+      "feature": "usdc_volume_numeric",
+      "unit": "USDC",
+      "minimum_large_swaps": 0
+    },
+    {
+      "id": "flow_imbalance",
+      "question": "买卖方向明显不平衡的小时之后，下一小时波动是否更高？它有增量预测价值吗？",
+      "feature": "absolute_flow_imbalance",
+      "unit": "ratio",
+      "minimum_large_swaps": 0
+    },
+    {
+      "id": "large_volume_share",
+      "question": "大额交易金额占比较高的小时之后，下一小时波动是否更高？它能改善预测吗？",
+      "feature": "large_volume_share",
+      "unit": "ratio",
+      "minimum_large_swaps": 2
+    }
+  ]
+}

@@ -66,7 +66,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     run_dir = ROOT / "reports" / run_id
     run_dir.mkdir(parents=True)
-    source_files = [ROOT / "research/study_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
+    source_files = [ROOT / "research/study_plan.json", ROOT / "research/questions_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
                     ROOT / ".dsh/research-instructions.md", ROOT / "onchain_agent/report.schema.json",
                     ROOT / "scripts/audit_data.py", *sorted((ROOT / "onchain_agent").glob("*.py"))]
     metadata = {"run_id": run_id, "model": settings.model if settings else MODEL,

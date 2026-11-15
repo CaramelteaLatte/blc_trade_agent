@@ -22,7 +22,7 @@ def parse_report(text: str) -> dict:
 
 def validate_report(report: dict, observations: list[dict]) -> dict:
     facts, refs, errors = {}, {}, []
-    dataset_tools = {"get_daily_metrics", "compare_periods", "get_large_trades", "get_live_metrics", "get_live_day_metrics", "get_volatility_study"}
+    dataset_tools = {"get_daily_metrics", "compare_periods", "get_large_trades", "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"}
     if not any(item["tool"] in dataset_tools for item in observations):
         errors.append("No dataset tool was called in this run.")
     for item in observations:

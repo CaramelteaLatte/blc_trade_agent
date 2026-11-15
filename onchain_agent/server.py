@@ -13,7 +13,7 @@ from .data_tools import Dataset, ROOT
 from .memory import Memory
 from . import live_data
 from .progress import record_progress
-from . import research
+from . import research, research_questions
 
 mcp = MCPServer("onchain", instructions="Use the onchain-research skill. For current/recent data call get_live_metrics or get_live_day_metrics; historical local tools only cover October 1–10 2026. RPC results include cutoff, finality and coverage. Never substitute old snapshots for missing live data.")
 _log_lock = threading.Lock()
@@ -91,6 +91,17 @@ def get_volatility_study() -> dict:
         result = {"status": "unavailable", "data_mode": "historical_research", "study_complete": False,
                   "reason": str(exc), "facts": [], "source_refs": []}
     return record("get_volatility_study", {}, result)
+
+
+@mcp.tool()
+def get_research_questions() -> dict:
+    """Recompute seven exploratory questions on Oct 1–10 snapshots: large-swap count versus volume share, signed buy/sell flow, daily activity peaks, same/next-hour return correlations, and three next-hour volatility signals (high volume, absolute flow imbalance, large-volume share). Training-only thresholds and fits, common test hours, baseline errors and approximate multiplicity-adjusted intervals. No RPC, live forecast or PnL."""
+    try:
+        result = research_questions.get_research_questions()
+    except ValueError as exc:
+        result = {"status": "unavailable", "data_mode": "historical_research", "study_complete": False,
+                  "reason": str(exc), "facts": [], "source_refs": []}
+    return record("get_research_questions", {}, result)
 
 
 @mcp.tool()
