@@ -66,7 +66,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     run_dir = ROOT / "reports" / run_id
     run_dir.mkdir(parents=True)
-    source_files = [ROOT / "research/live_policy.json", ROOT / "research/forecast_plan.json", ROOT / "research/study_plan.json", ROOT / "research/questions_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
+    source_files = [ROOT / "research/live_policy.json", ROOT / "research/rolling_policy.json", ROOT / "research/forecast_plan.json", ROOT / "research/study_plan.json", ROOT / "research/questions_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
                     ROOT / ".dsh/research-instructions.md", ROOT / "onchain_agent/report.schema.json",
                     ROOT / "scripts/audit_data.py", *sorted((ROOT / "onchain_agent").glob("*.py"))]
     metadata = {"run_id": run_id, "model": settings.model if settings else MODEL,
@@ -151,7 +151,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
         rendered += "\n".join("- " + item for item in report["limitations"])
         rendered += "\n\n## 证据索引\n\n" + ("\n".join(source_lines) or "本次没有可用的数值证据；数据可用性响应见 tool_results.jsonl。")
         rendered += (f"\n\n已核验 {validation['checked_claim_count']} 条结构化数值；文字解释和因果判断仍需人工审阅。\n"
-                     if report["claims"] else "\n\n本报告没有可核验的结构化数值，已记录工具返回的数据不可用状态。\n")
+                     if report["claims"] else "\n\n本报告没有可核验的结构化数值，已记录工具状态与原因说明。\n")
         (run_dir / "report.md").write_text(rendered, encoding="utf-8")
         if use_memory and report["claims"]:
             Memory(ROOT / ".dsh/state/research.sqlite3").save(run_id, question, report, validation["source_refs"])
@@ -159,7 +159,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
                         checked_claim_count=validation["checked_claim_count"])
         write_json(run_dir / "run.json", metadata)
         emit(f"完成，{validation['checked_claim_count']} 条结构化数值核验通过。" if report["claims"]
-             else "未取得可用数据，已保存原因说明；本次未完成数值分析。")
+             else "本次未完成数值分析，已保存工具状态与原因说明。")
         return report, run_dir
     except Exception as exc:
         message = str(exc)

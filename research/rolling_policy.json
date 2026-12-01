@@ -1,0 +1,9 @@
+{
+  "version": "eth-rolling-live-v1",
+  "input_hours_with_warmup": 25,
+  "maximum_input_age_seconds": 120,
+  "maximum_latest_head_age_seconds": 120,
+  "maximum_collection_passes": 3,
+  "input_finality": "latest",
+  "purpose": "On-demand experimental inference for the 60 minutes after the latest chain timestamp. Reuses the frozen UTC-hourly model on shifted hourly buckets. No independent rolling-window accuracy or interval-coverage validation. Refresh stale inputs before publishing; record actual publication delay and exclude target events. No orders."
+}

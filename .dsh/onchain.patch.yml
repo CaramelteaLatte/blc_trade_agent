@@ -36,10 +36,16 @@
       State model version, input cutoff, target horizon, interval limitations
       and assumed costs. Never relabel historical replay as a current signal
       or choose a different model after looking at test scores.
-      For prospective hourly research use get_live_eth_forecast and inspect
-      issued_at, publication delay, pending status and latest-chain limitations.
-      Outside the publication window report waiting_for_boundary, not a signal.
-      get_online_forecast_status reads saved records and scores without RPC.
+      For a current next-hour forecast call get_live_eth_forecast first, using
+      its default rolling mode. It works at any minute and targets 60 minutes
+      after the latest chain cutoff. Lead with the estimate, reference interval,
+      research signal and brief evidence-based explanation. State cutoff, target
+      and input quality. The frozen hourly model is reused experimentally;
+      rolling accuracy and interval coverage are not independently validated.
+      Use mode=hourly only for an explicit UTC-boundary experiment request.
+      Do not apply the hourly publication window to rolling mode. Read saved
+      forecast status or local date inventory only when relevant to the question
+      or a failure. Avoid unrelated old records and internal checklist narration.
 - insert:
     - id: research-progress
       name: './progress-bridge.mjs'

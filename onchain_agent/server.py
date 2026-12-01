@@ -13,7 +13,7 @@ from .data_tools import Dataset, ROOT
 from .data_quality import rpc_quality
 from .memory import Memory
 from . import live_data
-from .progress import record_progress
+from .progress import record_progress, safe_message
 from . import research, research_questions
 
 mcp = MCPServer("onchain", instructions="Use the onchain-research skill. Read dynamic local_raw_coverage from read_memory or get_data_coverage. For historical dates use local raw tools first; get_period_metrics returns daily and aggregate metrics for a UTC [start,end) range. Explicit dates default to UTC unless the user specifies a timezone. For current/recent data or explicit refresh use live tools. Never substitute snapshots for requested live data. Read data_quality in metric tool results: explain missing/invalid periods and suggested actions. forecast_use=blocked forbids a forecast from these inputs; not_assessed is not approval or confidence. Volatility does not predict return direction or justify an ETH buy/sell signal.")
@@ -166,27 +166,47 @@ def get_eth_forecast(as_of: str) -> dict:
 
 
 @mcp.tool()
-def get_live_eth_forecast() -> dict:
-    """Collect/resume a 25h RPC window and publish a frozen hourly research prediction within five minutes of the UTC boundary. Outside that window warms the cache and returns waiting_for_boundary, not a backdated forecast. Latest inputs provisional; issued_at differs from as_of. May take up to 600 seconds; never places orders."""
+def get_live_eth_forecast(mode: str = "rolling") -> dict:
+    """Default rolling: at any time collect fresh 25h inputs and estimate the 60 minutes after the latest chain cutoff. Returns volatility/return estimates, reference intervals, research signal, recent-market context and input quality. Frozen hourly model reused experimentally; rolling accuracy/coverage not independently validated. mode='hourly' retains the original UTC-boundary experiment. May take up to 600 seconds; no orders."""
     try:
-        from .online_forecasting import issue_live
-        result = issue_live(progress=record_progress)
-    except (ValueError, OSError, ImportError) as exc:
+        if mode == "rolling":
+            from .rolling_forecasting import issue_rolling
+            result = issue_rolling(progress=record_progress)
+        elif mode == "hourly":
+            from .online_forecasting import issue_live
+            result = issue_live(progress=record_progress)
+            result["forecast_mode"] = "hourly"
+        else:
+            raise ValueError("Forecast mode must be rolling or hourly.")
+    except Exception as exc:
+        # Keep unexpected tool failures in the evidence log too. MCP otherwise
+        # replaces the cause with a generic error and bypasses record().
         result = {"status": "unavailable", "data_mode": "prospective_forecast", "forecast_complete": False,
-                  "reason": str(exc), "research_signal": "unavailable", "facts": [], "source_refs": []}
-    return record("get_live_eth_forecast", {}, result)
+                  "reason": safe_message(str(exc)), "error_type": type(exc).__name__,
+                  "research_signal": "unavailable", "facts": [], "source_refs": []}
+    if result.get("status") != "ok":
+        result["reason"] = safe_message(result.get("reason", "Live forecast unavailable."))
+        record_progress("实时预测状态：" + result["status"] + "；" + result["reason"])
+    return record("get_live_eth_forecast", {"mode": mode}, result)
 
 
 @mcp.tool()
-def get_online_forecast_status(limit: int = 24) -> dict:
-    """Read up to 168 most recent immutable live research forecasts and saved finalized scores. No RPC. Distinguish pending, failed, simulated and actual records; a few samples do not validate coverage or profitability."""
+def get_online_forecast_status(limit: int = 24, mode: str = "rolling") -> dict:
+    """Read saved rolling forecasts/scores by default; mode='hourly' reads the separate original experiment. Up to 168 records; no RPC. Use only for record/scoring questions, not as a substitute for a current forecast. Pending and a few scores do not validate accuracy or coverage."""
     try:
-        from .online_forecasting import online_status
-        result = online_status(limit=limit)
+        if mode == "rolling":
+            from .rolling_forecasting import rolling_status
+            result = rolling_status(limit=limit)
+        elif mode == "hourly":
+            from .online_forecasting import online_status
+            result = online_status(limit=limit)
+            result["forecast_mode"] = "hourly"
+        else:
+            raise ValueError("Forecast mode must be rolling or hourly.")
     except (ValueError, OSError, ImportError) as exc:
         result = {"status": "unavailable", "data_mode": "online_evaluation", "study_complete": False,
                   "reason": str(exc), "facts": [], "source_refs": []}
-    return record("get_online_forecast_status", {"limit": limit}, result)
+    return record("get_online_forecast_status", {"limit": limit, "mode": mode}, result)
 
 
 @mcp.tool()

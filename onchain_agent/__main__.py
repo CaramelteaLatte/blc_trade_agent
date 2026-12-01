@@ -44,11 +44,14 @@ def main() -> int:
     forecast = commands.add_parser("forecast", help="Replay a frozen forecast at a past hourly timestamp; not a current-market recommendation")
     forecast.add_argument("--as-of", required=True, help="Explicit timezone-aware whole hour, e.g. 2026-11-12T12:00:00Z")
     forecast.add_argument("--model-dir")
-    commands.add_parser("forecast-live", help="Collect/cache 25h and publish a frozen research forecast within five minutes of the UTC hour; otherwise warm cache and wait")
+    online_live = commands.add_parser("forecast-live", help="Fresh next-60-minute rolling research forecast; --mode hourly retains the UTC-boundary experiment")
+    online_live.add_argument("--mode", choices=["rolling", "hourly"], default="rolling")
     online_score = commands.add_parser("score-forecasts", help="Score issued predictions after outcome end and finalization; never refit")
     online_score.add_argument("--limit", type=int, default=24)
+    online_score.add_argument("--mode", choices=["rolling", "hourly"], default="rolling")
     online_status = commands.add_parser("forecast-status", help="Read prospective forecasts, pending outcomes and scores without RPC")
     online_status.add_argument("--limit", type=int, default=24)
+    online_status.add_argument("--mode", choices=["rolling", "hourly"], default="rolling")
     watch = commands.add_parser("watch-forecasts", help="Bounded foreground hourly publication and outcome scoring; Ctrl-C stops")
     watch.add_argument("--duration-minutes", type=int, default=75)
     watch.add_argument("--poll-seconds", type=int, default=30)
@@ -133,14 +136,18 @@ def main() -> int:
                     print(f"Forecast test evidence: {folder}")
         elif args.command in {"forecast-live", "score-forecasts", "forecast-status", "watch-forecasts"}:
             from . import online_forecasting
+            from . import rolling_forecasting
             from .progress import ConsoleProgress
             with ConsoleProgress() as progress:
                 if args.command == "forecast-live":
-                    result = online_forecasting.issue_live(progress=progress.emit)
+                    issue = rolling_forecasting.issue_rolling if args.mode == "rolling" else online_forecasting.issue_live
+                    result = issue(progress=progress.emit)
                 elif args.command == "score-forecasts":
-                    result = online_forecasting.score_due(limit=args.limit, progress=progress.emit)
+                    score = rolling_forecasting.score_rolling if args.mode == "rolling" else online_forecasting.score_due
+                    result = score(limit=args.limit, progress=progress.emit)
                 elif args.command == "forecast-status":
-                    result = online_forecasting.online_status(limit=args.limit)
+                    status = rolling_forecasting.rolling_status if args.mode == "rolling" else online_forecasting.online_status
+                    result = status(limit=args.limit)
                 else:
                     result = online_forecasting.watch(minutes=args.duration_minutes, poll_seconds=args.poll_seconds,
                                                       stop_after_scores=args.stop_after_scores, progress=progress.emit)

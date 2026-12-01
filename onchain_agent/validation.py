@@ -22,6 +22,13 @@ def parse_report(text: str) -> dict:
 
 def validate_report(report: dict, observations: list[dict]) -> dict:
     facts, refs, errors = {}, {}, []
+    fact_tools = set()
+    unavailable_forecast = any(
+        item["tool"] in {"get_live_eth_forecast", "get_eth_forecast"}
+        and item["result"].get("status") in {"unavailable", "waiting_for_boundary"}
+        and item["result"].get("forecast_complete") is False
+        for item in observations
+    )
     dataset_tools = {"get_live_eth_forecast", "get_online_forecast_status", "get_eth_forecast", "get_forecast_study", "get_data_quality", "get_trade_structure", "compare_volume_drivers", "get_daily_metrics", "get_period_metrics", "compare_periods", "get_large_trades", "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"}
     if not any(item["tool"] in dataset_tools for item in observations):
         errors.append("No dataset tool was called in this run.")
@@ -42,6 +49,7 @@ def validate_report(report: dict, observations: list[dict]) -> dict:
             errors.append("Forecast inputs or model validation are incomplete.")
             continue
         for fact in result.get("facts", []):
+            fact_tools.add(item["tool"])
             if fact["id"] in facts and fact != facts[fact["id"]]:
                 errors.append(f"Conflicting tool fact: {fact['id']}")
             facts[fact["id"]] = fact
@@ -49,7 +57,10 @@ def validate_report(report: dict, observations: list[dict]) -> dict:
             if ref["id"] in refs and refs[ref["id"]] != ref:
                 errors.append(f"Conflicting evidence: {ref['id']}")
             refs[ref["id"]] = ref
-    if facts and not report["claims"]:
+    # Saved publication/scoring counts are diagnostics, not a new prediction.
+    # A failed/waiting forecast may be explained without quoting those counts.
+    status_only = unavailable_forecast and fact_tools == {"get_online_forecast_status"}
+    if facts and not report["claims"] and not status_only:
         errors.append("Data was retrieved, but the report has no structured numerical claims.")
     used = set()
     for claim in report["claims"]:

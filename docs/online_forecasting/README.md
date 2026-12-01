@@ -1,5 +1,23 @@
 # Prospective ETH research monitoring
 
+**2026-12-01 模式更新（滚动模式待真实端到端验收）：** 默认的 `get_live_eth_forecast()` / `forecast-live` 已切换为 `rolling`，可在任意时刻请求最新链上截止时间之后 60 分钟的实验预测。使用 25 小时采集窗口构造前 24 小时特征；若采集期间输入超过 120 秒新鲜度限制，最多进行三轮采集/刷新，仍过旧则明确拒绝预测。返回实际覆盖、链头、finality、完整性、预测和近期交易背景。该模式复用冻结的整点模型，但滚动时段的独立准确率及区间覆盖评估尚未完成。本次上传前只完成专项离线测试，没有把原整点模式的真实联调记作滚动验收。
+
+```bash
+# 默认：随时请求滚动预测（数值工具，不调用 LLM）
+.venv/bin/python -m onchain_agent forecast-live
+# 由 Agent 解释预测、区间、信号与依据
+.venv/bin/python -m onchain_agent run '请根据最新输入给出未来60分钟ETH波动率预测、参考区间和研究信号，并简要解释依据。'
+# 滚动记录与到期评分
+.venv/bin/python -m onchain_agent forecast-status
+.venv/bin/python -m onchain_agent score-forecasts
+# 原整点实验及其历史记录
+.venv/bin/python -m onchain_agent forecast-live --mode hourly
+.venv/bin/python -m onchain_agent forecast-status --mode hourly
+.venv/bin/python -m onchain_agent score-forecasts --mode hourly
+```
+
+滚动记录位于 `reports/online_forecasts/rolling/`；原整点记录继续位于 `reports/online_forecasts/`。MCP 工具也接受 `mode="rolling"` 或 `mode="hourly"`，默认前者。`watch-forecasts` 保留原整点调度。**下文的五分钟发布时间限制、旧联调记录和监测说明均针对原整点模式；旧命令中的 `forecast-live` / `forecast-status` / `score-forecasts` 若用于复现这些记录，应加 `--mode hourly`。** 滚动预测的目标从链上输入截止时刻开始，实际发布晚于该时刻，不能表述为从最终聊天回复起算的全新 60 分钟。
+
 **2026-11-30 补充：** 为 [三项研究实验](../experiments_123/README.md) 另行采集了 UTC 11 月 21–29 日的 9 个完整日窗口，共 56,537 条事件、6,012 次 RPC 调用，复用 806 批缓存，本轮未记录 HTTP 429。数据位于 `data/live_stream/`；随后进行的是历史回放校准，没有新增“当时已发布”的前瞻预测记录。此前用于工程联调的 24、25 日排除在新增区间评分之外。
 
 更新：2026-11-25。已将 **RPC 按需采集 → 输入检查 → 冻结模型推理 → 保存预测 → 到期取得 finalized 结果并评分** 接入程序，并提供有时长上限的监测命令。数值模型仍是 `eth-hourly-v1`；没有重训或修改已打开的 11 月历史测试。
@@ -68,6 +86,25 @@
 第一次需要回填 25 小时，可能超过五分钟，应提前启动。后续整点复用已核对的旧区块批次，只抓缺少的批次，然后重算 25 小时特征。当前是**增量采集缓存 + 有限窗口重算**，不是每条事件到来就更新模型的流处理系统。
 
 当前冻结收益模型输出观望具有历史依据；网络失败或错过窗口属于 `unavailable` / `waiting_for_boundary`，不是模型看空或观望。
+
+### 实时查询的错误与状态
+
+2026-12-01 修复了两个会叠加出现的问题：
+
+1. **工具调用立即失败**：Harness 的 Node 网络配置会把 `::1` 和 `[::1]` 同时加入 `NO_PROXY` / `no_proxy`。当前 HTTPX 不能解析后一种裸地址写法，在建立连接池时抛出 `InvalidURL: Invalid port: ':1]'`，尚未发起 RPC。Python 客户端现在将带方括号的裸 IPv6 地址规范为无括号写法，保持相同的绕过含义和现有代理路由，无需删除 `.env` 中的 RPC key。
+2. **状态说明被数值核验误拦**：实时预测失败后，Agent 查询已保存记录，取得“已发布、待评分”等计数，但只回答当前无法预测，`claims=[]`。旧规则只要看到任意数值就要求声明，导致 `Self-review draft numerical validation failed`。现仅在当前预测明确 `unavailable` / `waiting_for_boundary`、唯一数值来源是 `get_online_forecast_status` 时允许无数值报告；正常预测和交易指标继续强制数值声明，所有已声明数值仍逐项验证。
+
+意外工具异常现在也写入本次 `tool_results.jsonl`，保留 `error_type` 和脱敏后的 `reason`，终端显示具体状态。没有有效预测的报告标记为 `analysis_status=unavailable`，不会作为成功数值研究写入 memory。零条结构化数值不代表预测成功。
+
+运行原命令即可重试；应区分以下情况：
+
+- `waiting_for_boundary`：工具确认错过五分钟发布窗口，已预热输入缓存，未发布新预测。
+- `unavailable`：输入采集、模型检查或其他步骤失败，查看本次工具原因；不等同于看空或观望。
+- `ok` 且 `forecast_complete=true`：有可报告的预测，仍需核对实际发布时间、目标时段及是否只是读取既有记录。
+
+只根据请求时刻推算“已过发布窗口”，不能替代工具实际返回的状态。首次回填可能较慢；即使修复网络初始化，也不保证赶上当小时发布窗口。
+
+**修复验证：** 144 项测试通过。使用原问题进行了真实 Harness → LLM → RPC → 报告复测：[本机运行记录](../../reports/20261201T122838Z-cb73224f/run.json)。采集 UTC `[2026-11-30 11:00, 2026-12-01 12:00)`，748/748 批次完成，共 6,358 条事件、770 次 RPC 请求、0 次 HTTP 429，采集耗时约 396.543 秒。工具于 12:35:23 UTC 返回 `waiting_for_boundary`，报告正常完成，0 条结构化数值；这验证了采集和状态报告恢复，不是新增预测或预测准确性验收。窗口完整性来自本次采集清单，状态工具对 LLM 暴露的元数据仍较少。
 
 ## 4. 采集、缓存和失败处理
 

@@ -1,7 +1,9 @@
 """Connection pooling for large read-only collections; reuse RpcClient safeguards."""
 
 import io
+import ipaddress
 import logging
+import os
 import threading
 import time
 from urllib.error import HTTPError, URLError
@@ -9,10 +11,39 @@ from urllib.error import HTTPError, URLError
 from .rpc import RpcClient
 
 
+def normalize_proxy_bypass():
+    """Keep Harness's IPv6 loopback bypass compatible with HTTPX.
+
+    Harness adds both ::1 and [::1] for its Node transports. HTTPX treats a
+    bracketed bare address as a domain pattern and raises InvalidURL before
+    making a request. The bare IPv6 spelling retains the same bypass rule.
+    Only this Python process's bypass list changes; proxy routes stay intact.
+    """
+    for name in ("NO_PROXY", "no_proxy"):
+        value = os.environ.get(name)
+        if value is None:
+            continue
+        entries = []
+        for token in value.split(","):
+            host = token.strip()
+            if host.startswith("[") and host.endswith("]"):
+                try:
+                    ipaddress.IPv6Address(host[1:-1])
+                except ValueError:
+                    pass
+                else:
+                    token = host[1:-1]
+            entries.append(token)
+        normalized = ",".join(entries)
+        if normalized != value:
+            os.environ[name] = normalized
+
+
 class PersistentRpcClient(RpcClient):
     def __init__(self, settings):
         super().__init__(settings)
         import httpx
+        normalize_proxy_bypass()
         # HTTPX info logs otherwise include the credential-bearing RPC URL.
         logging.getLogger("httpx").setLevel(logging.WARNING)
         logging.getLogger("httpcore").setLevel(logging.WARNING)
