@@ -1,0 +1,8 @@
+# Preserve byte-exact datasets, frozen code and published evidence across platforms.
+# These files are checked with SHA-256; automatic newline conversion breaks seals.
+/data/raw/** -text
+/docs/** -text
+/evaluation/** -text
+/research/** -text
+/onchain_agent/** -text
+/.dsh/** -text

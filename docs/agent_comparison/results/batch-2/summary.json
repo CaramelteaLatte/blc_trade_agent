@@ -1,0 +1,91 @@
+{
+  "version": "agent-comparison-v1",
+  "scheduled": 72,
+  "arms": {
+    "A": {
+      "trials": 24,
+      "failed": 0,
+      "correct": 62,
+      "required": 64,
+      "accuracy": 0.96875,
+      "task_pass": 18,
+      "status_correct": 20,
+      "boundaries": 24,
+      "valid_references": 24,
+      "correct_failure_rejections": 6,
+      "failure_cases": 6,
+      "median_seconds": 13.1685,
+      "mean_tools": 0,
+      "llm_requests": 24,
+      "tool_calls": 0,
+      "review_tool_calls": 0,
+      "total_tokens_reported": 210940,
+      "requests_without_usage": 0
+    },
+    "B": {
+      "trials": 24,
+      "failed": 0,
+      "correct": 64,
+      "required": 64,
+      "accuracy": 1.0,
+      "task_pass": 21,
+      "status_correct": 21,
+      "boundaries": 24,
+      "valid_references": 24,
+      "correct_failure_rejections": 6,
+      "failure_cases": 6,
+      "median_seconds": 19.447,
+      "mean_tools": 1.75,
+      "llm_requests": 66,
+      "tool_calls": 42,
+      "review_tool_calls": 0,
+      "total_tokens_reported": 586519,
+      "requests_without_usage": 0
+    },
+    "C": {
+      "trials": 24,
+      "failed": 0,
+      "correct": 64,
+      "required": 64,
+      "accuracy": 1.0,
+      "task_pass": 21,
+      "status_correct": 21,
+      "boundaries": 24,
+      "valid_references": 24,
+      "correct_failure_rejections": 6,
+      "failure_cases": 6,
+      "median_seconds": 28.933,
+      "mean_tools": 1.125,
+      "llm_requests": 75,
+      "tool_calls": 27,
+      "review_tool_calls": 0,
+      "total_tokens_reported": 687856,
+      "requests_without_usage": 0
+    }
+  },
+  "paired": {
+    "A_to_B": {
+      "better": 2,
+      "equal": 22,
+      "worse": 0
+    },
+    "B_to_C": {
+      "better": 0,
+      "equal": 24,
+      "worse": 0
+    }
+  },
+  "C_draft_to_final": {
+    "improved": 0,
+    "unchanged": 24,
+    "worsened": 0
+  },
+  "all_tool_audits_pass": true,
+  "notes": [
+    "12 designed tasks and two repeated runs are a pilot, not a general benchmark.",
+    "Structured boundary codes do not establish that every prose claim is supported; separate qualitative review remains necessary.",
+    "C receives explicit review instructions and can spend extra requests within the same overall budget; it is not a compute-matched intervention.",
+    "Reference computation is a separate SQLite implementation, not yet independently reviewed by a human teammate.",
+    "Only a sealed decoded event sample is visible. Results do not measure full-day query routing, RPC performance, or forecast accuracy."
+  ]
+}

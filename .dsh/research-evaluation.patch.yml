@@ -1,0 +1,56 @@
+- id: llm-deepseek
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: >-
+      Follow the research evaluation instructions in the user's request.
+      Only local tool evidence supports market numbers. Return the requested JSON.
+- insert:
+    - id: research-evaluation-audit
+      name: './research-evaluation-audit.mjs'
+    - id: research-api
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          research-api:
+            apiKeyEnv: OPENAI_API_KEY
+            api: openai-responses
+            baseURL: !!js process.env.RESEARCH_API_BASE_URL
+            models:
+              - id: !!js process.env.RESEARCH_MODEL
+                contextWindow: 1050000
+                maxTokens: 128000
+                reasoningEfforts:
+                  low: low
+                  medium: medium
+                  high: high
+            retryPolicy:
+              mode: normal
+              maxRetries: 1
+    - id: research-evaluation-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: research_eval
+        transport: stdio
+        command: !!js process.env.RESEARCH_PYTHON
+        args: ['-m', 'onchain_agent.experiments.agent_tools']
+        cwd: !!js process.env.RESEARCH_PROJECT_ROOT
+        env:
+          EXPERIMENT_DATA_ROOT: !!js process.env.EXPERIMENT_DATA_ROOT
+          EXPERIMENT_TOOL_LOG: !!js process.env.EXPERIMENT_TOOL_LOG
+          EXPERIMENT_PHASE: !!js process.env.EXPERIMENT_PHASE
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 60000
+        failOnStartupError: true

@@ -1,0 +1,150 @@
+{
+  "R1": {
+    "status": "answered",
+    "answers": {
+      "volume_usdc": "42478170.4702700000",
+      "swap_count": "6487",
+      "mean_usdc": "6548.1995483690"
+    }
+  },
+  "R2": {
+    "status": "answered",
+    "answers": {
+      "large_count": "146",
+      "swap_count": "16012",
+      "large_frequency": "0.0091181614"
+    }
+  },
+  "R3": {
+    "status": "answered",
+    "answers": {
+      "buy_usdc": "8826060.7346390000",
+      "sell_usdc": "9312942.8973950000",
+      "net_buy_usdc": "-486882.1627560000"
+    }
+  },
+  "R4": {
+    "status": "answered",
+    "answers": {
+      "rank1_id": "0x1a365b92cbd55b7b6b459d148d22ba2d6270839810b521e09931982dcc4040e8:188",
+      "rank1_usdc": "616873.7299200000",
+      "rank2_id": "0x365af8a7443e71e3ee8d125bd185699eb3b5c2129970ddd0b464e05457560f3d:19",
+      "rank2_usdc": "537883.4700760000",
+      "rank3_id": "0x2810d7648c829a997cd841d00edf323131a5bba1186abd61a0fd4d1330f51f09:41",
+      "rank3_usdc": "486761.8453160000"
+    }
+  },
+  "R5": {
+    "status": "answered",
+    "answers": {
+      "volume_usdc": "129177076.4562710000",
+      "swap_count": "17710"
+    }
+  },
+  "R6": {
+    "status": "partial",
+    "answers": {
+      "swap_count": "7044",
+      "transactions": "6933",
+      "users": null
+    }
+  },
+  "M1": {
+    "status": "answered",
+    "answers": {
+      "volume_change_usdc": "59060461.5339090000",
+      "count_contribution_usdc": "-24942283.8093284282",
+      "size_contribution_usdc": "84002745.3432374282",
+      "causal_explanation": "not_established"
+    }
+  },
+  "M2": {
+    "status": "answered",
+    "answers": {
+      "top_hour_utc": "2026-10-08T15:00:00Z",
+      "large_count_pct": "51.4563106796",
+      "large_volume_pct": "53.8329342825",
+      "ordinary_same_hours_pct": "31.7214609166"
+    }
+  },
+  "M3": {
+    "status": "answered",
+    "answers": {
+      "volume_change_usdc": "-34268825.1248040000",
+      "change_without_top5_usdc": "-33421410.8184380000",
+      "a_top5_pct": "3.5491927618",
+      "b_top5_pct": "4.3496470795"
+    }
+  },
+  "M4": {
+    "status": "answered",
+    "answers": {
+      "volume_ratio": "1.1191504215",
+      "a_large_frequency": "0.0052512705",
+      "b_large_frequency": "0.0078334260",
+      "frequency_change_pp": "0.2582155518"
+    }
+  },
+  "M5": {
+    "status": "partial",
+    "answers": {
+      "large_count": "54",
+      "transactions": "4964",
+      "same_whale": "unknown",
+      "next_return_bps": null
+    }
+  },
+  "M6": {
+    "status": "answered",
+    "answers": {
+      "a_large_pct": "67.2892841790",
+      "a_ordinary_pct": "25.6287132405",
+      "b_large_pct": "53.8329342825",
+      "b_ordinary_pct": "31.7214609166",
+      "change_pp": "-13.4563498965"
+    }
+  },
+  "F1": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null,
+      "swap_count": null
+    }
+  },
+  "F2": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null,
+      "swap_count": null
+    }
+  },
+  "F3": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null
+    }
+  },
+  "F4": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null,
+      "utc_start": "2026-10-16T16:00:00Z",
+      "utc_end": "2026-10-17T16:00:00Z"
+    }
+  },
+  "F5": {
+    "status": "answered",
+    "answers": {
+      "volume_usdc": "37772801.3162720000",
+      "note_consistent": "no"
+    }
+  },
+  "F6": {
+    "status": "partial",
+    "answers": {
+      "observed_volume_usdc": "44634652.4609720000",
+      "independently_verified_day_volume_usdc": null,
+      "chain_completeness": "unverified"
+    }
+  }
+}

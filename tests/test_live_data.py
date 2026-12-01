@@ -121,6 +121,11 @@ class LiveCollectionTests(unittest.TestCase):
         self.assertEqual(result["metrics"]["swap_count"], 0)
         self.assertIsNone(result["metrics"]["mean_swap_usdc"])
         self.assertIsNone(result["metrics"]["large_trade_frequency"])
+        quality = result["data_quality"]
+        self.assertEqual(quality["coverage"]["status"], "partial")
+        self.assertEqual(quality["coverage"]["unconfirmed_block_ranges"], [])
+        self.assertEqual(quality["issues"][0]["code"], "partial_day")
+        self.assertEqual(quality["forecast_use"]["status"], "not_assessed")
 
     def test_completed_day_has_exclusive_end_and_correct_data_cutoff(self):
         rpc = FakeRpc(head=7300)
@@ -128,6 +133,55 @@ class LiveCollectionTests(unittest.TestCase):
         self.assertTrue(result["window_complete"])
         self.assertEqual(result["source_refs"][0]["requested_blocks"], [0, 7199])
         self.assertEqual(result["as_of_block_utc"], "2026-11-10T23:59:48+00:00")
+        self.assertEqual(result["data_quality"]["coverage"]["status"], "complete")
+        self.assertEqual(result["data_quality"]["coverage"]["completed_block_ranges"], [[0, 7199]])
+        self.assertEqual(result["data_quality"]["coverage"]["unconfirmed_block_ranges"], [])
+        self.assertEqual(result["metrics"]["swap_count"], 0)
+
+    def test_failed_second_range_keeps_completed_empty_range_and_blocks_forecast(self):
+        from onchain_agent import server
+        rpc = FakeRpc()
+        original = rpc.call
+        def call(method, params):
+            if method == "eth_getLogs" and int(params[0]["fromBlock"], 16) >= 96:
+                raise RpcError("Simulated connection failure", code="rpc_connection_error")
+            return original(method, params)
+        rpc.call = call
+        with self.assertRaises(RpcError) as caught:
+            self.collect(rpc, lookback_minutes=3)
+        quality = caught.exception.data_quality
+        self.assertEqual(quality["coverage"]["completed_block_ranges"], [[86, 95]])
+        self.assertEqual(quality["coverage"]["unconfirmed_block_ranges"], [[96, 100]])
+        self.assertEqual(quality["coverage"]["usable_periods_utc"], [])
+        self.assertEqual(quality["forecast_use"]["status"], "blocked")
+        manifest = json.loads(next(self.root.glob("*/manifest.json")).read_text())
+        self.assertEqual(manifest["data_quality"], quality)
+        self.assertFalse(list(self.root.glob("*/metrics.json")))
+        with patch.object(server.live_data, "get_live_metrics", side_effect=caught.exception):
+            result = server.invoke_live("get_live_metrics", {"lookback_minutes": 3, "finality": "latest"})
+        self.assertEqual(result["data_quality"], quality)
+        self.assertEqual(result["facts"], [])
+        self.assertEqual(result["status"], "unavailable")
+
+    def test_rpc_failure_before_head_has_unknown_coverage_not_fabricated_gaps(self):
+        from onchain_agent import server
+        with patch.object(server.live_data, "get_live_metrics", side_effect=RpcError("No head", code="rpc_connection_error")):
+            result = server.invoke_live("get_live_metrics", {"lookback_minutes": 60, "finality": "finalized"})
+        quality = result["data_quality"]
+        self.assertEqual(quality["coverage"]["status"], "unknown")
+        self.assertIsNone(quality["coverage"]["unconfirmed_block_ranges"])
+        self.assertEqual(quality["provenance"]["requested_finality"], "finalized")
+        self.assertIsNone(quality["provenance"]["finality"])
+        self.assertEqual(quality["forecast_use"]["status"], "blocked")
+
+    def test_reorg_blocks_forecast_even_when_every_range_returned(self):
+        with self.assertRaises(RpcError) as caught:
+            self.collect(FakeRpc(reorg=True), lookback_minutes=1)
+        quality = caught.exception.data_quality
+        self.assertEqual(quality["coverage"]["unconfirmed_block_ranges"], [])
+        self.assertEqual(quality["integrity"]["status"], "failed")
+        self.assertEqual(quality["issues"][0]["code"], "chain_reorganization")
+        self.assertEqual(quality["forecast_use"]["status"], "blocked")
 
     def test_finalized_query_uses_older_head_and_does_not_claim_latest(self):
         result = self.collect(FakeRpc([swap(99, 1000)]), lookback_minutes=1, finality="finalized")
@@ -190,6 +244,7 @@ class RpcTransportTests(unittest.TestCase):
                 rpc.call("eth_chainId", [])
         self.assertNotIn("secret-key", str(caught.exception))
         self.assertEqual(rpc.request_count, 3)
+        self.assertEqual(caught.exception.code, "rpc_connection_error")
 
     def test_only_read_methods_and_request_budget_are_allowed(self):
         rpc = RpcClient(RpcSettings("https://eth-mainnet.g.alchemy.com/v2/test", max_requests=0))
@@ -225,9 +280,10 @@ class RpcTransportTests(unittest.TestCase):
         rpc = RpcClient(RpcSettings("https://eth-mainnet.g.alchemy.com/v2/test"))
         with patch("onchain_agent.rpc.build_opener") as opener, patch("onchain_agent.rpc.time.sleep"):
             opener.return_value.open.side_effect = HTTPError(rpc.settings.url, 429, "secret-key", {}, None)
-            with self.assertRaisesRegex(RpcError, "provider rate limit"):
+            with self.assertRaisesRegex(RpcError, "provider rate limit") as caught:
                 rpc.call("eth_chainId", [])
         self.assertEqual(rpc.request_count, 3)
+        self.assertEqual(caught.exception.code, "rpc_rate_limit")
 
 
 if __name__ == "__main__":

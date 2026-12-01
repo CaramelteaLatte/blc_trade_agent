@@ -56,7 +56,7 @@ def harness_failure(events: list[dict], finish_reason: str) -> str:
     return f"Harness did not complete the research turn: {finish_reason}"
 
 
-def run_research(question: str, use_memory: bool = True, reasoning: str = "medium", backend: str = "harness", progress=None, show_reasoning: bool = True) -> tuple[dict, Path]:
+def run_research(question: str, use_memory: bool = True, reasoning: str = "medium", backend: str = "harness", progress=None, show_reasoning: bool = True, self_review: bool = True) -> tuple[dict, Path]:
     emit = progress or (lambda message: None)
     if backend not in {"codex", "harness"}:
         raise ValueError("Unknown agent backend: " + backend)
@@ -66,7 +66,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
     run_dir = ROOT / "reports" / run_id
     run_dir.mkdir(parents=True)
-    source_files = [ROOT / "research/study_plan.json", ROOT / "research/questions_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
+    source_files = [ROOT / "research/live_policy.json", ROOT / "research/forecast_plan.json", ROOT / "research/study_plan.json", ROOT / "research/questions_plan.json", ROOT / ".dsh/onchain.patch.yml", ROOT / ".dsh/progress-bridge.mjs", ROOT / ".dsh/skills/onchain-research/SKILL.md",
                     ROOT / ".dsh/research-instructions.md", ROOT / "onchain_agent/report.schema.json",
                     ROOT / "scripts/audit_data.py", *sorted((ROOT / "onchain_agent").glob("*.py"))]
     metadata = {"run_id": run_id, "model": settings.model if settings else MODEL,
@@ -74,6 +74,7 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
                 "authentication": "chatgpt_subscription" if backend == "codex" else "api_key",
                 "question": question, "reasoning_effort": reasoning, "memory_enabled": use_memory,
                 "reasoning_summary_display": show_reasoning and backend == "harness",
+                "self_review_enabled": self_review,
                 "harness_sdk_version": version("deepseek-harness-sdk"),
                 "source_sha256": {str(path.relative_to(ROOT)): sha256(path) for path in source_files},
                 "started_at_utc": datetime.now(timezone.utc).isoformat(), "status": "running"}
@@ -83,13 +84,25 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
     started = time.monotonic()
     now = datetime.now(timezone.utc)
     timed_question = (f"请求时间（UTC）：{now.isoformat()}；北京时间：{now.astimezone(ZoneInfo('Asia/Shanghai')).isoformat()}。"
-                      "相对日期按用户指定时区解释，未指定的‘今天/昨天’默认北京时间；报告须列出工具实际覆盖时间。\n研究问题：" + question)
+                      "相对日期按用户指定时区解释，未指定的‘今天/昨天’默认北京时间；明确历史日期未指定时区时默认 UTC。"
+                      "历史日期优先查询本地 raw；先从 read_memory 或 get_data_coverage 读取实际覆盖范围，"
+                      "多日规律用 get_period_metrics；报告须列出工具实际覆盖时间。\n研究问题：" + question)
+    timed_question += ("\n启用证据自检：在初稿 follow_up_queries 中提出尚未被工具证据解决的关键缺口及具体只读查询（最多两项），"
+                       "由宿主执行后交还给你修订。不要编造缺口，也不要重复已执行的请求。无缺口则返回空数组。"
+                       if self_review else "\n本次为无自检对照：直接回答原问题，follow_up_queries 返回空数组，宿主不会补充查询。")
     emit(f"启动 {backend}，模型 {metadata['model']}；报告目录：{run_dir}")
     try:
+        from .self_review import refine
         if backend == "codex":
             from .codex_backend import run_codex
             response, details = run_codex(timed_question, run_dir, MODEL, reasoning, use_memory)
             metadata.update(details, finish_reason="completed")
+            metadata["backend_turns"] = [details]
+            def revise_codex(prompt):
+                revised, turn_details = run_codex(prompt, run_dir, MODEL, reasoning, use_memory)
+                metadata["backend_turns"].append(turn_details)
+                return revised
+            response = refine(response, timed_question, run_dir, revise_codex, enabled=self_review, progress=emit)
         else:
             from .progress import ProgressFeed
             with ProgressFeed(run_dir / "progress.jsonl", emit), make_harness(run_dir, use_memory, reasoning, settings, show_reasoning) as harness:
@@ -104,16 +117,22 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
                         emit("工具已返回，模型继续分析…")
                     elif event.get("type") == "llm/retry":
                         emit("模型请求遇到暂时错误，Harness 正在等待重试…")
-                result = harness.run(timed_question, session_id="research-" + run_id, on_notification=notify)
-            metadata.update(session_id=result.session_id, finish_reason=result.finish_reason, api="responses")
-            metadata["event_counts"] = {}
-            for event in result.events:
-                event_type = event.get("type", "unknown")
-                metadata["event_counts"][event_type] = metadata["event_counts"].get(event_type, 0) + 1
-            response = result.final_response
-            (run_dir / "response.txt").write_text(response + "\n", encoding="utf-8")
-            if result.finish_reason != "completed":
-                raise ValueError(harness_failure(result.events, result.finish_reason))
+                metadata["event_counts"] = {}
+                def call_harness(prompt):
+                    result = harness.run(prompt, session_id="research-" + run_id, on_notification=notify)
+                    metadata.update(session_id=result.session_id, finish_reason=result.finish_reason, api="responses")
+                    for event in result.events:
+                        event_type = event.get("type", "unknown")
+                        metadata["event_counts"][event_type] = metadata["event_counts"].get(event_type, 0) + 1
+                    if result.finish_reason != "completed":
+                        raise ValueError(harness_failure(result.events, result.finish_reason))
+                    return result.final_response
+                response = call_harness(timed_question)
+                response = refine(response, timed_question, run_dir, call_harness, enabled=self_review, progress=emit)
+        (run_dir / "response.txt").write_text(response + "\n", encoding="utf-8")
+        review_trace = json.loads((run_dir / "self_review.json").read_text())
+        metadata["self_review_rounds"] = len(review_trace["rounds"])
+        metadata["self_review_stop_reason"] = review_trace["stop_reason"]
         metadata["elapsed_seconds"] = round(time.monotonic() - started, 3)
         report = parse_report(response)
         emit("正在核验报告数值与证据…")
@@ -134,11 +153,13 @@ def run_research(question: str, use_memory: bool = True, reasoning: str = "mediu
         rendered += (f"\n\n已核验 {validation['checked_claim_count']} 条结构化数值；文字解释和因果判断仍需人工审阅。\n"
                      if report["claims"] else "\n\n本报告没有可核验的结构化数值，已记录工具返回的数据不可用状态。\n")
         (run_dir / "report.md").write_text(rendered, encoding="utf-8")
-        if use_memory:
+        if use_memory and report["claims"]:
             Memory(ROOT / ".dsh/state/research.sqlite3").save(run_id, question, report, validation["source_refs"])
-        metadata.update(status="completed", checked_claim_count=validation["checked_claim_count"])
+        metadata.update(status="completed", analysis_status="available" if report["claims"] else "unavailable",
+                        checked_claim_count=validation["checked_claim_count"])
         write_json(run_dir / "run.json", metadata)
-        emit(f"完成，{validation['checked_claim_count']} 条结构化数值核验通过。")
+        emit(f"完成，{validation['checked_claim_count']} 条结构化数值核验通过。" if report["claims"]
+             else "未取得可用数据，已保存原因说明；本次未完成数值分析。")
         return report, run_dir
     except Exception as exc:
         message = str(exc)

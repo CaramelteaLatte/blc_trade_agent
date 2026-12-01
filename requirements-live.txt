@@ -1,0 +1,2 @@
+-r requirements-forecast.txt
+httpx[socks]==0.28.1

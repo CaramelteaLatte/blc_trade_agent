@@ -1,0 +1,177 @@
+[
+  {
+    "batch": 1,
+    "arm": "A",
+    "successful": 14,
+    "attempts": 24,
+    "successful_only_median_seconds": 15.0485,
+    "strict_field_mismatches": [
+      {
+        "id": "M2-A-r1",
+        "field": "top_hour_utc",
+        "actual": "2026-10-08T15:00:00Z",
+        "expected": "2026-10-08T15"
+      },
+      {
+        "id": "M2-A-r2",
+        "field": "top_hour_utc",
+        "actual": "2026-10-08T15:00:00Z",
+        "expected": "2026-10-08T15"
+      }
+    ],
+    "status_mismatches": [],
+    "draft_pairs_eligible": 0,
+    "draft_improved": 0,
+    "draft_unchanged": 0,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  },
+  {
+    "batch": 1,
+    "arm": "B",
+    "successful": 11,
+    "attempts": 24,
+    "successful_only_median_seconds": 25.172,
+    "strict_field_mismatches": [],
+    "status_mismatches": [
+      {
+        "id": "L2-B-r2",
+        "actual": "answered",
+        "expected": "partial"
+      }
+    ],
+    "draft_pairs_eligible": 0,
+    "draft_improved": 0,
+    "draft_unchanged": 0,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  },
+  {
+    "batch": 1,
+    "arm": "C",
+    "successful": 11,
+    "attempts": 24,
+    "successful_only_median_seconds": 26.569,
+    "strict_field_mismatches": [],
+    "status_mismatches": [],
+    "draft_pairs_eligible": 11,
+    "draft_improved": 0,
+    "draft_unchanged": 11,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  },
+  {
+    "batch": 2,
+    "arm": "A",
+    "successful": 24,
+    "attempts": 24,
+    "successful_only_median_seconds": 13.1685,
+    "strict_field_mismatches": [
+      {
+        "id": "M2-A-r1",
+        "field": "top_hour_utc",
+        "actual": "2026-10-08T15:00:00Z",
+        "expected": "2026-10-08T15"
+      },
+      {
+        "id": "M2-A-r2",
+        "field": "top_hour_utc",
+        "actual": "2026-10-08T15:00:00Z",
+        "expected": "2026-10-08T15"
+      }
+    ],
+    "status_mismatches": [
+      {
+        "id": "L2-A-r1",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "M3-A-r1",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "L2-A-r2",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "M3-A-r2",
+        "actual": "answered",
+        "expected": "partial"
+      }
+    ],
+    "draft_pairs_eligible": 0,
+    "draft_improved": 0,
+    "draft_unchanged": 0,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  },
+  {
+    "batch": 2,
+    "arm": "B",
+    "successful": 24,
+    "attempts": 24,
+    "successful_only_median_seconds": 19.447,
+    "strict_field_mismatches": [],
+    "status_mismatches": [
+      {
+        "id": "M3-B-r2",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "M3-B-r1",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "L2-B-r1",
+        "actual": "answered",
+        "expected": "partial"
+      }
+    ],
+    "draft_pairs_eligible": 0,
+    "draft_improved": 0,
+    "draft_unchanged": 0,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  },
+  {
+    "batch": 2,
+    "arm": "C",
+    "successful": 24,
+    "attempts": 24,
+    "successful_only_median_seconds": 28.933,
+    "strict_field_mismatches": [],
+    "status_mismatches": [
+      {
+        "id": "M3-C-r2",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "M3-C-r1",
+        "actual": "answered",
+        "expected": "partial"
+      },
+      {
+        "id": "L2-C-r2",
+        "actual": "answered",
+        "expected": "partial"
+      }
+    ],
+    "draft_pairs_eligible": 24,
+    "draft_improved": 0,
+    "draft_unchanged": 24,
+    "draft_worsened": 0,
+    "draft_full_task_improved": 0,
+    "draft_full_task_worsened": 0
+  }
+]

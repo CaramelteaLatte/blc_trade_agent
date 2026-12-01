@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 from pathlib import Path
 
-from scripts.audit_data import SWAP
+from .raw_data import SWAP
 from .data_tools import ROOT, POOL, Dataset, DataError, sha256
 
 PLAN = ROOT / "research/study_plan.json"
@@ -72,6 +72,7 @@ def decode_swap(log):
                 "block": int(log["blockNumber"], 16), "tx_index": int(log["transactionIndex"], 16),
                 "log_index": int(log["logIndex"], 16), "tx_hash": log["transactionHash"],
                 "amount0_raw": a0, "amount1_raw": a1, "sqrt_price_x96": sqrt,
+                "liquidity": liquidity, "tick": tick,
                 "price": float(price), "price_exact": format(price, "f")}
     except (KeyError, ValueError, TypeError, OverflowError):
         raise DataError("Invalid Swap ABI, timestamp, signed amounts or tick/price relationship.") from None
@@ -81,9 +82,6 @@ def load_swaps(plan, data_dir=None):
     dataset = Dataset(data_dir)
     dates = dataset._dates(plan["start_utc"][:10], plan["end_utc_exclusive"][:10])
     refs = dataset._evidence(dates)
-    if data_dir is not None:
-        for ref in refs:
-            ref["file"] = str(dataset.root / "raw" / Path(ref["file"]).name)
     swaps, source_files = [], []
     for day in dates:
         raw = dataset.root / "raw" / f"events_{day}.ndjson"
@@ -426,7 +424,7 @@ def run_study(plan_path=PLAN, *, data_dir=None, output_root=None, plot=False, pr
         from .research_plot import draw_study
         draw_study(folder, hours, samples, analysis, plan)
     source_paths = [Path(__file__), ROOT / "onchain_agent/research_plot.py", ROOT / "onchain_agent/data_tools.py",
-                    ROOT / "scripts/audit_data.py", ROOT / "requirements.txt", ROOT / "requirements-research.txt"]
+                    ROOT / "onchain_agent/raw_data.py", ROOT / "scripts/audit_data.py", ROOT / "requirements.txt", ROOT / "requirements-research.txt"]
     manifest = {"status": "complete", "study_id": plan["study_id"], "run_id": run_id,
                 "generated_at_utc": datetime.now(timezone.utc).isoformat(), "python": sys.version,
                 "data_sources": sources, "plan_sha256": plan_digest,

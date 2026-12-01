@@ -22,7 +22,7 @@ def parse_report(text: str) -> dict:
 
 def validate_report(report: dict, observations: list[dict]) -> dict:
     facts, refs, errors = {}, {}, []
-    dataset_tools = {"get_daily_metrics", "compare_periods", "get_large_trades", "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"}
+    dataset_tools = {"get_live_eth_forecast", "get_online_forecast_status", "get_eth_forecast", "get_forecast_study", "get_data_quality", "get_trade_structure", "compare_volume_drivers", "get_daily_metrics", "get_period_metrics", "compare_periods", "get_large_trades", "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"}
     if not any(item["tool"] in dataset_tools for item in observations):
         errors.append("No dataset tool was called in this run.")
     for item in observations:
@@ -34,6 +34,12 @@ def validate_report(report: dict, observations: list[dict]) -> dict:
             continue
         if result.get("data_mode") == "historical_research" and result.get("study_complete") is not True:
             errors.append("Research facts came from an incomplete study.")
+            continue
+        if result.get("data_mode") in {"forecast_evaluation", "online_evaluation"} and result.get("study_complete") is not True:
+            errors.append("Forecast evaluation is incomplete.")
+            continue
+        if result.get("data_mode") in {"historical_forecast", "prospective_forecast"} and result.get("forecast_complete") is not True:
+            errors.append("Forecast inputs or model validation are incomplete.")
             continue
         for fact in result.get("facts", []):
             if fact["id"] in facts and fact != facts[fact["id"]]:

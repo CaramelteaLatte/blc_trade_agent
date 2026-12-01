@@ -1,0 +1,12 @@
+{
+  "date_utc": "2026-11-04",
+  "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+  "rpc_provider": "Alchemy Ethereum Mainnet",
+  "complete": true,
+  "chunks": 718,
+  "logs": 6496,
+  "bytes": 5773517,
+  "first_block": 26337723,
+  "last_block": 26344898,
+  "last_completed_block": 26344898
+}

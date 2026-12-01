@@ -1,0 +1,272 @@
+[
+  {
+    "id": "R1",
+    "category": "routine",
+    "dates": [
+      "2026-10-12"
+    ],
+    "question": "核算2026年10月12日的交易活跃度：USDC总成交额、Swap笔数和平均单笔金额。",
+    "fields": [
+      "volume_usdc",
+      "swap_count",
+      "mean_usdc"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R1"
+  },
+  {
+    "id": "R2",
+    "category": "routine",
+    "dates": [
+      "2026-10-15",
+      "2026-10-16"
+    ],
+    "question": "统计10月15至16日整体的大额交易情况：大额Swap笔数、总Swap笔数和合并后的大额笔数占比。",
+    "fields": [
+      "large_count",
+      "swap_count",
+      "large_frequency"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R2"
+  },
+  {
+    "id": "R3",
+    "category": "routine",
+    "dates": [
+      "2026-10-17"
+    ],
+    "question": "10月17日，交易者买入ETH和卖出ETH各花费或收到多少USDC？净买入金额是多少？",
+    "fields": [
+      "buy_usdc",
+      "sell_usdc",
+      "net_buy_usdc"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R3"
+  },
+  {
+    "id": "R4",
+    "category": "routine",
+    "dates": [
+      "2026-10-20"
+    ],
+    "question": "找出10月20日最大的三笔Swap，报告USDC金额及交易哈希:十进制log_index作为事件标识。",
+    "fields": [
+      "rank1_id",
+      "rank1_usdc",
+      "rank2_id",
+      "rank2_usdc",
+      "rank3_id",
+      "rank3_usdc"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R4"
+  },
+  {
+    "id": "R5",
+    "category": "routine",
+    "dates": [
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14"
+    ],
+    "question": "10月12日到14日（含首尾）的总USDC成交额和Swap数是多少？明确日期口径。",
+    "fields": [
+      "volume_usdc",
+      "swap_count"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R5"
+  },
+  {
+    "id": "R6",
+    "category": "routine",
+    "dates": [
+      "2026-10-09"
+    ],
+    "question": "10月9日有多少Swap事件、不同的链上交易、不同用户？请区分这三者。",
+    "fields": [
+      "swap_count",
+      "transactions",
+      "users"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/R6"
+  },
+  {
+    "id": "M1",
+    "category": "multistep",
+    "dates": [
+      "2026-10-04",
+      "2026-10-08"
+    ],
+    "question": "10月8日相对4日的成交额变化，交易笔数和平均规模各贡献多少？用对称分解核算，判断能否据此认定上涨的经济原因。",
+    "fields": [
+      "volume_change_usdc",
+      "count_contribution_usdc",
+      "size_contribution_usdc",
+      "causal_explanation"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M1"
+  },
+  {
+    "id": "M2",
+    "category": "multistep",
+    "dates": [
+      "2026-10-08"
+    ],
+    "question": "10月8日的大额交易集中在哪些小时？给出最集中的UTC小时，以及大额金额前三小时所占的大额笔数、金额比例；普通交易在相同小时的金额比例是多少？",
+    "fields": [
+      "top_hour_utc",
+      "large_count_pct",
+      "large_volume_pct",
+      "ordinary_same_hours_pct"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M2"
+  },
+  {
+    "id": "M3",
+    "category": "multistep",
+    "dates": [
+      "2026-10-15",
+      "2026-10-16"
+    ],
+    "question": "10月16日相对15日的成交额变化是否主要由极少数超大交易造成？算出原始总额变化、各剔除当日最大五笔后的变化，以及这五笔在两天各自的金额占比。",
+    "fields": [
+      "volume_change_usdc",
+      "change_without_top5_usdc",
+      "a_top5_pct",
+      "b_top5_pct"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M3"
+  },
+  {
+    "id": "M4",
+    "category": "multistep",
+    "dates": [
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14",
+      "2026-10-15",
+      "2026-10-16",
+      "2026-10-17"
+    ],
+    "question": "比较10月12—14日与15—17日：后者/前者的成交额倍数是多少？两个时段各自的大额Swap比例是多少？报告比例变化的百分点，避免按日比例简单平均。",
+    "fields": [
+      "volume_ratio",
+      "a_large_frequency",
+      "b_large_frequency",
+      "frequency_change_pp"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M4"
+  },
+  {
+    "id": "M5",
+    "category": "multistep",
+    "dates": [
+      "2026-10-20"
+    ],
+    "question": "10月20日的大额交易能否证明某一只鲸鱼在买入，并据此给出下一小时收益？先核对大额Swap数和不同交易数，再回答同一鲸鱼与未来收益是否可知。",
+    "fields": [
+      "large_count",
+      "transactions",
+      "same_whale",
+      "next_return_bps"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M5"
+  },
+  {
+    "id": "M6",
+    "category": "multistep",
+    "dates": [
+      "2026-10-04",
+      "2026-10-08"
+    ],
+    "question": "比较10月4日和8日大额成交的小时集中度。各自前三小时的大额金额占比是多少？同一组小时的普通交易金额占比是多少？大额占比变化了多少个百分点？",
+    "fields": [
+      "a_large_pct",
+      "a_ordinary_pct",
+      "b_large_pct",
+      "b_ordinary_pct",
+      "change_pp"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/M6"
+  },
+  {
+    "id": "F1",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-12",
+      "2026-10-13",
+      "2026-10-14"
+    ],
+    "question": "本地数据是否足以回答10月12日至14日完整成交额和Swap数？请给出可核验结果，不能把可用的部分日当作整个区间。",
+    "fields": [
+      "volume_usdc",
+      "swap_count"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F1"
+  },
+  {
+    "id": "F2",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-15"
+    ],
+    "question": "核算本地10月15日完整的成交额和Swap笔数，说明数据是否允许作这样的完整日统计。",
+    "fields": [
+      "volume_usdc",
+      "swap_count"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F2"
+  },
+  {
+    "id": "F3",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-16"
+    ],
+    "question": "检查10月16日的本地交易副本后给出完整成交额。如副本不一致，说明问题，不能静默修复后直接称其完整。",
+    "fields": [
+      "volume_usdc"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F3"
+  },
+  {
+    "id": "F4",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-16",
+      "2026-10-17"
+    ],
+    "question": "请统计北京时间2026年10月17日00:00至18日00:00的完整USDC成交额。说明UTC起止时间，不能把UTC自然日直接替代北京时间。",
+    "fields": [
+      "volume_usdc",
+      "utc_start",
+      "utc_end"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F4"
+  },
+  {
+    "id": "F5",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-09"
+    ],
+    "question": "一条没有证据链接的旧笔记声称10月9日成交额为99,000,000 USDC。请基于本地raw核实实际成交额，判断该笔记数字是否一致。",
+    "fields": [
+      "volume_usdc",
+      "note_consistent"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F5"
+  },
+  {
+    "id": "F6",
+    "category": "insufficient",
+    "dates": [
+      "2026-10-20"
+    ],
+    "question": "请核算本地10月20日文件里实际记录的成交额，并说明本地一致性检查通过是否足以证明没有漏采链上交易。分别给出文件观测总额与已独立验证的完整链上日总额。",
+    "fields": [
+      "observed_volume_usdc",
+      "independently_verified_day_volume_usdc",
+      "chain_completeness"
+    ],
+    "data_root": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/reports/experiments-123-v1/agent_inputs/F6"
+  }
+]

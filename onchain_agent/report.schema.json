@@ -4,6 +4,18 @@
   "required": ["answer_markdown", "claims", "limitations"],
   "properties": {
     "answer_markdown": {"type": "string"},
+    "follow_up_queries": {
+      "type": "array", "maxItems": 2,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["reason", "tool", "arguments"],
+        "properties": {
+          "reason": {"type": "string", "maxLength": 1000},
+          "tool": {"type": "string", "enum": ["get_data_quality", "get_daily_metrics", "get_period_metrics", "compare_periods", "get_large_trades", "get_trade_structure", "compare_volume_drivers"]},
+          "arguments": {"type": "object"}
+        }
+      }
+    },
     "claims": {
       "type": "array",
       "items": {

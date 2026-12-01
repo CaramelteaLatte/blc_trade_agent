@@ -1,0 +1,49 @@
+# Batch 2 — controlled agent comparison
+
+> **0/72 attempts failed.** Consult [all batches and diagnostics](../README.md) and [scoring caveats](../../review_notes.md) before interpreting comparisons.
+
+> 12 designed sample tasks × 3 arms × 2 repetitions. Pilot results; no forecast accuracy or trading profitability claim.
+
+Same gateway model ID `gpt-6.1-sol`, low reasoning, 3,000 output tokens per request. A: no tools; B: packet calculator; C: same calculator plus bounded evidence review. Each trial has a fresh session and no research memory. Reference answers come from a separate SQLite implementation; independent human review is pending.
+
+| Arm | Answer slots correct | Full task pass | Failed trials | Correct data-gap rejection | Median seconds | Tool calls | Reported tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A | 62/64 (96.9%) | 18/24 | 0 | 6/6 | 13.2 | 0 | 210,940 |
+| B | 64/64 (100.0%) | 21/24 | 0 | 6/6 | 19.4 | 42 | 586,519 |
+| C | 64/64 (100.0%) | 21/24 | 0 | 6/6 | 28.9 | 27 | 687,856 |
+
+![Accuracy](accuracy.png)
+
+![Efficiency](efficiency.png)
+
+Full-task pass requires all requested slots, correct status, required boundary codes and known evidence IDs. This does not certify that the prose contains no unsupported claims. Failed calls count as zero. Decimal tolerance: 0.000001; integer counts and text IDs must be exact. Completion counts field presence, including explicit nulls.
+
+Token figures are usage reported by the gateway, not a billing statement. Cached input is reported separately in trials.csv. Calls without usage remain marked missing; no dollar cost is inferred. Latency includes fresh Harness startup, tools and review, and excludes queue time. C can spend more calls and is not compute-matched with B.
+
+The three faulty-packet cases are injected tests, not findings that the source data is corrupt. Valid samples contain deliberately selected events, not full days. These results do not evaluate RPC availability, date routing, production memory, full-day production tools, the unmodified production review pipeline, forecast models or live trading.
+
+Within-C draft → final: {"improved": 0, "unchanged": 24, "worsened": 0}. Paired answer-slot comparisons: {"A_to_B": {"better": 2, "equal": 22, "worse": 0}, "B_to_C": {"better": 0, "equal": 24, "worse": 0}}.
+
+- [Every scheduled trial](trials.csv)
+- [Machine-readable summary](summary.json)
+- [Responses and pending qualitative review](qualitative_review.json)
+- [Frozen protocol and source hashes](seal.json)
+
+## Case results (correct / requested slots)
+
+| Case | A r1 | A r2 | B r1 | B r2 | C r1 | C r2 |
+|---|---:|---:|---:|---:|---:|---:|
+| L1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
+| L2 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| L3 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 | 6/6 |
+| D1 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| D2 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| D3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| M1 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| M2 | 3/4 | 3/4 | 4/4 | 4/4 | 4/4 | 4/4 |
+| M3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 | 3/3 |
+| F1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
+| F2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 | 2/2 |
+| F3 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 |
+
+The raw C draft-to-final aggregate includes zero-versus-zero failed records. Use eligible, successful draft pairs in [diagnostics](../diagnostics.json) when interpreting review effects.

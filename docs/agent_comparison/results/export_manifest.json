@@ -1,0 +1,31 @@
+{
+  "kind": "shareable outputs, not a blockchain attestation",
+  "files": {
+    "README.md": "ae1d403640fa4f4288eff5546bdad3128ef6f3ee839c935a8f12416de576630c",
+    "batch-1/README.md": "52c17df8ec11f56b4851e7fe133f0d5ed16ef462efcfc06a4af0e1363fd25d75",
+    "batch-1/accuracy.pdf": "1ba7fba6a78d20ad2225d72adf300e8287d49bd26e5b0f22286d96c6e1cb5666",
+    "batch-1/accuracy.png": "a475bda0a08a3117928d2ac3fd0768c95144b64d820a5d3cbe71d67d723d5bf4",
+    "batch-1/accuracy.svg": "94301e4f307ac9cd058bad1c57afeb9870f5a63a3e8643d13f9cae40853a6f92",
+    "batch-1/efficiency.pdf": "8be1cbe782f013ef0f4228a506000b37223868c6192d9baf0f9d3de9e1932e32",
+    "batch-1/efficiency.png": "5095ed7c1af8193b9c27267ff27e79f9fc42e2eda33a4c25ecd3fb1c569421c4",
+    "batch-1/efficiency.svg": "469b8c233fb479ea7e9f117e77c133578ba1479a199609b041efc87171909bd7",
+    "batch-1/qualitative_review.json": "8fbd9d19ff74348cd0e50a04b4992bddf6b28cfdf62d3234dcc1ab6d7599600c",
+    "batch-1/seal.json": "c9cf8b2f8d137eb4d56bb7428b9cdc4e7b21120e5ae60ad93316382d6d6ca449",
+    "batch-1/summary.json": "f070be89f2ada10a5c222415eab7832d9474648860b7a589638264397ad01330",
+    "batch-1/trials.csv": "8f52503b85e5070afa7887a684a6c9cf2d6b93801d6bbe9822a58d730f0e66c9",
+    "batch-2/README.md": "c968ff36cfaabfcbb39868bac17569694ae0c3aea221f062993ec75153b57465",
+    "batch-2/accuracy.pdf": "607c28e87a86d2cd3a43a5bdb3b6ed80223778c2a4f5b5945edb2b858c58ad88",
+    "batch-2/accuracy.png": "ac91d0329cba1c0e57bbe7e152dba97a36ebb08c7b4a9987665f65d16018472f",
+    "batch-2/accuracy.svg": "a7e1d1e02b3260a0b9050df169299fa5ea3cde6aac9a78f7ce034110cd18962d",
+    "batch-2/efficiency.pdf": "1da050acd5ad3c1025df18b8409364d72f9c19da833433ad6a8b9e186969b0cc",
+    "batch-2/efficiency.png": "61cf6dea85043e8bdf1774e600bfece6c58d608ea4311d7639e1606280e2211c",
+    "batch-2/efficiency.svg": "35a0cdb673195d9fedcd25d0a3e9253d2ae7182cb5a364c2c531fce0eccfbd4d",
+    "batch-2/qualitative_review.json": "ff9c889e499d341113f830670a63c948918ac9cb83b4d3a16e3f4a0f57d76293",
+    "batch-2/seal.json": "c9cf8b2f8d137eb4d56bb7428b9cdc4e7b21120e5ae60ad93316382d6d6ca449",
+    "batch-2/summary.json": "13a8cffb41c803a53b16a2a09350e0afb380fd20de837c82aa699ca6f7159429",
+    "batch-2/trials.csv": "f5b048add44004542714b38830c1c1df94b7142020855126cdf20166c79e2dcb",
+    "diagnostics.json": "a66e2b1229bfa72642101d8efa601e7686443f51d7b1145a157771db3d595668",
+    "review_cards.json": "70c99ccfcd0479251c29f4a66939fac55e298a1749589a77b4039cfd01942a74",
+    "review_mapping.json": "14823952f811db572cf293d3e1248f3dddd466c44897c739e8f722aee3f96c9b"
+  }
+}

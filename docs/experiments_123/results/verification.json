@@ -1,0 +1,9 @@
+{
+  "recorded_at_utc": "2026-11-30T07:43:56.964920+00:00",
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "tests": 136,
+  "seconds": 13.57,
+  "passed": true,
+  "new_experiment_tests": 10,
+  "nonfatal_resource_warnings": "Existing SDK/raw-data resource warnings were emitted; test results passed. Frozen source files were not modified to suppress warnings."
+}

@@ -94,7 +94,10 @@ class QuestionArtifactTests(unittest.TestCase):
             result, output = run_questions(output_root=folder)
             # Independently parse the raw ABI rather than using the feature builder.
             amounts, large, buy, sell = [], [], [], []
+            study_plan = json.loads((ROOT / "research/study_plan.json").read_text())
             for path in (ROOT / "data/raw").glob("events_*.ndjson"):
+                if not study_plan["start_utc"][:10] <= path.stem[7:] < study_plan["end_utc_exclusive"][:10]:
+                    continue
                 for line in path.read_bytes().splitlines():
                     log = json.loads(line)
                     if log["topics"][0] != SWAP:

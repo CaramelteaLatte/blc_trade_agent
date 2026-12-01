@@ -1,0 +1,1066 @@
+{
+  "created_at_utc": "2026-11-30T06:55:40.923757+00:00",
+  "policies": {
+    "no_structural_gate": {
+      "clean": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_1pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.577878216759245,
+        "mae_bps": 16.49748177218945,
+        "interval_score": 101.8397381509006,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0756358567222238
+      },
+      "random_5pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53403932780224,
+        "mae_bps": 16.437162560771338,
+        "interval_score": 101.70132439006427,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.15907087079337826
+      },
+      "random_10pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53688187579602,
+        "mae_bps": 16.561883863090163,
+        "interval_score": 102.24330472190083,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.41368097848986424
+      },
+      "known_gap_5m": {
+        "n": 48,
+        "coverage": 0.8541666666666666,
+        "mean_width_bps": 62.44810100120328,
+        "mae_bps": 16.735574630601903,
+        "interval_score": 104.40744677850527,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.7374746275945573
+      },
+      "known_gap_15m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "known_gap_60m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "duplicate": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "stale_20m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "rpc_timeout": {
+        "n": 48,
+        "coverage": 0.8541666666666666,
+        "mean_width_bps": 62.64212483668111,
+        "mae_bps": 16.813478535283874,
+        "interval_score": 105.2316916823036,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.5595768911371922
+      },
+      "repair_unavailable": {
+        "n": 48,
+        "coverage": 0.8541666666666666,
+        "mean_width_bps": 62.64212483668111,
+        "mae_bps": 16.813478535283874,
+        "interval_score": 105.2316916823036,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.5595768911371922
+      },
+      "verified_empty_batch": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      }
+    },
+    "current_gate": {
+      "clean": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_1pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.577878216759245,
+        "mae_bps": 16.49748177218945,
+        "interval_score": 101.8397381509006,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0756358567222238
+      },
+      "random_5pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53403932780224,
+        "mae_bps": 16.437162560771338,
+        "interval_score": 101.70132439006427,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.15907087079337826
+      },
+      "random_10pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53688187579602,
+        "mae_bps": 16.561883863090163,
+        "interval_score": 102.24330472190083,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.41368097848986424
+      },
+      "known_gap_5m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "known_gap_15m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "known_gap_60m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "duplicate": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "stale_20m": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "rpc_timeout": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "repair_unavailable": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "verified_empty_batch": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      }
+    },
+    "gate_and_repair": {
+      "clean": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_1pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.577878216759245,
+        "mae_bps": 16.49748177218945,
+        "interval_score": 101.8397381509006,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0756358567222238
+      },
+      "random_5pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53403932780224,
+        "mae_bps": 16.437162560771338,
+        "interval_score": 101.70132439006427,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.15907087079337826
+      },
+      "random_10pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.53688187579602,
+        "mae_bps": 16.561883863090163,
+        "interval_score": 102.24330472190083,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 48,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.41368097848986424
+      },
+      "known_gap_5m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "known_gap_15m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "known_gap_60m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "duplicate": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "stale_20m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "rpc_timeout": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      },
+      "repair_unavailable": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 48,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": null
+      },
+      "verified_empty_batch": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 0,
+        "mean_point_deviation_bps": 0.0
+      }
+    },
+    "independent_check_and_repair_simulated": {
+      "clean": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_1pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_5pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "random_10pct": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "known_gap_5m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "known_gap_15m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "known_gap_60m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "duplicate": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "stale_20m": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "rpc_timeout": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 48,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      },
+      "repair_unavailable": {
+        "n": 0,
+        "windows": 48,
+        "accepted": 0,
+        "rejected": 48,
+        "detected": 48,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 48,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": null
+      },
+      "verified_empty_batch": {
+        "n": 48,
+        "coverage": 0.875,
+        "mean_width_bps": 62.555121945005,
+        "mae_bps": 16.511491671451868,
+        "interval_score": 101.81698187914635,
+        "windows": 48,
+        "accepted": 48,
+        "rejected": 0,
+        "detected": 0,
+        "undetected_corruption": 0,
+        "repaired": 0,
+        "repair_units": 0,
+        "independent_check_units": 48,
+        "mean_point_deviation_bps": 0.0
+      }
+    }
+  },
+  "controls": [
+    {
+      "decision_utc": "2026-11-01T00:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26308724
+    },
+    {
+      "decision_utc": "2026-11-01T10:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26311712
+    },
+    {
+      "decision_utc": "2026-11-01T20:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26314700
+    },
+    {
+      "decision_utc": "2026-11-02T06:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26317690
+    },
+    {
+      "decision_utc": "2026-11-02T16:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26320677
+    },
+    {
+      "decision_utc": "2026-11-03T02:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26323670
+    },
+    {
+      "decision_utc": "2026-11-03T12:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26326661
+    },
+    {
+      "decision_utc": "2026-11-03T22:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26329647
+    },
+    {
+      "decision_utc": "2026-11-04T08:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26332642
+    },
+    {
+      "decision_utc": "2026-11-04T18:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26335642
+    },
+    {
+      "decision_utc": "2026-11-05T04:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26338650
+    },
+    {
+      "decision_utc": "2026-11-05T14:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26341609
+    },
+    {
+      "decision_utc": "2026-11-06T00:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26344603
+    },
+    {
+      "decision_utc": "2026-11-06T10:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26347599
+    },
+    {
+      "decision_utc": "2026-11-06T20:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26350586
+    },
+    {
+      "decision_utc": "2026-11-07T06:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26353577
+    },
+    {
+      "decision_utc": "2026-11-07T16:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26356571
+    },
+    {
+      "decision_utc": "2026-11-08T02:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26359554
+    },
+    {
+      "decision_utc": "2026-11-08T12:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26362538
+    },
+    {
+      "decision_utc": "2026-11-08T22:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26365530
+    },
+    {
+      "decision_utc": "2026-11-09T08:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26368524
+    },
+    {
+      "decision_utc": "2026-11-09T18:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26371514
+    },
+    {
+      "decision_utc": "2026-11-10T04:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26374503
+    },
+    {
+      "decision_utc": "2026-11-10T14:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26377501
+    },
+    {
+      "decision_utc": "2026-11-11T00:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26380486
+    },
+    {
+      "decision_utc": "2026-11-11T10:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26383482
+    },
+    {
+      "decision_utc": "2026-11-11T20:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26386466
+    },
+    {
+      "decision_utc": "2026-11-12T06:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26389455
+    },
+    {
+      "decision_utc": "2026-11-12T16:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26392444
+    },
+    {
+      "decision_utc": "2026-11-13T02:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26395437
+    },
+    {
+      "decision_utc": "2026-11-13T12:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26398424
+    },
+    {
+      "decision_utc": "2026-11-13T22:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26401416
+    },
+    {
+      "decision_utc": "2026-11-14T08:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26404409
+    },
+    {
+      "decision_utc": "2026-11-14T18:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26407400
+    },
+    {
+      "decision_utc": "2026-11-15T04:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26410395
+    },
+    {
+      "decision_utc": "2026-11-15T14:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26413385
+    },
+    {
+      "decision_utc": "2026-11-16T00:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26416372
+    },
+    {
+      "decision_utc": "2026-11-16T10:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26419374
+    },
+    {
+      "decision_utc": "2026-11-16T20:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26422365
+    },
+    {
+      "decision_utc": "2026-11-17T06:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26425354
+    },
+    {
+      "decision_utc": "2026-11-17T16:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26428349
+    },
+    {
+      "decision_utc": "2026-11-18T02:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26431341
+    },
+    {
+      "decision_utc": "2026-11-18T12:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26434328
+    },
+    {
+      "decision_utc": "2026-11-18T22:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26437324
+    },
+    {
+      "decision_utc": "2026-11-19T08:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26440307
+    },
+    {
+      "decision_utc": "2026-11-19T18:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26443308
+    },
+    {
+      "decision_utc": "2026-11-20T04:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26446299
+    },
+    {
+      "decision_utc": "2026-11-20T14:00:00+00:00",
+      "clean_issue": null,
+      "empty_block": 26449292
+    }
+  ],
+  "sources": [
+    {
+      "path": "data/raw/events_2026-10-30.ndjson",
+      "sha256": "0396d59791eb76eb958e34eee55f7290fa924df111a5bb73b14a44d7d7fcd13a"
+    },
+    {
+      "path": "data/raw/events_2026-10-31.ndjson",
+      "sha256": "9a0928ead58960c2069da53ea7749823ab5f55217e524f3b6308925a783156d5"
+    },
+    {
+      "path": "data/raw/events_2026-11-01.ndjson",
+      "sha256": "a54673e3c81ecbdf026d0910f70b5372b1346b44a6b289233c3cd1de76147ec3"
+    },
+    {
+      "path": "data/raw/events_2026-11-02.ndjson",
+      "sha256": "388a02a6ba83880fbd342ee9440ba01dc7ae2db2eb0f3503df71c7bf17363f47"
+    },
+    {
+      "path": "data/raw/events_2026-11-03.ndjson",
+      "sha256": "71075b5dc47087f071914a4948f0e800c1418dcfaef1150d347da8080ae2c5b9"
+    },
+    {
+      "path": "data/raw/events_2026-11-04.ndjson",
+      "sha256": "a85260bdd26ce416f184e05056acc0ea5ed60d5f972502cc9d39059b46d0ab4a"
+    },
+    {
+      "path": "data/raw/events_2026-11-05.ndjson",
+      "sha256": "cf0207f0412c1ac42820eeee716be4e01510623976e8cec877af14eed4bf4e5b"
+    },
+    {
+      "path": "data/raw/events_2026-11-06.ndjson",
+      "sha256": "bf14a8be67d3c967353598663428d596cb4ca2369488c10b58259fcc8eac9b35"
+    },
+    {
+      "path": "data/raw/events_2026-11-07.ndjson",
+      "sha256": "faa0dd37aa81f96f84cbf23ab7c0222fbeab2723e3715a0f69699afe41beb30f"
+    },
+    {
+      "path": "data/raw/events_2026-11-08.ndjson",
+      "sha256": "98c7e515cbca6298418823bb2acbde243f7872538661e3b52bab9595da9d9870"
+    },
+    {
+      "path": "data/raw/events_2026-11-09.ndjson",
+      "sha256": "570499a48c91ca6baa9920cef12d67513aed03679c4d3a0caa7d6835147897d7"
+    },
+    {
+      "path": "data/raw/events_2026-11-10.ndjson",
+      "sha256": "ea4013757ceba04c662a139d5aa0d3734566f7c665081c2a8922dbf7065d1903"
+    },
+    {
+      "path": "data/raw/events_2026-11-11.ndjson",
+      "sha256": "872db30534498a28da38e1c48b07206e88b96e27836e1b36ad8331274a2b15fe"
+    },
+    {
+      "path": "data/raw/events_2026-11-12.ndjson",
+      "sha256": "d6021e622a3a7280d492ab61f90e0b37ad50dd8c7bd9c653c352de6276bc80e5"
+    },
+    {
+      "path": "data/raw/events_2026-11-13.ndjson",
+      "sha256": "7f9cf4327069606582f3a358efd37bbcab3df56fab6122b8a87e7e418b5f8df7"
+    },
+    {
+      "path": "data/raw/events_2026-11-14.ndjson",
+      "sha256": "1f86aa479e6a6a1163afe3572019d7a41f121e28510430985817d68b0268d3e5"
+    },
+    {
+      "path": "data/raw/events_2026-11-15.ndjson",
+      "sha256": "fc11d5019f2f978d7de978aab39382c5dc38c57877912939f5ce661cad948a4b"
+    },
+    {
+      "path": "data/raw/events_2026-11-16.ndjson",
+      "sha256": "ff3ef468f50ab28fdfee1c08a6f1592ef5d0975c8b4b86943677e947c7b5dff2"
+    },
+    {
+      "path": "data/raw/events_2026-11-17.ndjson",
+      "sha256": "01984baf1939c489d9ec6eed7e5237ebe65411b15709df5cfc5833c495b242b6"
+    },
+    {
+      "path": "data/raw/events_2026-11-18.ndjson",
+      "sha256": "71cbb86537284399bb01f83f203e5864e56c986efee1b9129909ae40ddc50a98"
+    },
+    {
+      "path": "data/raw/events_2026-11-19.ndjson",
+      "sha256": "bbc01c42f5ceb44282a1f1d698a1295179cef126f4f0918e9e85745fe43a3f84"
+    },
+    {
+      "path": "data/raw/events_2026-11-20.ndjson",
+      "sha256": "4cc8eee7aaf0866feece6200c887cf8b509b6953fe0a5385df849e0504f06870"
+    }
+  ],
+  "assumptions": "Old-data diagnostic; synthetic corruptions; repair and independent-source responses are simulations using clean reference. Units count recovery episodes/comparisons, not real RPC requests or money. Rejection is not prediction accuracy."
+}

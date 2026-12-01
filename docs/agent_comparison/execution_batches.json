@@ -1,0 +1,39 @@
+{
+  "declared_at_utc": "2026-11-26T15:46:13.763682+00:00",
+  "protocol": "agent-comparison-v1",
+  "batches": [
+    {
+      "directory": "reports/agent_comparison/agent-comparison-v1",
+      "scheduled": 72,
+      "completed": 72,
+      "transport_failures": 36
+    },
+    {
+      "directory": "reports/agent_comparison/agent-comparison-v1-replication-2",
+      "scheduled": 72,
+      "reason": "Full replication after widespread transport failure in batch 1. Independent synthetic A/B/C preflight recovered. Preserve both batches, same frozen inputs, settings, order, budget and grading; no selective retry or best-of selection.",
+      "completed": 72,
+      "successful": 72,
+      "transport_failures": 0
+    }
+  ],
+  "additional_batches_planned": 0,
+  "total_attempts": 180,
+  "total_successful": 144,
+  "targeted_retries": [
+    {
+      "directory": "reports/agent_comparison/failed-retry-20261127",
+      "source_batch": "reports/agent_comparison/agent-comparison-v1",
+      "kind": "user_requested_failed_only_retry",
+      "requested_date_client": "2026-11-27",
+      "client_timezone": "Asia/Shanghai",
+      "selected": 36,
+      "completed": 36,
+      "successful": 36,
+      "failed": 0,
+      "original_results_preserved": true
+    }
+  ],
+  "full_batch_attempts": 144,
+  "full_batch_successful": 108
+}

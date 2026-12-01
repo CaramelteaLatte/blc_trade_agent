@@ -17,6 +17,26 @@ from onchain_agent.api_config import ApiSettings
 
 
 class BackendTests(unittest.TestCase):
+    def test_unavailable_report_is_labeled_and_not_saved_as_research_memory(self):
+        from onchain_agent.runtime import run_research
+        report = {"answer_markdown": "数据不可用。", "claims": [], "limitations": ["Missing raw files."]}
+
+        def unavailable(question, directory, *args):
+            (directory / "tool_results.jsonl").write_text(json.dumps({
+                "tool": "get_period_metrics", "result": {"status": "unavailable", "facts": []}}) + "\n")
+            return json.dumps(report), {}
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for name in ("research", ".dsh", "onchain_agent", "scripts"):
+                (root / name).symlink_to(ROOT / name, target_is_directory=True)
+            messages = []
+            with patch("onchain_agent.runtime.ROOT", root), patch("onchain_agent.codex_backend.run_codex", side_effect=unavailable), patch("onchain_agent.runtime.Memory") as memory:
+                _, directory = run_research("missing date", backend="codex", progress=messages.append)
+            self.assertEqual(json.loads((directory / "run.json").read_text())["analysis_status"], "unavailable")
+            self.assertIn("未完成数值分析", messages[-1])
+            memory.assert_not_called()
+
     def test_installed_runtime_loads_project_progress_plugin_without_model_call(self):
         settings = ApiSettings("https://invalid.example/v1", "https://invalid.example/v1/models", api_key="offline-test")
         with tempfile.TemporaryDirectory() as folder:
@@ -63,25 +83,29 @@ class MCPIntegrationTests(unittest.TestCase):
             async with Client(params, read_timeout_seconds=30) as client:
                 listing = await client.list_tools()
                 self.assertEqual({tool.name for tool in listing.tools},
-                                 {"get_daily_metrics", "compare_periods", "get_large_trades", "read_memory",
+                                 {"get_live_eth_forecast", "get_online_forecast_status", "get_eth_forecast", "get_forecast_study", "get_data_quality", "get_trade_structure", "compare_volume_drivers", "get_data_coverage", "get_period_metrics", "get_daily_metrics", "compare_periods", "get_large_trades", "read_memory",
                                   "get_live_metrics", "get_live_day_metrics", "get_volatility_study", "get_research_questions"})
                 for name, arguments in [
                     ("read_memory", {}),
                     ("get_daily_metrics", {"day": "2026-10-08"}),
                     ("get_large_trades", {"day": "2026-10-09", "limit": 3}),
-                    ("get_daily_metrics", {"day": "2026-10-11"}),
+                    ("get_daily_metrics", {"day": "1900-01-01"}),
                     ("get_volatility_study", {}),
                     ("get_research_questions", {}),
+                    ("get_period_metrics", {"start": "2026-10-01", "end": "2026-10-04"}),
                 ]:
                     result = await client.call_tool(name, arguments)
                     wire = result.model_dump(by_alias=True)
                     self.assertFalse(wire.get("isError"), wire)
             rows = [json.loads(line) for line in log.read_text().splitlines()]
             self.assertEqual(rows[0]["result"]["notes"], [])
+            self.assertIn("2026-10-08", rows[0]["result"]["project"]["local_raw_coverage"]["available_dates"])
             self.assertEqual(rows[1]["result"]["metrics"]["swap_count"], 8938)
             self.assertEqual(len(rows[2]["result"]["trades"]), 3)
             self.assertEqual(rows[3]["result"]["status"], "unavailable")
             self.assertEqual(rows[3]["result"]["facts"], [])
+            self.assertEqual(rows[-1]["result"]["metrics"]["swap_count"], 14831)
+            self.assertEqual(len(rows[-1]["result"]["daily_metrics"]), 3)
             self.assertEqual(rows[4]["result"]["data_mode"], "historical_research")
             self.assertTrue(rows[4]["result"]["study_complete"])
             self.assertEqual(rows[4]["result"]["test_hours"], 96)

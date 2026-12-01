@@ -1,0 +1,11 @@
+{
+  "kind": "shareable retry outputs",
+  "files": {
+    "README.md": "a04f336671ab83ba279beb597afe17d6b5099ad5b0bfaec497a96ae29d44bf36",
+    "responses.json": "c8caf7b038d98801aadbd97498a65b63118c1f4652bc84b844fef474f0aff23f",
+    "retry_manifest.json": "56748c8755a58586cdf225aa5702ab5f1ae3e0c4f09fa7b750e4b7740edbd16a",
+    "seal.json": "c9cf8b2f8d137eb4d56bb7428b9cdc4e7b21120e5ae60ad93316382d6d6ca449",
+    "summary.json": "7a450e2e470251361925924dfc9d0a08a5b190e003a7c4df186bfd62596ea7af",
+    "trials.csv": "53a767b47e0b78cfb77afb383cde7a229f5ea09ca2e399755468157024e188b2"
+  }
+}

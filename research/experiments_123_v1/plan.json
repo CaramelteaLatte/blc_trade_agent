@@ -1,0 +1,32 @@
+{
+  "version": "experiments-123-v1",
+  "client_date": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "experiment_1": {
+    "cases": 18, "categories": {"routine": 6, "multistep": 6, "insufficient": 6},
+    "arms": ["continue", "generic_review", "evidence_review"], "repetitions": 3,
+    "model": "gpt-6.1-sol", "reasoning": "low", "max_tokens_per_request": 3000,
+    "max_requests": 10, "max_tools": 8, "timeout_seconds": 360, "concurrency": 2,
+    "seed": 20261130,
+    "policy": "All arms get an identical first-stage task and a second-stage opportunity, with the same total limits and tool access. Only the second-stage review instructions differ. These are equal limits, not necessarily equal actual compute. No reference answers or grading feedback reach the model. All scheduled failures retained. Numerical answers are independently aggregated in SQLite; prose requires separately labelled human review."
+  },
+  "experiment_2": {
+    "start": "2026-11-01T00:00:00Z", "end": "2026-11-21T00:00:00Z",
+    "spacing_hours": 10, "nominal_windows": 48, "seed": 20261130,
+    "scenarios": ["clean", "random_1pct", "random_5pct", "random_10pct", "known_gap_5m", "known_gap_15m", "known_gap_60m", "duplicate", "stale_20m", "rpc_timeout", "repair_unavailable", "verified_empty_batch"],
+    "policies": ["no_structural_gate", "current_gate", "gate_and_repair", "independent_check_and_repair_simulated"],
+    "policy": "Previously opened November data is diagnostic only. Mutate copies of inputs, keep clean labels separately. Random deletions simulate a successful but incomplete provider response, without revealing the deleted identities to local gates. Retain the model's finite-feature requirements even in the no-structural-gate arm. Repair and independent-source responses are explicitly simulated using the clean reference, not actual independent RPC verification. Report rejection, undetected corruption, false rejection, accepted forecast MAE/coverage and recovery request proxies."
+  },
+  "experiment_3": {
+    "model_version": "eth-hourly-v1", "target": "volatility", "nominal_coverage": 0.9,
+    "methods": ["frozen_original", "rolling_residual_168h", "adaptive_residual_168h"],
+    "residual_window": 168, "adaptive_step": 0.005, "adaptive_alpha_bounds": [0.01, 0.5],
+    "label_availability_delay_seconds": 900,
+    "warmup_start": "2026-11-14T00:00:00Z", "test_start": "2026-11-21T00:00:00Z", "test_end": "2026-11-30T00:00:00Z",
+    "excluded_test_dates": ["2026-11-24", "2026-11-25"],
+    "collection_days": ["2026-11-21", "2026-11-22", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28", "2026-11-29"],
+    "bootstrap_block_hours": 24, "bootstrap_repetitions": 1000, "seed": 20261130,
+    "metrics": ["coverage", "mean_width_bps", "interval_score", "MAE", "daily_coverage", "worst_daily_coverage"],
+    "policy": "Freeze this plan before collecting new labels. Keep the existing point model and original interval unchanged. Rolling methods start from prior matured residuals; bounded adaptive update alpha <- clip(alpha + step*(0.1-miss), bounds) only after label_end+900 seconds. This clipped finite-window variant is inspired by ACI, not a claim of its theoretical guarantee. November 24-25 were previously inspected in online engineering and are excluded from scored holdout; their matured labels may enter the subsequent rolling buffer. All results are retrospective chronological replay, not forecasts published before outcomes. No unseen-data claim about the entire team's history. Retain unavailable hours and do not retune after seeing scores."
+  }
+}

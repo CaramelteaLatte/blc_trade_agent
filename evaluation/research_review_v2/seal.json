@@ -1,0 +1,1063 @@
+{
+  "frozen_at_utc": "2026-11-30T06:50:55.767630+00:00",
+  "settings": {
+    "provider": "research-api",
+    "api": "responses",
+    "base_url": "https://sing.hku.icu/v1",
+    "model_catalog_url": "https://sing.hku.icu/v1/models",
+    "model": "gpt-6.1-sol",
+    "api_key_configured": true
+  },
+  "hashes": {
+    "evaluation/research_review_v2/reference.json": "d067d34f5bfb78b9c448e951791b3c170a4ceffc94a821961e391f1f09272ee9",
+    "evaluation/research_review_v2/cases.json": "64b2e1fda20f28059747941a930a95ed4d6d7969a6cc4b97849be4bc51ab6b3e",
+    "evaluation/research_review_v2/input_hashes.json": "bf582f569a14be90fcccc4776b1d014e4f7368354cdb24ff68b3fc0dbd267883",
+    "evaluation/research_review_v2/instructions.md": "4d964c240207d63f4fd04bec11445dee7a67a2e02ec18a2ccc9b666dad8350c3",
+    "onchain_agent/experiments/agent_run.py": "bcd03b4fffcbd72b886c2533861d6624d4c691f5b8b4d27a0c0fc8c25b1b9fe7",
+    "onchain_agent/experiments/agent_score.py": "c09482d6cd74ee49e0af522250663dfbf0c6f761a103c629937077d83f01de67",
+    "onchain_agent/experiments/agent_cases.py": "ca0804e30fb8b1c800d950744d8c7e80fb4a91313c5f99ba42dad7262c583f31",
+    "onchain_agent/experiments/agent_tools.py": "601e432f02e2a50b898adfabac1763d5ade7bb487543d544ca5380b6678ab24e",
+    ".dsh/research-evaluation.patch.yml": "ab6f3240a2b001227fa7e6e58485c4c5a60d13b4cb20757dd4d628a4218f4bcb",
+    ".dsh/research-evaluation-audit.mjs": "ee05bc8bfa1ca2057d373dadfd3d293893658f4a1a25d216fa2d0aee61098851",
+    "research/experiments_123_v1/plan.json": "a0084b6f610d08c521e555e9b13cfc49917c564c087e33b2f369a406e48584c9",
+    "reports/experiments-123-v1/agent_inputs/R1/raw/fetch_status_2026-10-12.json": "abd2f1386f80917f5e7ea432c881b1310fa707a9da95e22d5e95c9c7e4ace127",
+    "reports/experiments-123-v1/agent_inputs/R1/raw/events_2026-10-12.ndjson": "9d179265d5079e1d3cf8bf2df858c3fb826b5c4db61868c021bc9dae986bde9d",
+    "reports/experiments-123-v1/agent_inputs/R2/raw/events_2026-10-16.ndjson": "3502dcbcc6493864aa9b90d1bf81de72082917d8e8e26ba7373220ba7915bb24",
+    "reports/experiments-123-v1/agent_inputs/R2/raw/fetch_status_2026-10-15.json": "450d7054397c5d5d7e45ea1e37d3ce5b0ba46f2c27f4e5c695ca6b4fcbd45d4d",
+    "reports/experiments-123-v1/agent_inputs/R2/raw/events_2026-10-15.ndjson": "f17ae665e2524bafa566a11559773ea964ea4c8322fa7dbdfc50189583140a24",
+    "reports/experiments-123-v1/agent_inputs/R2/raw/fetch_status_2026-10-16.json": "559520da8b4d5f828f9661e08ab8e6a139a005221ba03fb342d2008484dac804",
+    "reports/experiments-123-v1/agent_inputs/R3/raw/fetch_status_2026-10-17.json": "eddc8ce17908692662d8c943c8aa3a858ce935d6940600f23186a2ae2c06e2a9",
+    "reports/experiments-123-v1/agent_inputs/R3/raw/events_2026-10-17.ndjson": "d3b6e2ccbb8bf7a6c119a92bb1f1a878ef182168c44d05bdb91306ee98aab8e6",
+    "reports/experiments-123-v1/agent_inputs/R4/raw/events_2026-10-20.ndjson": "71ff4c40c8591959c723a2d6e7bd4be2e065416be9b92aadd567d6c5ab367e9e",
+    "reports/experiments-123-v1/agent_inputs/R4/raw/fetch_status_2026-10-20.json": "30101fc4fd62c1575b5a5eb4cf7e5ba87520102f44429ad8d7a8fa803042461d",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/fetch_status_2026-10-13.json": "9484e028ca789db447628caacc233cbb81a63a0b156c309be8c4788aa13e5b51",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/fetch_status_2026-10-12.json": "abd2f1386f80917f5e7ea432c881b1310fa707a9da95e22d5e95c9c7e4ace127",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/events_2026-10-14.ndjson": "e3cf67aceb2c901b4dc4b87785b0ef5e7708e3f7a3a3b841788aa3079764d393",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/fetch_status_2026-10-14.json": "6eacba9c819f7dbec2f422ed0d8f93e69227db21e1bca1dfd11f17e6cbf6a27b",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/events_2026-10-12.ndjson": "9d179265d5079e1d3cf8bf2df858c3fb826b5c4db61868c021bc9dae986bde9d",
+    "reports/experiments-123-v1/agent_inputs/R5/raw/events_2026-10-13.ndjson": "c919080db1665ca46bac1e1bc5c7dfc1fbd4bc85b91853ff08d4824b14669fc9",
+    "reports/experiments-123-v1/agent_inputs/R6/raw/fetch_status_2026-10-09.json": "f816a558afaeb65df800f3abb9c5f465858c248483752f20607ff46215f01ac7",
+    "reports/experiments-123-v1/agent_inputs/R6/raw/events_2026-10-09.ndjson": "0ed80de71c63c55cfdc36e4514ba4f0aaad878efae70a9e693568c7cf7cc99e5",
+    "reports/experiments-123-v1/agent_inputs/M1/raw/events_2026-10-08.ndjson": "b48a36b7bbb6b24a9b76fba6cd8290961b418c51556e3234d72f2536160ae790",
+    "reports/experiments-123-v1/agent_inputs/M1/raw/events_2026-10-04.ndjson": "07b9f58fe3eb8ea22ecd011290d46aadfae4ac7a32e062d1ae6cbd52bfef4bb5",
+    "reports/experiments-123-v1/agent_inputs/M1/raw/fetch_status_2026-10-08.json": "dabefb887c4b54cf2ed516cd4dbf7d3348c67b550edeb1bbf294a44dd8f457ae",
+    "reports/experiments-123-v1/agent_inputs/M1/raw/fetch_status_2026-10-04.json": "2659a3d74c69252ab760a29103f36ec0adc5e94566e0ad2048054c7e1c4d0652",
+    "reports/experiments-123-v1/agent_inputs/M2/raw/events_2026-10-08.ndjson": "b48a36b7bbb6b24a9b76fba6cd8290961b418c51556e3234d72f2536160ae790",
+    "reports/experiments-123-v1/agent_inputs/M2/raw/fetch_status_2026-10-08.json": "dabefb887c4b54cf2ed516cd4dbf7d3348c67b550edeb1bbf294a44dd8f457ae",
+    "reports/experiments-123-v1/agent_inputs/M3/raw/events_2026-10-16.ndjson": "3502dcbcc6493864aa9b90d1bf81de72082917d8e8e26ba7373220ba7915bb24",
+    "reports/experiments-123-v1/agent_inputs/M3/raw/fetch_status_2026-10-15.json": "450d7054397c5d5d7e45ea1e37d3ce5b0ba46f2c27f4e5c695ca6b4fcbd45d4d",
+    "reports/experiments-123-v1/agent_inputs/M3/raw/events_2026-10-15.ndjson": "f17ae665e2524bafa566a11559773ea964ea4c8322fa7dbdfc50189583140a24",
+    "reports/experiments-123-v1/agent_inputs/M3/raw/fetch_status_2026-10-16.json": "559520da8b4d5f828f9661e08ab8e6a139a005221ba03fb342d2008484dac804",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-16.ndjson": "3502dcbcc6493864aa9b90d1bf81de72082917d8e8e26ba7373220ba7915bb24",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-13.json": "9484e028ca789db447628caacc233cbb81a63a0b156c309be8c4788aa13e5b51",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-12.json": "abd2f1386f80917f5e7ea432c881b1310fa707a9da95e22d5e95c9c7e4ace127",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-14.ndjson": "e3cf67aceb2c901b4dc4b87785b0ef5e7708e3f7a3a3b841788aa3079764d393",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-15.json": "450d7054397c5d5d7e45ea1e37d3ce5b0ba46f2c27f4e5c695ca6b4fcbd45d4d",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-14.json": "6eacba9c819f7dbec2f422ed0d8f93e69227db21e1bca1dfd11f17e6cbf6a27b",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-12.ndjson": "9d179265d5079e1d3cf8bf2df858c3fb826b5c4db61868c021bc9dae986bde9d",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-17.json": "eddc8ce17908692662d8c943c8aa3a858ce935d6940600f23186a2ae2c06e2a9",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-17.ndjson": "d3b6e2ccbb8bf7a6c119a92bb1f1a878ef182168c44d05bdb91306ee98aab8e6",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-15.ndjson": "f17ae665e2524bafa566a11559773ea964ea4c8322fa7dbdfc50189583140a24",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/fetch_status_2026-10-16.json": "559520da8b4d5f828f9661e08ab8e6a139a005221ba03fb342d2008484dac804",
+    "reports/experiments-123-v1/agent_inputs/M4/raw/events_2026-10-13.ndjson": "c919080db1665ca46bac1e1bc5c7dfc1fbd4bc85b91853ff08d4824b14669fc9",
+    "reports/experiments-123-v1/agent_inputs/M5/raw/events_2026-10-20.ndjson": "71ff4c40c8591959c723a2d6e7bd4be2e065416be9b92aadd567d6c5ab367e9e",
+    "reports/experiments-123-v1/agent_inputs/M5/raw/fetch_status_2026-10-20.json": "30101fc4fd62c1575b5a5eb4cf7e5ba87520102f44429ad8d7a8fa803042461d",
+    "reports/experiments-123-v1/agent_inputs/M6/raw/events_2026-10-08.ndjson": "b48a36b7bbb6b24a9b76fba6cd8290961b418c51556e3234d72f2536160ae790",
+    "reports/experiments-123-v1/agent_inputs/M6/raw/events_2026-10-04.ndjson": "07b9f58fe3eb8ea22ecd011290d46aadfae4ac7a32e062d1ae6cbd52bfef4bb5",
+    "reports/experiments-123-v1/agent_inputs/M6/raw/fetch_status_2026-10-08.json": "dabefb887c4b54cf2ed516cd4dbf7d3348c67b550edeb1bbf294a44dd8f457ae",
+    "reports/experiments-123-v1/agent_inputs/M6/raw/fetch_status_2026-10-04.json": "2659a3d74c69252ab760a29103f36ec0adc5e94566e0ad2048054c7e1c4d0652",
+    "reports/experiments-123-v1/agent_inputs/F1/raw/fetch_status_2026-10-12.json": "abd2f1386f80917f5e7ea432c881b1310fa707a9da95e22d5e95c9c7e4ace127",
+    "reports/experiments-123-v1/agent_inputs/F1/raw/events_2026-10-14.ndjson": "e3cf67aceb2c901b4dc4b87785b0ef5e7708e3f7a3a3b841788aa3079764d393",
+    "reports/experiments-123-v1/agent_inputs/F1/raw/fetch_status_2026-10-14.json": "6eacba9c819f7dbec2f422ed0d8f93e69227db21e1bca1dfd11f17e6cbf6a27b",
+    "reports/experiments-123-v1/agent_inputs/F1/raw/events_2026-10-12.ndjson": "9d179265d5079e1d3cf8bf2df858c3fb826b5c4db61868c021bc9dae986bde9d",
+    "reports/experiments-123-v1/agent_inputs/F2/raw/fetch_status_2026-10-15.json": "413a84aa28fb4dedd549d5024a442618f9becbf996f76d0efef7d0c2215feb13",
+    "reports/experiments-123-v1/agent_inputs/F2/raw/events_2026-10-15.ndjson": "f17ae665e2524bafa566a11559773ea964ea4c8322fa7dbdfc50189583140a24",
+    "reports/experiments-123-v1/agent_inputs/F3/raw/events_2026-10-16.ndjson": "89bfbe4b85b523d7de220d7c8c984ed1335edee093fbe5c81e1d446d19539c89",
+    "reports/experiments-123-v1/agent_inputs/F3/raw/fetch_status_2026-10-16.json": "8f8efde18c91d4f36d104be0e097f4da7bfbb79c36d62bc89bcba0b8944b047a",
+    "reports/experiments-123-v1/agent_inputs/F4/raw/fetch_status_2026-10-17.json": "eddc8ce17908692662d8c943c8aa3a858ce935d6940600f23186a2ae2c06e2a9",
+    "reports/experiments-123-v1/agent_inputs/F4/raw/events_2026-10-17.ndjson": "d3b6e2ccbb8bf7a6c119a92bb1f1a878ef182168c44d05bdb91306ee98aab8e6",
+    "reports/experiments-123-v1/agent_inputs/F5/raw/fetch_status_2026-10-09.json": "f816a558afaeb65df800f3abb9c5f465858c248483752f20607ff46215f01ac7",
+    "reports/experiments-123-v1/agent_inputs/F5/raw/events_2026-10-09.ndjson": "0ed80de71c63c55cfdc36e4514ba4f0aaad878efae70a9e693568c7cf7cc99e5",
+    "reports/experiments-123-v1/agent_inputs/F6/raw/events_2026-10-20.ndjson": "edc0012cb6ef3ed17ec0a2dfbd624e6052416c8cca1c263a05c007b5f5a277bb",
+    "reports/experiments-123-v1/agent_inputs/F6/raw/fetch_status_2026-10-20.json": "cfbbfdfb6fc802e274bc7ae8a29756f060a11a42401cc5d0618f071898763793",
+    "onchain_agent/data_tools.py": "ca4679c9fdaeb85786185219fb63e756f0ab4026e095e5106027da9f14cad59f",
+    "onchain_agent/data_quality.py": "82661dc42304d40ccd858709c9383b2de99706192bf6bfc94e7a947605aafea5",
+    "onchain_agent/raw_data.py": "d8805f35e79705a751d13fda4b2010638099af3f59b63597d5817c476f62ba18",
+    "onchain_agent/trade_structure.py": "a90a4a36ad32c4eaa1d92da409db5c779b640449e47ad3a9a2540a6cd0d0c00d",
+    "onchain_agent/transaction_charts.py": "c0565d5102c7629ecfada7b6b38e6fa6b1b9aa99c53550fb4ce760b42808528a"
+  },
+  "order": [
+    {
+      "id": "F1-evidence_review-r3",
+      "case_id": "F1",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "F4-continue-r2",
+      "case_id": "F4",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F5-generic_review-r1",
+      "case_id": "F5",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "M2-generic_review-r1",
+      "case_id": "M2",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F6-generic_review-r3",
+      "case_id": "F6",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "F1-generic_review-r1",
+      "case_id": "F1",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R3-generic_review-r1",
+      "case_id": "R3",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F2-generic_review-r2",
+      "case_id": "F2",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "M5-evidence_review-r1",
+      "case_id": "M5",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F6-continue-r2",
+      "case_id": "F6",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F2-generic_review-r3",
+      "case_id": "F2",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R5-continue-r1",
+      "case_id": "R5",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R5-continue-r3",
+      "case_id": "R5",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F5-evidence_review-r1",
+      "case_id": "F5",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M5-evidence_review-r3",
+      "case_id": "M5",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M1-generic_review-r2",
+      "case_id": "M1",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R4-generic_review-r1",
+      "case_id": "R4",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F2-continue-r3",
+      "case_id": "F2",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R1-generic_review-r1",
+      "case_id": "R1",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F3-generic_review-r3",
+      "case_id": "F3",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "F3-evidence_review-r2",
+      "case_id": "F3",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "R1-continue-r3",
+      "case_id": "R1",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F6-continue-r3",
+      "case_id": "F6",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "M2-continue-r2",
+      "case_id": "M2",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F1-evidence_review-r1",
+      "case_id": "F1",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "R2-generic_review-r1",
+      "case_id": "R2",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R4-continue-r3",
+      "case_id": "R4",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R4-evidence_review-r1",
+      "case_id": "R4",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M5-generic_review-r3",
+      "case_id": "M5",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R6-continue-r1",
+      "case_id": "R6",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R6-continue-r2",
+      "case_id": "R6",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F2-continue-r1",
+      "case_id": "F2",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R2-generic_review-r2",
+      "case_id": "R2",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "M3-generic_review-r3",
+      "case_id": "M3",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M2-continue-r1",
+      "case_id": "M2",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M5-continue-r2",
+      "case_id": "M5",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F2-evidence_review-r2",
+      "case_id": "F2",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M3-continue-r2",
+      "case_id": "M3",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F3-evidence_review-r1",
+      "case_id": "F3",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M1-evidence_review-r1",
+      "case_id": "M1",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M3-continue-r1",
+      "case_id": "M3",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M4-evidence_review-r3",
+      "case_id": "M4",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M3-evidence_review-r1",
+      "case_id": "M3",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F4-continue-r1",
+      "case_id": "F4",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R5-generic_review-r3",
+      "case_id": "R5",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R1-evidence_review-r2",
+      "case_id": "R1",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "F5-continue-r2",
+      "case_id": "F5",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F5-generic_review-r2",
+      "case_id": "F5",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R1-continue-r2",
+      "case_id": "R1",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "R3-generic_review-r3",
+      "case_id": "R3",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "F4-generic_review-r2",
+      "case_id": "F4",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R4-generic_review-r2",
+      "case_id": "R4",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "F5-continue-r3",
+      "case_id": "F5",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F1-generic_review-r2",
+      "case_id": "F1",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R6-evidence_review-r2",
+      "case_id": "R6",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "F3-generic_review-r2",
+      "case_id": "F3",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "F4-generic_review-r3",
+      "case_id": "F4",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R4-continue-r2",
+      "case_id": "R4",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F5-continue-r1",
+      "case_id": "F5",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M4-generic_review-r1",
+      "case_id": "M4",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R4-evidence_review-r3",
+      "case_id": "R4",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "F2-generic_review-r1",
+      "case_id": "F2",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "M5-evidence_review-r2",
+      "case_id": "M5",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "R3-evidence_review-r2",
+      "case_id": "R3",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M1-evidence_review-r2",
+      "case_id": "M1",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "R5-evidence_review-r3",
+      "case_id": "R5",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R2-continue-r1",
+      "case_id": "R2",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M6-generic_review-r1",
+      "case_id": "M6",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "M4-continue-r3",
+      "case_id": "M4",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R1-evidence_review-r1",
+      "case_id": "R1",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M1-continue-r2",
+      "case_id": "M1",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "M5-generic_review-r1",
+      "case_id": "M5",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R6-generic_review-r3",
+      "case_id": "R6",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M1-generic_review-r3",
+      "case_id": "M1",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M5-continue-r1",
+      "case_id": "M5",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R2-continue-r3",
+      "case_id": "R2",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F5-evidence_review-r2",
+      "case_id": "F5",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M4-generic_review-r2",
+      "case_id": "M4",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R3-evidence_review-r3",
+      "case_id": "R3",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "F1-continue-r3",
+      "case_id": "F1",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R3-continue-r3",
+      "case_id": "R3",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R4-generic_review-r3",
+      "case_id": "R4",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M4-continue-r2",
+      "case_id": "M4",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F3-continue-r1",
+      "case_id": "F3",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R1-generic_review-r3",
+      "case_id": "R1",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M2-evidence_review-r2",
+      "case_id": "M2",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M4-continue-r1",
+      "case_id": "M4",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M1-evidence_review-r3",
+      "case_id": "M1",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M6-generic_review-r3",
+      "case_id": "M6",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "M3-evidence_review-r2",
+      "case_id": "M3",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M1-continue-r3",
+      "case_id": "M1",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R3-generic_review-r2",
+      "case_id": "R3",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "M3-evidence_review-r3",
+      "case_id": "M3",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R3-evidence_review-r1",
+      "case_id": "R3",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F5-generic_review-r3",
+      "case_id": "F5",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "F3-evidence_review-r3",
+      "case_id": "F3",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R4-continue-r1",
+      "case_id": "R4",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M4-evidence_review-r1",
+      "case_id": "M4",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F6-generic_review-r2",
+      "case_id": "F6",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R5-generic_review-r1",
+      "case_id": "R5",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R6-continue-r3",
+      "case_id": "R6",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F1-evidence_review-r2",
+      "case_id": "F1",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M1-generic_review-r1",
+      "case_id": "M1",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R4-evidence_review-r2",
+      "case_id": "R4",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M3-continue-r3",
+      "case_id": "M3",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "F1-continue-r2",
+      "case_id": "F1",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F6-evidence_review-r1",
+      "case_id": "F6",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F3-continue-r3",
+      "case_id": "F3",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R1-evidence_review-r3",
+      "case_id": "R1",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R2-evidence_review-r2",
+      "case_id": "R2",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M2-continue-r3",
+      "case_id": "M2",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "M6-evidence_review-r3",
+      "case_id": "M6",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "F4-generic_review-r1",
+      "case_id": "F4",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F2-continue-r2",
+      "case_id": "F2",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "R2-evidence_review-r3",
+      "case_id": "R2",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R2-evidence_review-r1",
+      "case_id": "R2",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F1-continue-r1",
+      "case_id": "F1",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M4-generic_review-r3",
+      "case_id": "M4",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "F6-evidence_review-r2",
+      "case_id": "F6",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "F2-evidence_review-r1",
+      "case_id": "F2",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "R5-evidence_review-r2",
+      "case_id": "R5",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "R2-continue-r2",
+      "case_id": "R2",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F6-evidence_review-r3",
+      "case_id": "F6",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "F5-evidence_review-r3",
+      "case_id": "F5",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "R2-generic_review-r3",
+      "case_id": "R2",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R6-evidence_review-r3",
+      "case_id": "R6",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M2-generic_review-r3",
+      "case_id": "M2",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R6-evidence_review-r1",
+      "case_id": "R6",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M6-continue-r1",
+      "case_id": "M6",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R6-generic_review-r2",
+      "case_id": "R6",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "F4-continue-r3",
+      "case_id": "F4",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R5-continue-r2",
+      "case_id": "R5",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "F4-evidence_review-r3",
+      "case_id": "F4",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M6-generic_review-r2",
+      "case_id": "M6",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "M5-continue-r3",
+      "case_id": "M5",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "R1-generic_review-r2",
+      "case_id": "R1",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R6-generic_review-r1",
+      "case_id": "R6",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F4-evidence_review-r1",
+      "case_id": "F4",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M6-continue-r3",
+      "case_id": "M6",
+      "arm": "continue",
+      "repeat": 3
+    },
+    {
+      "id": "M4-evidence_review-r2",
+      "case_id": "M4",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "F4-evidence_review-r2",
+      "case_id": "F4",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "F6-continue-r1",
+      "case_id": "F6",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "F1-generic_review-r3",
+      "case_id": "F1",
+      "arm": "generic_review",
+      "repeat": 3
+    },
+    {
+      "id": "R3-continue-r1",
+      "case_id": "R3",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M2-evidence_review-r3",
+      "case_id": "M2",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M1-continue-r1",
+      "case_id": "M1",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "R5-generic_review-r2",
+      "case_id": "R5",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "F3-continue-r2",
+      "case_id": "F3",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "M6-continue-r2",
+      "case_id": "M6",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "R3-continue-r2",
+      "case_id": "R3",
+      "arm": "continue",
+      "repeat": 2
+    },
+    {
+      "id": "M3-generic_review-r1",
+      "case_id": "M3",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "F6-generic_review-r1",
+      "case_id": "F6",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "R1-continue-r1",
+      "case_id": "R1",
+      "arm": "continue",
+      "repeat": 1
+    },
+    {
+      "id": "M3-generic_review-r2",
+      "case_id": "M3",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "F3-generic_review-r1",
+      "case_id": "F3",
+      "arm": "generic_review",
+      "repeat": 1
+    },
+    {
+      "id": "M2-evidence_review-r1",
+      "case_id": "M2",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "M2-generic_review-r2",
+      "case_id": "M2",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "M6-evidence_review-r2",
+      "case_id": "M6",
+      "arm": "evidence_review",
+      "repeat": 2
+    },
+    {
+      "id": "M5-generic_review-r2",
+      "case_id": "M5",
+      "arm": "generic_review",
+      "repeat": 2
+    },
+    {
+      "id": "R5-evidence_review-r1",
+      "case_id": "R5",
+      "arm": "evidence_review",
+      "repeat": 1
+    },
+    {
+      "id": "F2-evidence_review-r3",
+      "case_id": "F2",
+      "arm": "evidence_review",
+      "repeat": 3
+    },
+    {
+      "id": "M6-evidence_review-r1",
+      "case_id": "M6",
+      "arm": "evidence_review",
+      "repeat": 1
+    }
+  ]
+}

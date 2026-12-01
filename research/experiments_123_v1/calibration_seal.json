@@ -1,0 +1,8 @@
+{
+  "frozen_at_utc": "2026-11-30T06:54:11.504675+00:00",
+  "hashes": {
+    "onchain_agent/experiments/calibration.py": "4603c2b45946a9df4e045f5606ca9ca6e98ef5a633fbc2f14f694b892ae4d4ef",
+    "research/experiments_123_v1/plan.json": "a0084b6f610d08c521e555e9b13cfc49917c564c087e33b2f369a406e48584c9",
+    "onchain_agent/experiments/common.py": "b90407c519194e438d83d0bc9279b9088f8869578713d74610f6bf40452c7baa"
+  }
+}

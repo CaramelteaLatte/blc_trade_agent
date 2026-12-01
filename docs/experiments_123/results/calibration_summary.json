@@ -1,0 +1,408 @@
+{
+  "created_at_utc": "2026-11-30T07:32:25.156418+00:00",
+  "methods": {
+    "frozen_original": {
+      "n": 168,
+      "coverage": 0.8273809523809523,
+      "mean_width_bps": 63.71671202439973,
+      "mae_bps": 27.37541303623243,
+      "interval_score": 303.2528940063016,
+      "daily": {
+        "2026-11-21": {
+          "n": 24,
+          "coverage": 0.7083333333333334,
+          "mean_width_bps": 64.09611110003489,
+          "mae_bps": 45.54615721627024,
+          "interval_score": 643.6462640976564
+        },
+        "2026-11-22": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 63.76762193562033,
+          "mae_bps": 22.320054053652246,
+          "interval_score": 153.7008721761759
+        },
+        "2026-11-23": {
+          "n": 24,
+          "coverage": 0.7916666666666666,
+          "mean_width_bps": 64.49770980955616,
+          "mae_bps": 45.33153532447937,
+          "interval_score": 624.6659660346601
+        },
+        "2026-11-26": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 64.21331489213307,
+          "mae_bps": 15.597025032293567,
+          "interval_score": 109.46455425873644
+        },
+        "2026-11-27": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 64.16193518651185,
+          "mae_bps": 26.535770187044317,
+          "interval_score": 278.264286786005
+        },
+        "2026-11-28": {
+          "n": 24,
+          "coverage": 0.9583333333333334,
+          "mean_width_bps": 62.61621718758649,
+          "mae_bps": 9.415826443664516,
+          "interval_score": 69.2784477345058
+        },
+        "2026-11-29": {
+          "n": 24,
+          "coverage": 0.7083333333333334,
+          "mean_width_bps": 62.66407405935532,
+          "mae_bps": 26.881522996222785,
+          "interval_score": 243.74986695637185
+        }
+      },
+      "worst_daily_coverage": 0.7083333333333334,
+      "day_block_bootstrap_95pct": {
+        "coverage": [
+          0.7678571428571429,
+          0.8869047619047619
+        ],
+        "mean_width_bps": [
+          63.11925701076804,
+          64.19328355994088
+        ],
+        "mae_bps": [
+          18.609217344258788,
+          36.79677347019948
+        ],
+        "interval_score": [
+          160.22463006501226,
+          458.9734276621087
+        ]
+      }
+    },
+    "rolling_residual_168h": {
+      "n": 168,
+      "coverage": 0.9047619047619048,
+      "mean_width_bps": 117.02502730817893,
+      "mae_bps": 27.37541303623243,
+      "interval_score": 251.6532649867219,
+      "daily": {
+        "2026-11-21": {
+          "n": 24,
+          "coverage": 0.8333333333333334,
+          "mean_width_bps": 135.94250743729754,
+          "mae_bps": 45.54615721627024,
+          "interval_score": 487.0157944985272
+        },
+        "2026-11-22": {
+          "n": 24,
+          "coverage": 0.9583333333333334,
+          "mean_width_bps": 121.58240509022336,
+          "mae_bps": 22.320054053652246,
+          "interval_score": 138.7219005606298
+        },
+        "2026-11-23": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 130.17720282368987,
+          "mae_bps": 45.33153532447937,
+          "interval_score": 522.1978066678965
+        },
+        "2026-11-26": {
+          "n": 24,
+          "coverage": 1.0,
+          "mean_width_bps": 124.09358982266058,
+          "mae_bps": 15.597025032293567,
+          "interval_score": 124.09358982266058
+        },
+        "2026-11-27": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 117.81200985359987,
+          "mae_bps": 26.535770187044317,
+          "interval_score": 224.65814135598123
+        },
+        "2026-11-28": {
+          "n": 24,
+          "coverage": 1.0,
+          "mean_width_bps": 94.71829955042483,
+          "mae_bps": 9.415826443664516,
+          "interval_score": 94.71829955042483
+        },
+        "2026-11-29": {
+          "n": 24,
+          "coverage": 0.7916666666666666,
+          "mean_width_bps": 94.8491765793565,
+          "mae_bps": 26.881522996222785,
+          "interval_score": 170.16732245093306
+        }
+      },
+      "worst_daily_coverage": 0.7916666666666666,
+      "day_block_bootstrap_95pct": {
+        "coverage": [
+          0.8452380952380952,
+          0.9642857142857143
+        ],
+        "mean_width_bps": [
+          105.54943113399662,
+          126.91759105926926
+        ],
+        "mae_bps": [
+          18.32310275093895,
+          37.405654195599745
+        ],
+        "interval_score": [
+          139.02707449161866,
+          381.87040280930177
+        ]
+      }
+    },
+    "adaptive_residual_168h": {
+      "n": 168,
+      "coverage": 0.9047619047619048,
+      "mean_width_bps": 109.81349017818134,
+      "mae_bps": 27.37541303623243,
+      "interval_score": 255.6831972980961,
+      "daily": {
+        "2026-11-21": {
+          "n": 24,
+          "coverage": 0.8333333333333334,
+          "mean_width_bps": 137.77585039128675,
+          "mae_bps": 45.54615721627024,
+          "interval_score": 487.3736939691801
+        },
+        "2026-11-22": {
+          "n": 24,
+          "coverage": 0.9583333333333334,
+          "mean_width_bps": 123.27207336374238,
+          "mae_bps": 22.320054053652246,
+          "interval_score": 140.4115688341488
+        },
+        "2026-11-23": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 130.55813189909188,
+          "mae_bps": 45.33153532447937,
+          "interval_score": 522.5787357432986
+        },
+        "2026-11-26": {
+          "n": 24,
+          "coverage": 1.0,
+          "mean_width_bps": 110.553989920358,
+          "mae_bps": 15.597025032293567,
+          "interval_score": 110.553989920358
+        },
+        "2026-11-27": {
+          "n": 24,
+          "coverage": 0.875,
+          "mean_width_bps": 103.54533586592596,
+          "mae_bps": 26.535770187044317,
+          "interval_score": 244.8165190262498
+        },
+        "2026-11-28": {
+          "n": 24,
+          "coverage": 1.0,
+          "mean_width_bps": 83.41140097252338,
+          "mae_bps": 9.415826443664516,
+          "interval_score": 83.41140097252338
+        },
+        "2026-11-29": {
+          "n": 24,
+          "coverage": 0.7916666666666666,
+          "mean_width_bps": 79.5776488343411,
+          "mae_bps": 26.881522996222785,
+          "interval_score": 200.6364726209142
+        }
+      },
+      "worst_daily_coverage": 0.7916666666666666,
+      "day_block_bootstrap_95pct": {
+        "coverage": [
+          0.8452380952380952,
+          0.9583333333333334
+        ],
+        "mean_width_bps": [
+          94.82192161949641,
+          125.32789223874377
+        ],
+        "mae_bps": [
+          18.609217344258784,
+          37.607591275496894
+        ],
+        "interval_score": [
+          143.3789887401238,
+          398.31175849436625
+        ]
+      }
+    }
+  },
+  "planned_hours": 216,
+  "planned_scored_hours": 168,
+  "excluded_test_dates": [
+    "2026-11-24",
+    "2026-11-25"
+  ],
+  "unavailable": [],
+  "missing_source_days": [],
+  "sources": [
+    {
+      "path": "data/raw/events_2026-11-19.ndjson",
+      "sha256": "bbc01c42f5ceb44282a1f1d698a1295179cef126f4f0918e9e85745fe43a3f84"
+    },
+    {
+      "path": "data/raw/events_2026-11-20.ndjson",
+      "sha256": "4cc8eee7aaf0866feece6200c887cf8b509b6953fe0a5385df849e0504f06870"
+    },
+    {
+      "date": "2026-11-21",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T064027Z-53f118a9/events.ndjson",
+      "events_sha256": "9cca32ba538e12d71227c8fe4222e170efabfc671c074f9debd91a02fe4b9945",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T064027Z-53f118a9/manifest.json",
+      "manifest_sha256": "8a414026ded7d6c4656469594e8c5303caef96f635c4056dc91459cfec7b92f1",
+      "logs": 8741,
+      "finished_at_utc": "2026-11-30T06:46:33.091160+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 760,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T064706Z-36c7233d/events.ndjson",
+      "events_sha256": "16051ae7cbc9399cd93c188e0308371b2ef00ecad13b1adb4a1f3b450aa9dfff",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T064706Z-36c7233d/manifest.json",
+      "manifest_sha256": "52d628b154e8aa04f8abc2f8e304be0d939e4c7ed00e5a2ba2953e5ad291a5d7",
+      "logs": 5371,
+      "finished_at_utc": "2026-11-30T06:53:18.880488+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 761,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T065343Z-14d69613/events.ndjson",
+      "events_sha256": "831d2d2a666705378008cdc355734da0a7ccb4933bfdf3ff75b58e26bd7472b7",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T065343Z-14d69613/manifest.json",
+      "manifest_sha256": "525e042b4608d6c8b19f574a9cf9e48d1faddca9342ae47be322f38338f59c47",
+      "logs": 7637,
+      "finished_at_utc": "2026-11-30T06:59:57.362201+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 761,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-24",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070022Z-d54aca33/events.ndjson",
+      "events_sha256": "76ae1f1b2240527912d36f3d518b22e0e1b1337ac613d805b256111a2087d1af",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070022Z-d54aca33/manifest.json",
+      "manifest_sha256": "0533e0a299c3cfb73aac735e37f4f3395658d3ae25afce123e866eca95386fc3",
+      "logs": 6663,
+      "finished_at_utc": "2026-11-30T07:02:11.804414+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 254,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070238Z-fa09e4fe/events.ndjson",
+      "events_sha256": "bdd22ade4b316d38cad221388a5310b3ddefe30a48c15dc812707263bcb6a1f0",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070238Z-fa09e4fe/manifest.json",
+      "manifest_sha256": "cb843aebf1d8bbcd648f1bece1cd4eac352ed256a53bcfaf9a59e693d094ee87",
+      "logs": 6924,
+      "finished_at_utc": "2026-11-30T07:06:16.905452+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 469,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070639Z-b7dfface/events.ndjson",
+      "events_sha256": "24006ec8996b375a5d76f2b84c68913b80abbeb6b45ce455b10380bf684d59c9",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T070639Z-b7dfface/manifest.json",
+      "manifest_sha256": "a0f1897599ccba5984df2389a16a862c08552a735fbdb2d50e6123e6254f5982",
+      "logs": 5019,
+      "finished_at_utc": "2026-11-30T07:12:45.775513+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 756,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T071307Z-c154de98/events.ndjson",
+      "events_sha256": "56b33962b0832372c3166291e5687b88b444c9d6d762dcdc2e8a362cb6a16e30",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T071307Z-c154de98/manifest.json",
+      "manifest_sha256": "a9218620a631f9badbd2a6e257e74320d8c5a76440c1ae5557d80dc0b7dc9c5a",
+      "logs": 5886,
+      "finished_at_utc": "2026-11-30T07:19:13.371806+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 755,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T071932Z-901368cf/events.ndjson",
+      "events_sha256": "138b7b9e0645cca4044493976dd21c1d381ea43f12b347e7330a678fb5347977",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T071932Z-901368cf/manifest.json",
+      "manifest_sha256": "65de18ef4cf5fb2305418549784432ff2e3b682297345613dd5e343b8f363faa",
+      "logs": 4501,
+      "finished_at_utc": "2026-11-30T07:25:40.157248+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 752,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-29",
+      "complete": true,
+      "events_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T072556Z-0f6eb12c/events.ndjson",
+      "events_sha256": "09e53695c38b03e83a79b556991cec67ea55b0ac016372c6c70192c508c5b1e4",
+      "manifest_path": "/Users/chenyixuan/Documents/0 bdt/blockchain/trade_agent/data/live_stream/windows/20261130T072556Z-0f6eb12c/manifest.json",
+      "manifest_sha256": "5223d90bd9dfee3ffcc48c08417b9651440318137e84d4e88a97a835ec394541",
+      "logs": 5795,
+      "finished_at_utc": "2026-11-30T07:31:58.313954+00:00",
+      "attempts": [
+        {
+          "attempt": 1,
+          "requests": 744,
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "interpretation": "Chronological retrospective replay. 900-second label delay is an assumed availability buffer, not measured historical finality. Seven scored days and dependent observations limit inference; no retuning or point-model changes."
+}

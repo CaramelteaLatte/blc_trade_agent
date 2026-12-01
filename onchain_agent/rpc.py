@@ -17,9 +17,11 @@ from .data_tools import ROOT
 
 
 class RpcError(ValueError):
-    def __init__(self, message: str, *, range_limit: bool = False):
+    def __init__(self, message: str, *, range_limit: bool = False, code="rpc_failure", data_quality=None):
         super().__init__(message)
         self.range_limit = range_limit
+        self.code = code
+        self.data_quality = data_quality
 
 
 def provider_error_flags(error) -> tuple[bool, bool]:
@@ -88,8 +90,13 @@ class RpcClient:
     def remaining(self) -> float:
         left = self.deadline - time.monotonic()
         if left <= 0:
-            raise RpcError("RPC collection deadline reached; no partial metrics will be returned. Try a shorter window.")
+            raise RpcError("RPC collection deadline reached; no partial metrics will be returned. Try a shorter window.",
+                           code="rpc_deadline")
         return left
+
+    def request_body(self, request, timeout):
+        with build_opener(NoRedirects()).open(request, timeout=timeout) as response:
+            return response.read(8 * 1024 * 1024 + 1)
 
     def call(self, method: str, params: list):
         if method not in self.READ_METHODS:
@@ -97,7 +104,7 @@ class RpcClient:
         for attempt in range(3):
             with self._lock:
                 if self.request_count >= self.settings.max_requests:
-                    raise RpcError("RPC request budget reached; try a shorter window.")
+                    raise RpcError("RPC request budget reached; try a shorter window.", code="rpc_budget")
                 self.request_count += 1
                 request_id = self.request_count
             timeout = min(15, self.remaining())
@@ -105,9 +112,9 @@ class RpcClient:
             request = Request(self.settings.url, body, {"Content-Type": "application/json"})
             retry = False
             retry_kind = "RPC server error"
+            retry_code = "rpc_server_error"
             try:
-                with build_opener(NoRedirects()).open(request, timeout=timeout) as response:
-                    raw = response.read(8 * 1024 * 1024 + 1)
+                raw = self.request_body(request, timeout)
                 if len(raw) > 8 * 1024 * 1024:
                     raise RpcError("RPC response too large.", range_limit=method == "eth_getLogs")
                 payload = json.loads(raw)
@@ -119,6 +126,7 @@ class RpcClient:
                     retry, ranged = provider_error_flags(error)
                     ranged = method == "eth_getLogs" and ranged
                     retry_kind = "provider rate limit"
+                    retry_code = "rpc_rate_limit"
                     if not retry:
                         # Provider error text can contain the authenticated URL; do not forward it.
                         label = str(code) if isinstance(code, int) else "unknown"
@@ -130,6 +138,7 @@ class RpcClient:
             except HTTPError as exc:
                 retry = exc.code in (429, 500, 502, 503, 504)
                 retry_kind = "provider rate limit (HTTP 429)" if exc.code == 429 else f"RPC server error (HTTP {exc.code})"
+                retry_code = "rpc_rate_limit" if exc.code == 429 else "rpc_server_error"
                 if exc.code == 400 and method == "eth_getLogs":
                     try:
                         payload = json.loads(exc.read(65536))
@@ -144,23 +153,24 @@ class RpcClient:
             except (URLError, OSError, http.client.HTTPException):
                 retry = True
                 retry_kind = "network connection/timeout error"
+                retry_code = "rpc_connection_error"
             except (json.JSONDecodeError, UnicodeDecodeError):
                 raise RpcError("RPC returned invalid JSON.") from None
             if retry:
                 if attempt == 2:
-                    raise RpcError(f"{method} failed after 3 attempts: {retry_kind}.")
+                    raise RpcError(f"{method} failed after 3 attempts: {retry_kind}.", code=retry_code)
                 time.sleep(min(0.5 * 2 ** attempt, self.remaining()))
 
 
 def quantity(value, name="quantity") -> int:
     if not isinstance(value, str) or not value.startswith("0x"):
-        raise RpcError(f"Invalid RPC {name}.")
+        raise RpcError(f"Invalid RPC {name}.", code="invalid_rpc_data")
     try:
         result = int(value, 16)
     except ValueError:
-        raise RpcError(f"Invalid RPC {name}.") from None
+        raise RpcError(f"Invalid RPC {name}.", code="invalid_rpc_data") from None
     if result < 0:
-        raise RpcError(f"Invalid RPC {name}.")
+        raise RpcError(f"Invalid RPC {name}.", code="invalid_rpc_data")
     return result
 
 

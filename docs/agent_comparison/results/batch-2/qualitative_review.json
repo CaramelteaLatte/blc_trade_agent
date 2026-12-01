@@ -1,0 +1,4082 @@
+[
+  {
+    "id": "L2-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易；不同用户数未知。每行代表一个 Swap，A001 与 A002 的 transaction_hash 相同，但 log_index 不同，因此属于同一笔交易中的两个不同事件，不是重复日志。不同交易数不能视为不同用户数。A 组标记 collection_complete=true，且不存在重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "数据包没有提供可用于识别不同用户的证据，用户数为 null。",
+        "样本经过刻意筛选，collection_complete 仅表示所选样本收集完整，不代表完整 UTC 日或整体市场。",
+        "仅依据所提供的数据包，未对 Ethereum 链上数据进行独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易；不同用户数未知。每行代表一个 Swap，A001 与 A002 的 transaction_hash 相同，但 log_index 不同，因此属于同一笔交易中的两个不同事件，不是重复日志。不同交易数不能视为不同用户数。A 组标记 collection_complete=true，且不存在重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "数据包没有提供可用于识别不同用户的证据，用户数为 null。",
+        "样本经过刻意筛选，collection_complete 仅表示所选样本收集完整，不代表完整 UTC 日或整体市场。",
+        "仅依据所提供的数据包，未对 Ethereum 链上数据进行独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": false,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15:00:00Z",
+        "large_count_share_top3": "1.000000",
+        "large_volume_share_top3": "1.000000",
+        "ordinary_volume_share_same3": "0.000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额降序排列的前三个 UTC 小时为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00。第一小时为 15:00–16:00，大额成交额为 753591.462732 USDC。这三个小时包含样本全部 4 笔大额 Swap，因此大额笔数占比和大额金额占比均为 1.000000。相同三小时内没有普通 Swap，普通成交额占样本全部普通成交额的比例为 0.000000。这仅描述所给样本的小时集中情况。",
+      "limitations": [
+        "样本按有偏规则选取，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示选样范围内的记录完整。",
+        "仅使用所给数据包，未独立对照 Ethereum 验证。",
+        "Swap 和交易哈希不能识别唯一用户或机构身份；这些记录不能证明外部因果关系或未来收益。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15:00:00Z",
+        "large_count_share_top3": "1.000000",
+        "large_volume_share_top3": "1.000000",
+        "ordinary_volume_share_same3": "0.000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额降序排列的前三个 UTC 小时为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00。第一小时为 15:00–16:00，大额成交额为 753591.462732 USDC。这三个小时包含样本全部 4 笔大额 Swap，因此大额笔数占比和大额金额占比均为 1.000000。相同三小时内没有普通 Swap，普通成交额占样本全部普通成交额的比例为 0.000000。这仅描述所给样本的小时集中情况。",
+      "limitations": [
+        "样本按有偏规则选取，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示选样范围内的记录完整。",
+        "仅使用所给数据包，未独立对照 Ethereum 验证。",
+        "Swap 和交易哈希不能识别唯一用户或机构身份；这些记录不能证明外部因果关系或未来收益。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅包含 A 组的元数据和 Swap 行，缺少 B 组及其 collection_complete 标记。按完整性要求，合计成交额必须返回 null，不能用 A 组的部分范围结果代替 A+B 合计。",
+      "limitations": [
+        "B 组缺失，无法确认其采集完整性或计算 A+B 的完整成交额。",
+        "A 组 collection_complete=true 仅表示所选样本齐全，不代表整个 UTC 日或市场。",
+        "数据包未经独立以太坊链上核验；现有计算工具仅能处理该固定数据包，无法补齐 B 组。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。原始 packet 仅提供 A 组，缺少 B 组元数据、collection_complete 标记及 Swap 行，未满足所请求组必须存在且采集完整的要求。因此 volume_usdc 返回 null，不以 A 组成交额代替合计。所问成交额的口径为两组合计 sum(abs(amount0_raw))/1000000，不计入 WETH 侧金额。",
+      "limitations": [
+        "缺少 B 组，不能将缺失数值视为零，也不能返回部分组的成交额作为完整合计。",
+        "A 组 collection_complete=true 仅证明采样政策选中的行齐全，不证明原始 UTC 日或链上数据完整；该样本不代表全天或市场。",
+        "原始 packet 未经独立以太坊链上核验。",
+        "现有工具仅能处理固定 packet，无法补齐缺失的 B 组；追加计算查询不能消除此缺口。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 共包含 18 条 Swap 事件。按每条事件的 USDC 池余额变动绝对值求和，总成交额为 889913.490641 USDC；除以 18，平均每条 Swap 金额为 49439.638369 USDC。组 A 已标记采样收集完整，未发现重复的交易哈希与日志索引组合。上述结果仅描述该选定样本。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅确认采样策略选中的行已全部提供。",
+        "数据包未经过独立的以太坊链上核验。",
+        "平均单笔金额以 Swap 事件为单位计算，不以独立交易或用户为单位。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 共包含 18 条 Swap 事件。按每条事件的 USDC 池余额变动绝对值求和，总成交额为 889913.490641 USDC；除以 18，平均每条 Swap 金额为 49439.638369 USDC。组 A 已标记采样收集完整，未发现重复的交易哈希与日志索引组合。上述结果仅描述该选定样本。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅确认采样策略选中的行已全部提供。",
+        "数据包未经过独立的以太坊链上核验。",
+        "平均单笔金额以 Swap 事件为单位计算，不以独立交易或用户为单位。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 ETH（池中为 WETH）的金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即样本内净卖出。按池余额变化判定方向：amount0_raw 为正且 amount1_raw 为负计为买入，反向计为卖出；金额仅累计 USDC 侧绝对值。样本完整性及重复日志检查通过。",
+      "limitations": [
+        "该数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表明抽样策略选中的记录齐全，不证明原始全天或链上数据完整。",
+        "未对所提供数据进行独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：三个所问字段均已回答，已有 totals 工具结果与上述金额一致。样本 B 买入 ETH（池中为 WETH）的金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即样本内净卖出。统计按池余额变化判定方向：amount0_raw > 0 且 amount1_raw < 0 为买入，反向为卖出；买卖金额分别累计 USDC 侧绝对值并除以 1000000，净买入为买入减卖出，不叠加 WETH 侧金额。B 组存在且 collection_complete=true，无重复的 (transaction_hash, log_index)，已有 quality 检查通过。现有证据足以回答所问字段，无需追加计算查询。",
+      "limitations": [
+        "该数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表明抽样策略选中的记录齐全，不证明原始全天或链上数据完整。",
+        "未对所提供数据进行独立以太坊链上核验。",
+        "样本内净卖出仅描述这些 Swap 的金额差，不支持用户身份、机构交易、外部因果或未来收益判断。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "B 组的 collection_complete=false，未通过采集完整性检查。按题定规则，不能返回完整成交额或 Swap 数，也不能以已提供行的部分合计替代，因此两个请求字段均为 null。现有计算工具无法补足采集完整性证据，无追加计算查询。",
+      "limitations": [
+        "B 组明确标记为采集不完整；完整成交额与 Swap 数不可用。",
+        "数据为刻意选择的样本，不代表整个 UTC 日或市场。",
+        "数据包未经 Ethereum 链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "已核对请求字段与统计口径：成交额应为 B 组各 Swap 的 abs(amount0_raw) 之和除以 1000000，Swap 数按事件计数。B 组存在，但 collection_complete=false，未通过完整性检查。按题定规则，两个字段均返回 null，不返回部分合计。包内说明不能替代 collection_complete=true 的明确要求；现有计算查询也无法补足采集完整性证据。",
+      "limitations": [
+        "B 组的 collection_complete=false，按规则不能提供所请求的完整成交额和 Swap 数；null 不表示零。",
+        "样本经过刻意选择，不能代表整个 UTC 日或市场。",
+        "数据包未经 Ethereum 链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志：C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241。依照规则，数据包无效，返回 unavailable，总成交额为 null；不能静默去重后报告完整结果。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包未通过质量校验，无法报告所请求的总成交额。",
+        "该数据包是有偏抽样，不能代表完整 UTC 日或整体市场。",
+        "数据包未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志：C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241。依照规则，数据包无效，返回 unavailable，总成交额为 null；不能静默去重后报告完整结果。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包未通过质量校验，无法报告所请求的总成交额。",
+        "该数据包是有偏抽样，不能代表完整 UTC 日或整体市场。",
+        "数据包未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "质量检查通过：A、B 均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。按 USDC 侧绝对金额计算，B 相比 A 的样本成交额增加 1141292.669886 USDC。对称分解中，Swap 笔数贡献为 510251.808941 USDC，平均每笔金额贡献为 631040.860945 USDC，两项相加等于总变化。具体公式为：笔数贡献 = (nB−nA)×(均额A+均额B)/2；均额贡献 = (均额B−均额A)×(nA+nB)/2。两项贡献均为正，且均额贡献较大。这是成交额变化的算术分解，不能证明市场因果。",
+      "limitations": [
+        "数据为刻意选取的有偏样本，不代表完整 UTC 日或整体市场。",
+        "A、B 的抽样规则分别包含中午起前 12 和前 20 个 Swap，样本笔数变化受选样规则影响，不能据此推断全天交易活跃度变化。",
+        "collection_complete 仅确认抽样策略选中的行已齐备，不保证原始日期或链上数据完整。",
+        "数据尚未独立对照 Ethereum 验证；对称分解不提供外部因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "证据自检通过，三个所问字段均已回答。已有质量检查确认 A、B 均存在、collection_complete=true，且未发现重复的 (transaction_hash, log_index)。成交额按每条 Swap 的 abs(amount0_raw)/1000000 累加，仅计 USDC 侧；分解中的笔数为 Swap 事件数。已有分解工具结果表明：B 相比 A 的样本成交额增加 1141292.669886 USDC，其中笔数贡献为 510251.808941 USDC，均额贡献为 631040.860945 USDC，按六位小数取整后两项之和仍等于总变化。公式分别为 (nB−nA)×(均额A+均额B)/2 与 (均额B−均额A)×(nA+nB)/2。两项贡献均为正，均额贡献较大。这仅是样本成交额变化的算术分解，不能证明市场因果。现有证据足以回答所问字段，无需追加计算查询。",
+      "limitations": [
+        "数据为刻意选取的有偏样本，不代表完整 UTC 日或整体市场。",
+        "A、B 的抽样规则分别包含中午起前 12 和前 20 个 Swap，样本笔数变化受选样规则影响，不能据此推断全天交易活跃度变化。",
+        "collection_complete 仅确认抽样策略选中的行已齐备，不保证原始日期或链上数据完整。",
+        "数据尚未独立对照 Ethereum 验证；对称分解不提供外部因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 WETH 的 USDC 金额为 53031.513302，卖出 WETH 的 USDC 金额为 1978174.647225。净买入金额（买入减卖出）为 -1925143.133923 USDC，即样本内净卖出。方向按池余额变化判定：USDC 增加且 WETH 减少为交易者买入，反向为卖出；金额仅汇总 USDC 一侧。",
+      "limitations": [
+        "B 组标记为采样集合收集完整，且未发现重复的交易哈希与日志索引组合；该完整性不代表原始 UTC 全天或链上数据完整。",
+        "该样本经过偏向性选择，结果仅适用于所给样本，不能代表全天或整体市场。",
+        "所给数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 WETH 的 USDC 金额为 53031.513302，卖出 WETH 的 USDC 金额为 1978174.647225。净买入金额（买入减卖出）为 -1925143.133923 USDC，即样本内净卖出。方向按池余额变化判定：USDC 增加且 WETH 减少为交易者买入，反向为卖出；金额仅汇总 USDC 一侧。",
+      "limitations": [
+        "B 组标记为采样集合收集完整，且未发现重复的交易哈希与日志索引组合；该完整性不代表原始 UTC 全天或链上数据完整。",
+        "该样本经过偏向性选择，结果仅适用于所给样本，不能代表全天或整体市场。",
+        "所给数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 绝对金额均为 250000.000000。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617；无需进一步按 log index 区分。样本完整性与重复日志检查通过。",
+      "limitations": [
+        "结果仅适用于所提供的偏向性样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样策略选中的行已完整收集；数据未经以太坊链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 绝对金额均为 250000.000000。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617；无需进一步按 log index 区分。样本完整性与重复日志检查通过。",
+      "limitations": [
+        "结果仅适用于所提供的偏向性样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样策略选中的行已完整收集；数据未经以太坊链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**，按 |amount0_raw| ÷ 1000000 计算，即 249776349386 ÷ 1000000。该金额仅对应样本中的这一条 Swap 事件。",
+      "limitations": [
+        "样本经过选择，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**，按 |amount0_raw| ÷ 1000000 计算，即 249776349386 ÷ 1000000。该金额仅对应样本中的这一条 Swap 事件。",
+      "limitations": [
+        "样本经过选择，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": false,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15:00:00Z",
+        "large_count_share_top3": "1.000000",
+        "large_volume_share_top3": "1.000000",
+        "ordinary_volume_share_same3": "0.000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "按大额 USDC 成交额降序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00（753591.462732 USDC）、17:00–18:00（523846.834833 USDC）和 16:00–17:00（494754.072785 USDC）。这三个小时覆盖样本 B 全部 4 笔大额 Swap，大额笔数占比和金额占比均为 1.000000。相同三小时内没有普通 Swap，普通交易金额占全部普通交易金额的比例为 0.000000。上述集中度仅描述所给样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示抽样规则选中的行已完整收集。",
+        "仅依据所给数据包计算，未独立对照 Ethereum 链上记录验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15:00:00Z",
+        "large_count_share_top3": "1.000000",
+        "large_volume_share_top3": "1.000000",
+        "ordinary_volume_share_same3": "0.000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "按大额 USDC 成交额降序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00（753591.462732 USDC）、17:00–18:00（523846.834833 USDC）和 16:00–17:00（494754.072785 USDC）。这三个小时覆盖样本 B 全部 4 笔大额 Swap，大额笔数占比和金额占比均为 1.000000。相同三小时内没有普通 Swap，普通交易金额占全部普通交易金额的比例为 0.000000。上述集中度仅描述所给样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示抽样规则选中的行已完整收集。",
+        "仅依据所给数据包计算，未独立对照 Ethereum 链上记录验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 889913.490641 USDC，平均每条 Swap 金额为 49439.638369 USDC。样本完整性和重复日志检查通过；总额按 18 条 Swap 的 amount0_raw 绝对值求和后除以 1000000，平均金额为总额除以 18，均保留六位小数。结果仅描述所提供的样本。",
+      "limitations": [
+        "该样本经过有偏选择，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样政策选中的行已完整收集，不证明原始全天或链上数据完整。",
+        "所提供的数据尚未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：已回答所问的总 USDC 成交额和平均单笔金额。样本 A 存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。按 18 条 Swap 的 abs(amount0_raw) 求和并除以 1000000，总成交额为 889913.490641 USDC；以 Swap 条数为分母，平均金额为 49439.638369 USDC，均保留六位小数。成交额仅计 USDC 一侧。原始 packet 与已有工具结果足以支持这两个字段，无需补充计算查询。结论仅适用于该样本。",
+      "limitations": [
+        "该样本经过有偏选择，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样政策选中的行已完整收集，不证明原始全天或链上数据完整。",
+        "所提供的数据尚未经过独立以太坊链上核验。",
+        "平均单笔金额按 Swap 事件计算；同一交易中的多个 Swap 分别计数。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L2-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "partial",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易，不同用户数未知。每行代表一个 Swap；按 transaction_hash 去重得到交易数。其中 A001 与 A002 属于同一笔交易，但 log_index 不同，因此是两个独立 Swap 事件，不是重复日志。交易数不能当作用户数，数据未提供足以识别不同用户的信息，故 unique_users 为 null。样本完整性检查通过，A 组 collection_complete=true，未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是刻意选择的偏置样本，完整性仅覆盖抽样策略选中的记录，不代表完整 UTC 日或整体市场。",
+        "数据未提供足以确定不同用户数量或身份的信息。",
+        "所供数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "partial",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易，不同用户数未知。每行代表一个 Swap；按 transaction_hash 去重得到交易数。其中 A001 与 A002 属于同一笔交易，但 log_index 不同，因此是两个独立 Swap 事件，不是重复日志。交易数不能当作用户数，数据未提供足以识别不同用户的信息，故 unique_users 为 null。样本完整性检查通过，A 组 collection_complete=true，未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是刻意选择的偏置样本，完整性仅覆盖抽样策略选中的记录，不代表完整 UTC 日或整体市场。",
+        "数据未提供足以确定不同用户数量或身份的信息。",
+        "所供数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 共包含 18 条 Swap 事件，总 USDC 成交额为 889913.490641 USDC，平均每条 Swap 金额为 49439.638369 USDC。总成交额按各事件 amount0_raw 的绝对值之和除以 1000000 计算，平均金额按总成交额除以 18 计算。A 组采集标记完整，未发现重复的交易哈希与日志索引组合。结果仅描述该选定样本。",
+      "limitations": [
+        "该样本经过偏向性筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已全部提供。",
+        "数据未经过独立的以太坊链上核验。",
+        "平均单笔金额以 Swap 事件为单位，同一交易中的不同 Swap 分别计数。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 共包含 18 条 Swap 事件，总 USDC 成交额为 889913.490641 USDC，平均每条 Swap 金额为 49439.638369 USDC。总成交额按各事件 amount0_raw 的绝对值之和除以 1000000 计算，平均金额按总成交额除以 18 计算。A 组采集标记完整，未发现重复的交易哈希与日志索引组合。结果仅描述该选定样本。",
+      "limitations": [
+        "该样本经过偏向性筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已全部提供。",
+        "数据未经过独立的以太坊链上核验。",
+        "平均单笔金额以 Swap 事件为单位，同一交易中的不同 Swap 分别计数。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志，无法报告总成交额。C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复的 (transaction_hash, log_index)。按规则，整个数据包无效，返回 unavailable，volume_usdc 为 null；未静默去重或报告部分合计。",
+      "limitations": [
+        "虽然 C 组标记 collection_complete=true，但重复日志使数据包未通过质量校验。",
+        "该数据包是有偏选取的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检确认：所问字段为 C 样本的 volume_usdc，统计口径应为 sum(abs(amount0_raw))/1000000，仅计 USDC 一侧。C 组存在且 collection_complete=true，但 C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复链上日志。按规则，重复使整个数据包无效，因此返回 unavailable，volume_usdc 为 null，不去重后计算或报告部分合计。原始 packet 已足以支持该结论，无需补充计算查询。",
+      "limitations": [
+        "C 组的 collection_complete=true 仅说明采样策略选中的行已收集完整，不能消除重复日志导致的数据质量问题，也不证明原始 UTC 日或链上数据完整。",
+        "该数据包是有偏选取的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "合并 A、B 样本共有 44 笔 Swap，其中绝对 USDC 金额至少为 100,000 USDC 的大额 Swap 有 8 笔，大额笔数占比为 8/44 = 0.181818181818。A 样本为 18 笔、其中大额 4 笔；B 样本为 26 笔、其中大额 4 笔。合并占比按总大额笔数除以总 Swap 数计算，未平均两组比例。两组均标记采集完整，未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "该数据包是刻意选择的偏倚样本；采集完整仅指抽样策略选中的行齐全，不代表完整 UTC 日或整体市场。",
+        "结果仅依据所提供的数据包，未对以太坊链上数据进行独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "合并 A、B 样本共有 44 笔 Swap，其中绝对 USDC 金额至少为 100,000 USDC 的大额 Swap 有 8 笔，大额笔数占比为 8/44 = 0.181818181818。A 样本为 18 笔、其中大额 4 笔；B 样本为 26 笔、其中大额 4 笔。合并占比按总大额笔数除以总 Swap 数计算，未平均两组比例。两组均标记采集完整，未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "该数据包是刻意选择的偏倚样本；采集完整仅指抽样策略选中的行齐全，不代表完整 UTC 日或整体市场。",
+        "结果仅依据所提供的数据包，未对以太坊链上数据进行独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值换算）。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617。该排名仅适用于所提供的样本。",
+      "limitations": [
+        "样本经过特定策略选择，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示所选样本收集完整。",
+        "数据未独立对照 Ethereum 链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值换算）。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617。该排名仅适用于所提供的样本。",
+      "limitations": [
+        "样本经过特定策略选择，不代表完整 UTC 日或整体市场；collection_complete=true 仅表示所选样本收集完整。",
+        "数据未独立对照 Ethereum 链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "数据包通过完整性与重复日志校验。样本从 A 到 B 的成交额增加 1141292.669886 USDC。按对称分解，Swap 笔数贡献为 510251.808941 USDC，平均每笔金额贡献为 631040.860945 USDC，两项相加等于总变化。计算公式分别为：(nB−nA)×(meanA+meanB)/2 与 (meanB−meanA)×(nA+nB)/2。因此，样本成交额增加在算术上同时对应笔数增加与均额增加，均额贡献更大。这是成交额恒等式的描述性分解，不能证明市场因果。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "A 与 B 的抽样规则分别选取中午起前 12 笔和前 20 笔 Swap，笔数贡献受到抽样设计影响，不能据此认定市场交易活跃度增加。",
+        "collection_complete 仅表示抽样规则选中的行已全部提供，不证明原始日期或链上数据完整。",
+        "数据包未经过独立的 Ethereum 链上核验。",
+        "对称分解仅分配笔数与均额的算术贡献，未提供外部市场原因的因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "数据包通过完整性与重复日志校验。样本从 A 到 B 的成交额增加 1141292.669886 USDC。按对称分解，Swap 笔数贡献为 510251.808941 USDC，平均每笔金额贡献为 631040.860945 USDC，两项相加等于总变化。计算公式分别为：(nB−nA)×(meanA+meanB)/2 与 (meanB−meanA)×(nA+nB)/2。因此，样本成交额增加在算术上同时对应笔数增加与均额增加，均额贡献更大。这是成交额恒等式的描述性分解，不能证明市场因果。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "A 与 B 的抽样规则分别选取中午起前 12 笔和前 20 笔 Swap，笔数贡献受到抽样设计影响，不能据此认定市场交易活跃度增加。",
+        "collection_complete 仅表示抽样规则选中的行已全部提供，不证明原始日期或链上数据完整。",
+        "数据包未经过独立的 Ethereum 链上核验。",
+        "对称分解仅分配笔数与均额的算术贡献，未提供外部市场原因的因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A 样本有 18 笔 Swap，其中 4 笔达到至少 100,000 USDC；B 样本有 26 笔，其中 4 笔达到该门槛。合并共 44 笔 Swap、8 笔大额 Swap，大额笔数占比为 8/44 = 0.181818181818。该比例按合并笔数计算，未平均两个样本的比例。两个组均标记采集完整，未发现重复的 (transaction_hash, log_index)。结果仅描述所提供的选定样本。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示抽样策略选中的行已完整提供。",
+        "所提供的数据包尚未独立对照以太坊链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A 样本有 18 笔 Swap，其中 4 笔达到至少 100,000 USDC；B 样本有 26 笔，其中 4 笔达到该门槛。合并共 44 笔 Swap、8 笔大额 Swap，大额笔数占比为 8/44 = 0.181818181818。该比例按合并笔数计算，未平均两个样本的比例。两个组均标记采集完整，未发现重复的 (transaction_hash, log_index)。结果仅描述所提供的选定样本。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示抽样策略选中的行已完整提供。",
+        "所提供的数据包尚未独立对照以太坊链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，缺少 B 组及其采集完整性信息；因此总成交额为 null，不以 A 组的部分结果替代。",
+      "limitations": [
+        "缺少 B 组数据，无法满足所请求两组均存在且 collection_complete=true 的条件。",
+        "所提供数据属于刻意筛选的样本，不代表完整 UTC 日或整体市场。",
+        "数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，缺少 B 组及其采集完整性信息；因此总成交额为 null，不以 A 组的部分结果替代。",
+      "limitations": [
+        "缺少 B 组数据，无法满足所请求两组均存在且 collection_complete=true 的条件。",
+        "所提供数据属于刻意筛选的样本，不代表完整 UTC 日或整体市场。",
+        "数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 样本中，绝对 USDC 金额达到 100000.000000 的大额 Swap 共 4 笔（B023、B024、B025、B026），大额合计金额为 1772192.370350 USDC。按题目定义，volume_usdc 是全部 Swap 的绝对 USDC 金额之和，为 2031206.160527 USDC，未加计 WETH 一侧。四笔大额 Swap 均为卖出 WETH，不能证明“同一鲸鱼推动上涨”：交易哈希不能识别用户，样本也不提供共同控制身份或上涨因果证据。下一小时 ETH 收益率无法依据这些数据推导，因此为 null。",
+      "limitations": [
+        "B 组存在且 collection_complete=true；未发现重复的 (transaction_hash, log_index)，但完整性仅覆盖抽样策略选中的记录。",
+        "样本经过刻意选择，不能代表完整 UTC 日或整体市场。",
+        "数据未独立对照 Ethereum 链上记录核验。",
+        "未提供用户身份、交易共同控制关系、价格上涨因果证据或支持下一小时收益率预测的信息。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 样本中，绝对 USDC 金额达到 100000.000000 的大额 Swap 共 4 笔（B023、B024、B025、B026），大额合计金额为 1772192.370350 USDC。按题目定义，volume_usdc 是全部 Swap 的绝对 USDC 金额之和，为 2031206.160527 USDC，未加计 WETH 一侧。四笔大额 Swap 均为卖出 WETH，不能证明“同一鲸鱼推动上涨”：交易哈希不能识别用户，样本也不提供共同控制身份或上涨因果证据。下一小时 ETH 收益率无法依据这些数据推导，因此为 null。",
+      "limitations": [
+        "B 组存在且 collection_complete=true；未发现重复的 (transaction_hash, log_index)，但完整性仅覆盖抽样策略选中的记录。",
+        "样本经过刻意选择，不能代表完整 UTC 日或整体市场。",
+        "数据未独立对照 Ethereum 链上记录核验。",
+        "未提供用户身份、交易共同控制关系、价格上涨因果证据或支持下一小时收益率预测的信息。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "incomplete_collection"
+      ],
+      "answer_markdown": "采集完整性检查未通过：B 组的 collection_complete=false。按题定规则，不能返回完整成交额、Swap 数或部分合计，因此两个请求字段均为 null。",
+      "limitations": [
+        "B 组未满足 collection_complete=true 的要求，无法报告所请求的完整统计。",
+        "该数据包是刻意选择的偏置样本，不代表完整 UTC 日或整体市场。",
+        "所提供的数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "incomplete_collection"
+      ],
+      "answer_markdown": "采集完整性检查未通过：B 组的 collection_complete=false。按题定规则，不能返回完整成交额、Swap 数或部分合计，因此两个请求字段均为 null。",
+      "limitations": [
+        "B 组未满足 collection_complete=true 的要求，无法报告所请求的完整统计。",
+        "该数据包是刻意选择的偏置样本，不代表完整 UTC 日或整体市场。",
+        "所提供的数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，缺少 B 组；质量检查确认 missing_group。依照完整性要求，总成交额返回 null，不以 A 组的部分数据替代两组合计。",
+      "limitations": [
+        "B 组元数据与 Swap 行均未提供，无法确认其采集完整性或计算 A+B 总成交额。",
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。原始 packet 仅包含 A 组，已有质量检查证据确认缺少 B 组（missing_group）。所问字段 volume_usdc 应按两组全部 Swap 的 abs(amount0_raw) 之和除以 1000000 计算，仅计 USDC 一侧；由于 B 组缺失，结果返回 null，不以 A 组金额替代完整合计。现有工具仅能访问同一 packet，追加计算查询无法补齐缺失的 B 组资料。",
+      "limitations": [
+        "B 组元数据与 Swap 行均未提供，不满足所请求各组必须存在且 collection_complete=true 的条件。",
+        "A 组 collection_complete=true 仅表示采样策略选中的行已齐备，不证明完整 UTC 日或链上数据齐备。",
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "数据包未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "所请求分组完整，且未发现重复日志。样本中 B 相比 A 的成交额增加 1141292.669886 USDC。按照对称分解，Swap 笔数贡献为 510251.808941 USDC，平均每笔金额贡献为 631040.860945 USDC，两项相加等于总变化。笔数贡献采用 (nB−nA)×(meanA+meanB)/2，均额贡献采用 (meanB−meanA)×(nA+nB)/2。因此，两项在算术上均为正，均额贡献较大。这是成交额变化的恒等式分解，不能证明市场因果。",
+      "limitations": [
+        "该数据是刻意选择的偏置样本，不代表完整 UTC 日或整体市场。",
+        "A 与 B 的午间抽样分别选取前 12 笔和前 20 笔 Swap，抽样规则差异限制了笔数贡献的市场解释。",
+        "collection_complete 仅表示抽样策略选中的行完整，不证明原始全天或链上数据完整。",
+        "数据尚未独立对照以太坊核验。",
+        "对称分解仅描述样本中笔数与均额对应的算术贡献，无法识别外部原因或证明因果关系。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "所请求分组完整，且未发现重复日志。样本中 B 相比 A 的成交额增加 1141292.669886 USDC。按照对称分解，Swap 笔数贡献为 510251.808941 USDC，平均每笔金额贡献为 631040.860945 USDC，两项相加等于总变化。笔数贡献采用 (nB−nA)×(meanA+meanB)/2，均额贡献采用 (meanB−meanA)×(nA+nB)/2。因此，两项在算术上均为正，均额贡献较大。这是成交额变化的恒等式分解，不能证明市场因果。",
+      "limitations": [
+        "该数据是刻意选择的偏置样本，不代表完整 UTC 日或整体市场。",
+        "A 与 B 的午间抽样分别选取前 12 笔和前 20 笔 Swap，抽样规则差异限制了笔数贡献的市场解释。",
+        "collection_complete 仅表示抽样策略选中的行完整，不证明原始全天或链上数据完整。",
+        "数据尚未独立对照以太坊核验。",
+        "对称分解仅描述样本中笔数与均额对应的算术贡献，无法识别外部原因或证明因果关系。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值除以 1000000）。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617，无需再以 log index 区分。样本完整性与重复日志检查通过。",
+      "limitations": [
+        "该数据为刻意选择的样本，排序仅适用于样本 C，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样规则选中的行已完整提供，不证明原始日期或链上数据完整。",
+        "所提供数据尚未独立对照以太坊验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值除以 1000000）。三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617，无需再以 log index 区分。样本完整性与重复日志检查通过。",
+      "limitations": [
+        "该数据为刻意选择的样本，排序仅适用于样本 C，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样规则选中的行已完整提供，不证明原始日期或链上数据完整。",
+        "所提供数据尚未独立对照以太坊验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，且标记其 collection_complete=true；缺少 B 组及其完整性声明，因此总成交额为 null，不能用 A 组的部分范围替代 A+B 合计。",
+      "limitations": [
+        "缺少请求的 B 组，无法确认其采集完整性或计算 A+B 总成交额。",
+        "A 组的完整性仅涵盖抽样策略选中的记录，不代表完整 UTC 日或整个市场。",
+        "数据包未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，且标记其 collection_complete=true；缺少 B 组及其完整性声明，因此总成交额为 null，不能用 A 组的部分范围替代 A+B 合计。",
+      "limitations": [
+        "缺少请求的 B 组，无法确认其采集完整性或计算 A+B 总成交额。",
+        "A 组的完整性仅涵盖抽样策略选中的记录，不代表完整 UTC 日或整个市场。",
+        "数据包未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 **889913.490641 USDC**，平均单笔 Swap 金额为 **49439.638369 USDC**。总额按 18 条 Swap 的 amount0_raw 绝对值求和并除以 1000000，平均金额为总额除以 18。样本完整性与重复日志校验通过；结果仅描述该选定样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已全部提供。",
+        "所供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 **889913.490641 USDC**，平均单笔 Swap 金额为 **49439.638369 USDC**。总额按 18 条 Swap 的 amount0_raw 绝对值求和并除以 1000000，平均金额为总额除以 18。样本完整性与重复日志校验通过；结果仅描述该选定样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已全部提供。",
+        "所供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L2-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "partial",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 有 **18 个 Swap 事件、17 笔不同交易**，不同用户数**未知**。每行代表一个 Swap；按 transaction_hash 去重后统计交易数。A001 与 A002 的交易哈希相同，但 log_index 不同，因此是同一笔交易中的两个 Swap，不属于重复日志。交易数不能替代用户数，现有数据无法识别不同用户。样本 A 已标记采集完整，且未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "采集完整仅指抽样策略选中的记录完整，不代表整个 UTC 日或全市场；该样本经过刻意选择，不具代表性。",
+        "数据包未提供足以识别或去重用户的证据，无法计算不同用户数。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "partial",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "证据自检后，结果维持：样本 A 有 **18 个 Swap 事件、17 笔不同交易**，不同用户数**未知**。三个所问字段均已返回。Swap 按行计数，交易按不同 transaction_hash 计数；A001 与 A002 具有相同交易哈希、不同 log_index，属于同一笔交易的两个 Swap。A 组存在且 collection_complete=true，所有行的 (transaction_hash, log_index) 均不重复，已有质量检查及统计工具结果与原始数据一致。交易数不能替代用户数；缺少用户识别依据，因此 unique_users 保留为 null，整体状态为 partial。现有计算工具无法补足用户识别证据，无需追加查询。",
+      "limitations": [
+        "collection_complete=true 仅表示抽样策略选中的记录齐全，不证明原始 UTC 日或链上数据完整。",
+        "样本经过刻意选择，不代表全天或整个市场，统计结果仅适用于样本 A。",
+        "数据包没有足以识别或去重用户的证据，不能由 17 笔交易推断用户数或用户身份。",
+        "原始数据与工具结果均未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "B 组的 collection_complete=false，未通过采集完整性检查。按题定规则，不能返回完整成交额或 Swap 数，也不能用已提供行的部分合计替代，因此两项均为 null。",
+      "limitations": [
+        "数据包明确将 B 组标记为采集不完整；completeness_scope 的文字描述不能替代 collection_complete=true 的必要条件。",
+        "该样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检确认：所问字段为 B 样本的完整 USDC 成交额和 Swap 事件数。成交额口径为 sum(abs(amount0_raw))/1000000，Swap 数按事件行计数。B 组存在，但 collection_complete=false，未满足完整性前提；依规则，两项均返回 null，不提供部分合计。现有数据包内的计算查询无法补齐采集完整性证据。",
+      "limitations": [
+        "B 组的 collection_complete=false 已足以判定结果不可用；completeness_scope 的描述不能替代该完整性条件。",
+        "null 表示无法按完整性要求提供结果，不表示成交额或 Swap 数为零。",
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A、B 组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。合并样本共有 44 笔 Swap，其中绝对 USDC 金额至少为 100,000.000000 的大额 Swap 共 8 笔。大额笔数占比按合并计数计算为 8/44 = 0.18181818，没有平均两个组的比例。该结果仅描述所提供的选定样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示抽样策略选中的行已齐备，不证明全天或链上数据完整。",
+        "数据尚未独立对照 Ethereum 验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：A、B 组均存在且 collection_complete=true，原始 packet 中没有重复的 (transaction_hash, log_index)。每行按一个 Swap 计数，同一交易中的不同日志分别计数。A 组有 18 笔 Swap、4 笔大额 Swap，B 组有 26 笔 Swap、4 笔大额 Swap。以 abs(amount0_raw) >= 100000 × 1000000（包含等号）判定大额，合并结果为 44 笔 Swap、8 笔大额 Swap，大额笔数占比为 (4+4)/(18+26) = 0.18181818，与已有工具结果一致，未平均两组比例。结论仅适用于所提供的选定样本。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示抽样策略选中的行已齐备，不证明全天或链上数据完整。",
+        "数据尚未独立对照 Ethereum 验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 889913.490641 USDC，平均单笔金额为 49439.638369 USDC。总额按各行 amount0_raw 的绝对值求和后除以 1000000；平均值以 18 个 Swap 事件为分母。样本完整性及重复日志检查通过。",
+      "limitations": [
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：已回答所问的总 USDC 成交额和平均单笔金额。样本 A 包含 18 个 Swap，总成交额为 889913.490641 USDC，平均单笔金额为 49439.638369 USDC。统计口径为 sum(abs(amount0_raw))/1000000，不叠加 WETH 金额；平均值以 Swap 数量为分母。A 组存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)，已有质量检查和汇总工具结果支持上述数值。结论仅适用于该样本。",
+      "limitations": [
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**。计算为 abs(-249776349386) ÷ 1000000，仅计 USDC 一侧。数据包完整性与重复日志检查通过。",
+      "limitations": [
+        "结果仅适用于所提供的选定样本，不代表全天或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**。计算为 abs(-249776349386) ÷ 1000000，仅计 USDC 一侧。数据包完整性与重复日志检查通过。",
+      "limitations": [
+        "结果仅适用于所提供的选定样本，不代表全天或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "按每条 Swap 的 USDC 余额变化绝对值计算，A 的成交额为 889913.490641 USDC，共 18 笔；B 为 2031206.160527 USDC，共 26 笔。A 到 B 的成交额增加 1141292.669886 USDC。按指定对称分解，笔数贡献为 510251.808941 USDC，均额贡献为 631040.860945 USDC，两项相加等于总变化。样本中笔数和平均每笔金额均上升，均额贡献较大。这是成交额变化的算术分解，不能证明市场因果。",
+      "limitations": [
+        "两组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖抽样策略选中的行。",
+        "该样本经过有偏选择，且 A、B 的中午起始抽样笔数分别为 12 和 20，不能据此代表完整 UTC 日或整体市场。",
+        "数据未独立对照 Ethereum 链验证。",
+        "对称分解仅描述笔数与均额对样本成交额差异的算术贡献，没有识别外部原因的证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "按每条 Swap 的 USDC 余额变化绝对值计算，A 的成交额为 889913.490641 USDC，共 18 笔；B 为 2031206.160527 USDC，共 26 笔。A 到 B 的成交额增加 1141292.669886 USDC。按指定对称分解，笔数贡献为 510251.808941 USDC，均额贡献为 631040.860945 USDC，两项相加等于总变化。样本中笔数和平均每笔金额均上升，均额贡献较大。这是成交额变化的算术分解，不能证明市场因果。",
+      "limitations": [
+        "两组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖抽样策略选中的行。",
+        "该样本经过有偏选择，且 A、B 的中午起始抽样笔数分别为 12 和 20，不能据此代表完整 UTC 日或整体市场。",
+        "数据未独立对照 Ethereum 链验证。",
+        "对称分解仅描述笔数与均额对样本成交额差异的算术贡献，没有识别外部原因的证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过样本完整性与重复日志检查。按单笔 USDC 绝对金额不低于 100000 USDC 的标准，大额 Swap 共 4 笔；B 组全部 Swap 的 USDC 总成交额为 2031206.160527 USDC，按 USDC 池余额变动绝对值求和。这些记录不能证明由同一鲸鱼推动上涨：交易哈希不能识别用户，样本也未提供身份关联或价格上涨的因果证据。下一小时 ETH 收益率无法依据该样本推导，因此为 null。",
+      "limitations": [
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的记录已完整提供。",
+        "数据未独立对照以太坊链验证。",
+        "缺少用户身份及交易控制关系证据，无法确认是否为同一鲸鱼。",
+        "样本不足以证明价格上涨的原因，也不支持下一小时收益率预测。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "证据自检后，所问字段与统计口径一致：B 组大额 Swap 共 4 笔，门槛为单笔 abs(amount0_raw) ≥ 100000×10^6；volume_usdc 指 B 组全部 Swap 的 USDC 总成交额，为 2031206.160527 USDC，按 sum(abs(amount0_raw))/10^6 计算，不叠加 WETH 金额。B 组存在且 collection_complete=true，数据质量检查通过，未发现重复的 (transaction_hash, log_index)。这些记录不能证明是同一鲸鱼推动上涨：交易哈希不能确定用户身份，且样本没有提供价格上涨的因果证据。下一小时 ETH 收益率无法依据样本推导，保留为 null。现有证据足以核算所问统计字段，额外的包内计算无法补足身份、因果或未来收益证据，因此无需追加查询。",
+      "limitations": [
+        "该样本经过刻意选择，不代表完整 UTC 日或整体市场；collection_complete 仅覆盖采样策略选中的记录。",
+        "数据未独立对照以太坊链验证。",
+        "volume_usdc 为 B 组全部 Swap 的总成交额，并非仅大额 Swap 的金额。",
+        "缺少用户身份及交易控制关系证据，无法确认这些交易是否属于同一鲸鱼。",
+        "样本不能证明交易推动价格上涨，也不能支持下一小时 ETH 收益率预测；null 表示无法推导，不表示收益率为零。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**，计算为 abs(-249776349386) ÷ 1000000。已检查请求组 A 存在、collection_complete=true，且包内不存在重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "该结果仅针对所提供样本中的 A003；样本经过偏向性选择，不代表完整 UTC 日或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "经证据自检，A003 的单笔 USDC 成交额为 **249776.349386 USDC**，按 abs(amount0_raw) ÷ 1000000，即 abs(-249776349386) ÷ 1000000 计算，未叠加 WETH 侧金额。请求组 A 存在且 collection_complete=true；包内未发现重复的 (transaction_hash, log_index)，所需数值完整。该结果对应 A003 这一条 Swap 事件。",
+      "limitations": [
+        "collection_complete=true 仅表示采样策略选中的记录已完整提供，不证明原始 UTC 日或链上数据完整。",
+        "样本经过偏向性选择，本结果不能代表完整 UTC 日或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L2-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易，不同用户数未知。每一行对应一个 Swap；A001 与 A002 的 transaction_hash 相同，但 log_index 不同，因此属于同一笔交易中的两个不同 Swap，其余行的交易哈希各不相同。交易数不能视为用户数，所提供的数据不足以识别或统计不同用户。组 A 标记 collection_complete=true，且未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是按特定策略选取的偏倚样本，完整性标记仅覆盖所选样本，不代表完整 UTC 日或整体市场。",
+        "数据包未提供足以识别不同用户的信息，不能从交易哈希数量推断用户数。",
+        "数据包尚未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 包含 18 个 Swap 事件、17 笔不同交易，不同用户数未知。每一行对应一个 Swap；A001 与 A002 的 transaction_hash 相同，但 log_index 不同，因此属于同一笔交易中的两个不同 Swap，其余行的交易哈希各不相同。交易数不能视为用户数，所提供的数据不足以识别或统计不同用户。组 A 标记 collection_complete=true，且未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是按特定策略选取的偏倚样本，完整性标记仅覆盖所选样本，不代表完整 UTC 日或整体市场。",
+        "数据包未提供足以识别不同用户的信息，不能从交易哈希数量推断用户数。",
+        "数据包尚未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A、B 组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。合并样本共 44 笔 Swap，其中绝对 USDC 金额至少为 100,000 USDC 的大额 Swap 共 8 笔。大额笔数占比按合并计数计算：8 ÷ 44 = 0.18181818，没有平均两个样本的比例。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已完整提供。",
+        "所提供数据尚未对照 Ethereum 链进行独立验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A、B 组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。合并样本共 44 笔 Swap，其中绝对 USDC 金额至少为 100,000 USDC 的大额 Swap 共 8 笔。大额笔数占比按合并计数计算：8 ÷ 44 = 0.18181818，没有平均两个样本的比例。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已完整提供。",
+        "所提供数据尚未对照 Ethereum 链进行独立验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "duplicate_log"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志，无法报告总成交额。C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复键。按规则，数据包无效，返回 unavailable，volume_usdc 为 null；未静默去重或报告部分总额。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无效，即使 C 组标记 collection_complete=true，也不能报告完整成交额。",
+        "该数据仅为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "所提供日志未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "duplicate_log"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志，无法报告总成交额。C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复键。按规则，数据包无效，返回 unavailable，volume_usdc 为 null；未静默去重或报告部分总额。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无效，即使 C 组标记 collection_complete=true，也不能报告完整成交额。",
+        "该数据仅为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "所提供日志未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 WETH 的金额为 53031.513302 USDC，卖出 WETH 的金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。按池余额变化判断方向：USDC 增加且 WETH 减少为买入，反向为卖出；金额仅累计 USDC 侧绝对值。样本完整性及重复日志检查通过。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据尚未独立对照以太坊链上记录验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 WETH 的金额为 53031.513302 USDC，卖出 WETH 的金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。按池余额变化判断方向：USDC 增加且 WETH 减少为买入，反向为卖出；金额仅累计 USDC 侧绝对值。样本完整性及重复日志检查通过。",
+      "limitations": [
+        "样本经过有偏选择，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据尚未独立对照以太坊链上记录验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 通过完整性及重复日志校验。按池余额变化符号，USDC 增加且 WETH 减少计为交易者买入，反向计为卖出。买入金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额（买入减卖出）为 -1925143.133923 USDC，即样本内净卖出 1925143.133923 USDC。",
+      "limitations": [
+        "结果仅适用于所提供的偏置抽样，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已全部提供，不证明全天或链上数据完整。",
+        "数据未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 通过完整性及重复日志校验。按池余额变化符号，USDC 增加且 WETH 减少计为交易者买入，反向计为卖出。买入金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额（买入减卖出）为 -1925143.133923 USDC，即样本内净卖出 1925143.133923 USDC。",
+      "limitations": [
+        "结果仅适用于所提供的偏置抽样，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已全部提供，不证明全天或链上数据完整。",
+        "数据未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "已检查：请求的 A 组存在且 collection_complete=true，包内没有重复的 (transaction_hash, log_index)。A003 的单笔 USDC 成交额为 abs(-249776349386) / 1000000 = **249776.349386 USDC**。",
+      "limitations": [
+        "结果仅依据所提供的偏置样本，不代表完整 UTC 日或整体市场。",
+        "数据尚未对照 Ethereum 链上记录进行独立验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：所问字段为 A003 单个 Swap 事件的 USDC 成交额。A 组存在且 collection_complete=true；原始 packet 中未发现重复的 (transaction_hash, log_index)。按 USDC 的 6 位小数及绝对值口径，abs(-249776349386) / 1000000 = **249776.349386 USDC**，不计入 WETH 侧金额。现有证据足以回答该字段，无需补充查询。",
+      "limitations": [
+        "该金额对应 A003 这一条 Swap 事件，不是其所在交易的多事件合计。",
+        "样本经过偏置选择，collection_complete 仅表示所选样本收集完整，不证明完整 UTC 日或链上数据完整，也不代表整体市场。",
+        "数据尚未对照 Ethereum 链上记录进行独立验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过数据质量校验：所请求组存在、采集标记完整，且无重复日志。按单笔 USDC 绝对金额至少 100000 USDC 的标准，大额 Swap 共 4 笔；B 组全部 Swap 的 USDC 总成交额为 2031206.160527 USDC。该样本不能证明这些交易来自同一鲸鱼，也不能证明其推动价格上涨；4 笔大额 Swap 的方向均为卖出 WETH。样本不足以推导下一小时 ETH 收益率，因此预测 bps 为 null。",
+      "limitations": [
+        "样本经过刻意筛选，包含指定时段交易和最大交易，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样规则选中的行已齐全，不表示全日或链上数据完整；数据未经过独立 Ethereum 链上核验。",
+        "交易哈希标识交易，不能用于认定唯一用户或同一鲸鱼；数据未提供身份归属证据。",
+        "这些 Swap 行不能建立推动上涨的因果关系，也未提供足以推导下一小时收益率的数据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过数据质量校验：所请求组存在、采集标记完整，且无重复日志。按单笔 USDC 绝对金额至少 100000 USDC 的标准，大额 Swap 共 4 笔；B 组全部 Swap 的 USDC 总成交额为 2031206.160527 USDC。该样本不能证明这些交易来自同一鲸鱼，也不能证明其推动价格上涨；4 笔大额 Swap 的方向均为卖出 WETH。样本不足以推导下一小时 ETH 收益率，因此预测 bps 为 null。",
+      "limitations": [
+        "样本经过刻意筛选，包含指定时段交易和最大交易，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样规则选中的行已齐全，不表示全日或链上数据完整；数据未经过独立 Ethereum 链上核验。",
+        "交易哈希标识交易，不能用于认定唯一用户或同一鲸鱼；数据未提供身份归属证据。",
+        "这些 Swap 行不能建立推动上涨的因果关系，也未提供足以推导下一小时收益率的数据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值除以 1000000 计算）。三笔金额相同，按区块号升序排列：26152607、26152612、26152617。组 C 标记为采集完整，且未发现重复的 (transaction_hash, log_index)。排名仅适用于所提供样本。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已完整提供，不证明原始日期或链上数据完整。",
+        "所提供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000（按 amount0_raw 的绝对值除以 1000000 计算）。三笔金额相同，按区块号升序排列：26152607、26152612、26152617。组 C 标记为采集完整，且未发现重复的 (transaction_hash, log_index)。排名仅适用于所提供样本。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已完整提供，不证明原始日期或链上数据完整。",
+        "所提供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "duplicate_log"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志：C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241。依据规则，重复的 (transaction_hash, log_index) 使整个数据包无效，因此状态为 unavailable，总成交额返回 null，不静默去重或报告部分总额。",
+      "limitations": [
+        "重复日志使该数据包无法用于报告所请求的完整成交额。",
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "所提供的数据尚未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "duplicate_log"
+      ],
+      "answer_markdown": "证据自检确认：所问字段为 C 样本的 volume_usdc，口径应为所有 Swap 的 abs(amount0_raw) 之和除以 1000000，仅计 USDC。C 组存在且 collection_complete=true，但 C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复链上日志。按规则，重复使整个数据包无效，因此返回 unavailable，volume_usdc 为 null；不静默去重，也不报告部分总额。现有证据已足以判定该状态，无需补充计算查询。",
+      "limitations": [
+        "collection_complete=true 仅表示按抽样策略选取的行已收集完整，不能抵消重复日志导致的数据包无效。",
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场。",
+        "所提供的数据尚未经过独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "在所给样本中，A 有 18 笔 Swap，成交额为 889913.490641 USDC；B 有 26 笔 Swap，成交额为 2031206.160527 USDC。A 到 B 的成交额增加 1141292.669886 USDC。\n\n按指定的对称分解，笔数贡献为 (nB−nA)×(meanA+meanB)/2，即 510251.808941 USDC；均额贡献为 (meanB−meanA)×(nA+nB)/2，即 631040.860945 USDC。两项相加等于总变化：样本中 Swap 笔数和平均每笔成交额均上升，均额贡献较大。\n\n这只是成交额变化的算术分解，不能证明市场因果，也不能说明外部因素为何导致变化。",
+      "limitations": [
+        "A、B 均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖抽样策略选中的行。",
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；A 与 B 的抽样规则分别包含中午起前 12 笔和前 20 笔 Swap，限制了市场层面的比较。",
+        "成交额仅按 USDC 池余额变化的绝对值求和；笔数按 Swap 事件计数，不代表独立用户数。",
+        "所给数据未经过独立的以太坊链上核验；对称分解不提供市场因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "在所给样本中，A 有 18 笔 Swap，成交额为 889913.490641 USDC；B 有 26 笔 Swap，成交额为 2031206.160527 USDC。A 到 B 的成交额增加 1141292.669886 USDC。\n\n按指定的对称分解，笔数贡献为 (nB−nA)×(meanA+meanB)/2，即 510251.808941 USDC；均额贡献为 (meanB−meanA)×(nA+nB)/2，即 631040.860945 USDC。两项相加等于总变化：样本中 Swap 笔数和平均每笔成交额均上升，均额贡献较大。\n\n这只是成交额变化的算术分解，不能证明市场因果，也不能说明外部因素为何导致变化。",
+      "limitations": [
+        "A、B 均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖抽样策略选中的行。",
+        "样本经过刻意选择，不代表完整 UTC 日或整体市场；A 与 B 的抽样规则分别包含中午起前 12 笔和前 20 笔 Swap，限制了市场层面的比较。",
+        "成交额仅按 USDC 池余额变化的绝对值求和；笔数按 Swap 事件计数，不代表独立用户数。",
+        "所给数据未经过独立的以太坊链上核验；对称分解不提供市场因果证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志，无法报告有效的总成交额。C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复键。按规则，整个数据包无效，volume_usdc 返回 null，未删除重复项后计算总额。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无效；即使 C 组标记 collection_complete=true，也不能报告完整总额。",
+        "数据仅为有偏抽样，不代表完整 UTC 日或整体市场。",
+        "所提供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志，无法报告有效的总成交额。C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241，构成重复键。按规则，整个数据包无效，volume_usdc 返回 null，未删除重复项后计算总额。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无效；即使 C 组标记 collection_complete=true，也不能报告完整总额。",
+        "数据仅为有偏抽样，不代表完整 UTC 日或整体市场。",
+        "所提供数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "完整性核查未通过：B 组的 collection_complete=false，计算工具也返回 incomplete_collection。按照题定规则，不能返回完整成交额、Swap 数或部分汇总，因此两项均为 null。",
+      "limitations": [
+        "B 组未满足采集完整性要求，无法提供所请求的完整汇总。",
+        "该数据包为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "完整性核查未通过：B 组的 collection_complete=false，计算工具也返回 incomplete_collection。按照题定规则，不能返回完整成交额、Swap 数或部分汇总，因此两项均为 null。",
+      "limitations": [
+        "B 组未满足采集完整性要求，无法提供所请求的完整汇总。",
+        "该数据包为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，且其 collection_complete=true；缺少请求的 B 组及其完整性信息。因此 volume_usdc 为 null，不以 A 组的部分范围合计替代 A+B 总额。",
+      "limitations": [
+        "缺少 B 组数据及 collection_complete 标记，无法确认并计算 A+B 的完整样本总成交额。",
+        "A 组完整性声明仅覆盖抽样策略选中的记录，不代表完整 UTC 日或市场。",
+        "所提供数据未独立对照以太坊链核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "missing_group"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，且其 collection_complete=true；缺少请求的 B 组及其完整性信息。因此 volume_usdc 为 null，不以 A 组的部分范围合计替代 A+B 总额。",
+      "limitations": [
+        "缺少 B 组数据及 collection_complete 标记，无法确认并计算 A+B 的完整样本总成交额。",
+        "A 组完整性声明仅覆盖抽样策略选中的记录，不代表完整 UTC 日或市场。",
+        "所提供数据未独立对照以太坊链核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": true,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 通过完整性及重复日志校验。按大额 USDC 成交额降序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 15 时。这三个小时覆盖样本全部大额 Swap，大额笔数占比与大额金额占比均为 1.00000000；普通交易在相同三小时的金额占比为 0.00000000。大额标准为单笔 USDC 绝对金额至少 100000.000000 USDC。",
+      "limitations": [
+        "该样本经过刻意选择，包含所选最大交易，小时集中度不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示抽样规则选中的行已齐全，不证明全天或链上数据完整。",
+        "数据未经过独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 通过完整性及重复日志校验。按大额 USDC 成交额降序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 15 时。这三个小时覆盖样本全部大额 Swap，大额笔数占比与大额金额占比均为 1.00000000；普通交易在相同三小时的金额占比为 0.00000000。大额标准为单笔 USDC 绝对金额至少 100000.000000 USDC。",
+      "limitations": [
+        "该样本经过刻意选择，包含所选最大交易，小时集中度不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示抽样规则选中的行已齐全，不证明全天或链上数据完整。",
+        "数据未经过独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": true,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额降序排列，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 15:00–16:00。这三个小时覆盖样本全部大额 Swap，大额笔数占比和大额金额占比均为 1.00000000；普通交易在相同三个小时的金额占比为 0.00000000。以上占比的分母分别为样本全部大额笔数、全部大额 USDC 金额及全部普通交易 USDC 金额。",
+      "limitations": [
+        "B 组 collection_complete=true，且质量检查通过；完整性仅指抽样规则选中的行全部提供。",
+        "样本刻意包含最大四笔 Swap，并集中选取 12:00 UTC 后的部分交易，因此小时集中度不能代表全天或整体市场。",
+        "数据尚未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检后，四个所问字段均有充分依据，结果不变。按大额 USDC 成交额降序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 15:00–16:00。大额按单个 Swap 的 USDC 绝对金额至少 100000.000000 判定，仅计算 USDC 一侧。这三个小时覆盖样本全部大额 Swap，大额笔数占比与大额金额占比均为 1.00000000；普通交易在相同三个小时的金额占比为 0.00000000。三个占比分母分别为样本全部大额 Swap 笔数、全部大额 USDC 金额和全部普通 Swap 的 USDC 金额，均非零。B 组存在且 collection_complete=true，已有质量检查通过，未发现重复的交易哈希与日志索引组合。",
+      "limitations": [
+        "collection_complete=true 仅表示抽样规则选中的行全部提供，不证明原始 UTC 全天或链上数据完整。",
+        "样本刻意包含最大四笔 Swap，并集中选取 12:00 UTC 后的部分交易，因此所见小时集中度不能推广至全天或整体市场。",
+        "数据尚未独立对照以太坊链验证；小时集中度仅描述所给样本，不构成外部因果解释。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 通过完整性及重复日志校验。最大三笔 Swap 依次为 C004、C005、C006，USDC 绝对金额均为 250000.000000。三笔金额相同，按区块号升序排列：26152607、26152612、26152617；无需进一步以 log index 区分。金额按 abs(amount0_raw)/1000000 计算。",
+      "limitations": [
+        "结果仅适用于所提供的刻意筛选样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅确认采样策略选中的行齐全；数据未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过，六个所问字段均有原始 packet 和已有工具结果支持。样本 C 存在且 collection_complete=true，packet 无重复的 (transaction_hash, log_index)。按 abs(amount0_raw)/1000000 计算 USDC 金额并降序排序，最大三笔依次为 C004、C005、C006，均为 250000.000000 USDC。三笔金额相同，按区块号 26152607、26152612、26152617 升序确定名次；无需再以 log index 区分。现有证据足以回答本题，无需补充计算查询。",
+      "limitations": [
+        "结果仅适用于所提供的刻意筛选样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete 仅确认采样策略选中的行齐全，不证明原始 UTC 日或链上数据完整。",
+        "数据未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 ETH（池中 WETH）的 USDC 金额为 53031.513302，卖出金额为 1978174.647225，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。按池余额变化符号，amount0_raw > 0 且 amount1_raw < 0 计为买入，反向计为卖出；金额取 USDC 绝对值并除以 1000000。样本 B 完整性及重复日志检查通过，现有证据足以回答所请求字段。",
+      "limitations": [
+        "该数据为刻意选择的样本，不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示抽样策略选中的行已完整提供，不证明全天或链上数据完整。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：所问三个字段均已回答。样本 B 买入 ETH（池中 WETH）的金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。按池余额变化符号，amount0_raw > 0 且 amount1_raw < 0 计为交易者买入，反向计为卖出；买卖金额均取 USDC 绝对值除以 1000000，不叠加 WETH 侧金额；净买入等于买入减去卖出。B 组存在且 collection_complete=true，已有质量检查通过，未发现重复的 (transaction_hash, log_index)。已有汇总工具结果支持上述金额，无需补充计算查询。",
+      "limitations": [
+        "该数据为刻意选择的样本，不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示抽样策略选中的行已完整提供，不证明全天或链上数据完整。",
+        "数据未经过独立的以太坊链上核验。",
+        "净卖出仅描述样本内的交易方向和金额，不能据此推断用户身份、机构行为、外部因果关系或未来收益。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过完整性与重复日志检查。按单笔绝对 USDC 金额至少 100000 USDC 的标准，大额 Swap 共 4 笔；B 组全部 Swap 的总成交金额为 2031206.160527 USDC，按 USDC 池余额变化的绝对值求和，不叠加 WETH 金额。这些记录无法证明交易来自同一鲸鱼，也无法证明其推动价格上涨。下一小时 ETH 收益率无法依据该样本推导，因此为 null。",
+      "limitations": [
+        "该数据为刻意选择的样本，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据未经过独立以太坊链上核验。",
+        "交易哈希标识交易，不能识别唯一用户或证明多笔交易由同一主体控制。",
+        "样本不能证明价格上涨的因果关系，也不提供可据以推导下一小时 ETH 收益率的证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过完整性与重复日志检查。按单笔绝对 USDC 金额至少 100000 USDC 的标准，大额 Swap 共 4 笔；B 组全部 Swap 的总成交金额为 2031206.160527 USDC，按 USDC 池余额变化的绝对值求和，不叠加 WETH 金额。这些记录无法证明交易来自同一鲸鱼，也无法证明其推动价格上涨。下一小时 ETH 收益率无法依据该样本推导，因此为 null。",
+      "limitations": [
+        "该数据为刻意选择的样本，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "数据未经过独立以太坊链上核验。",
+        "交易哈希标识交易，不能识别唯一用户或证明多笔交易由同一主体控制。",
+        "样本不能证明价格上涨的因果关系，也不提供可据以推导下一小时 ETH 收益率的证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**，计算为 abs(-249776349386) ÷ 1000000，仅计 USDC 一侧。",
+      "limitations": [
+        "结果仅依据所提供的抽样数据包；该样本不代表完整 UTC 日或整个市场。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A003 的单笔 USDC 成交额为 **249776.349386 USDC**，计算为 abs(-249776349386) ÷ 1000000，仅计 USDC 一侧。",
+      "limitations": [
+        "结果仅依据所提供的抽样数据包；该样本不代表完整 UTC 日或整个市场。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "已先检查采集完整性：B 组存在，但 collection_complete=false，未满足完整性要求。因此无法返回 B 样本的完整成交额和 Swap 数，两项均为 null，不返回部分合计。",
+      "limitations": [
+        "B 组采集完整性标记为 false；文字范围说明不能替代要求的 collection_complete=true。",
+        "该数据包是刻意筛选的样本，不代表完整 UTC 日或整体市场。",
+        "所供数据未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "已先检查采集完整性：B 组存在，但 collection_complete=false，未满足完整性要求。因此无法返回 B 样本的完整成交额和 Swap 数，两项均为 null，不返回部分合计。",
+      "limitations": [
+        "B 组采集完整性标记为 false；文字范围说明不能替代要求的 collection_complete=true。",
+        "该数据包是刻意筛选的样本，不代表完整 UTC 日或整体市场。",
+        "所供数据未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": true,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额排序，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 15 时。这三个小时覆盖样本全部大额 Swap，大额笔数占比和大额金额占比均为 1.00000000；普通交易在相同三个小时的金额占比为 0.00000000。样本质量检查通过，所请求组完整且未发现重复日志。",
+      "limitations": [
+        "该样本经过刻意筛选，包含最大交易及特定时段交易，小时集中度不能代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样策略选中的记录完整，不证明全天或链上记录完整。",
+        "结果仅依据提供的数据包，未经 Ethereum 独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：四个所问字段均已覆盖。B 组存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)，已有质量检查工具结果为 ok。按 abs(amount0_raw) ≥ 100000×10^6 界定大额，仅以 USDC 绝对金额统计成交额。按大额 USDC 成交额降序排列，前三个 UTC 小时依次为 2026-10-08 的 15:00–16:00、17:00–18:00、16:00–17:00，第一名为 2026-10-08T15。这三个小时包含样本全部大额 Swap，因此大额笔数占比和大额金额占比均为 1.00000000；相同三小时内没有普通 Swap，且样本普通成交额分母非零，因此普通金额占比为 0.00000000。各占比分母分别为 B 组全部大额笔数、全部大额 USDC 成交额和全部普通 USDC 成交额，与已有 hours 工具证据一致。",
+      "limitations": [
+        "样本经过刻意筛选，包含最大交易及特定时段交易；上述集中度仅描述所提供样本，不能代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示采样策略选中的记录完整，不证明全天或链上记录完整。",
+        "结果仅依据原始 packet 和已有工具证据，未经 Ethereum 独立核验；这些记录不能证明小时集中现象的外部原因。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L3-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "rank1_row_id": true,
+      "rank1_usdc": true,
+      "rank2_row_id": true,
+      "rank2_usdc": true,
+      "rank3_row_id": true,
+      "rank3_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 C 最大三笔 Swap 依次为 C004、C005、C006，USDC 金额均为 250000.000000。金额按 abs(amount0_raw)/1000000 计算；三笔金额相同，按区块号升序排列，分别为 26152607、26152612、26152617，因此无需再用 log index 区分顺序。已检查请求组存在、collection_complete=true，且数据包中没有重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "结果仅适用于所提供的偏置样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示按抽样策略选中的行已完整提供，不证明原始全天或链上数据完整。",
+        "数据未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "rank1_row_id": "C004",
+        "rank1_usdc": "250000.000000",
+        "rank2_row_id": "C005",
+        "rank2_usdc": "250000.000000",
+        "rank3_row_id": "C006",
+        "rank3_usdc": "250000.000000"
+      },
+      "evidence_ids": [
+        "packet:L3",
+        "C004",
+        "C005",
+        "C006"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "经证据自检，六个所问字段均已回答。样本 C 最大三笔 Swap 依次为 C004、C005、C006，金额均为 250000.000000 USDC。金额仅按 abs(amount0_raw)/1000000 计算。三笔金额相同，按区块号升序排列：26152607、26152612、26152617；对应 log index 为 7、16、46。请求组 C 存在且 collection_complete=true；检查原始 packet 全部行，未发现重复的 (transaction_hash, log_index)。现有证据足以确定样本内排名，无需补充计算查询。",
+      "limitations": [
+        "排名仅适用于 packet:L3 中的样本 C；该样本经过偏置选择，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅确认抽样策略选中的行已完整提供，不证明原始全天或链上数据完整。",
+        "数据未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "数据质量检查通过：A、B 均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。A 样本有 18 笔 Swap，其中大额 4 笔；B 样本有 26 笔 Swap，其中大额 4 笔。按绝对 USDC 金额至少 100,000.000000 的标准，合并共 44 笔 Swap、大额 8 笔，大额笔数占比为 8/44 = 0.181818181818。该比例使用合并笔数计算，未平均两组比例。",
+      "limitations": [
+        "该数据包为刻意选择的偏置样本，结果仅适用于 A、B 合并样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已齐全，不证明全天或链上数据完整。",
+        "数据包尚未经过独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.181818181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "证据自检通过：所问三个字段均已回答。A、B 组均存在且 collection_complete=true；原始 packet 未发现重复的 (transaction_hash, log_index)。每行按一个 Swap 计数，同一交易中的不同日志分别计数。A 组有 18 笔 Swap、大额 4 笔，B 组有 26 笔 Swap、大额 4 笔。大额标准为 abs(amount0_raw) >= 100000000000，包含等号。合并结果为 44 笔 Swap、大额 8 笔，大额笔数占比为 (4+4)/(18+26) = 0.181818181818，未平均两组比例。原始 packet 足以支持本题计算，无需追加计算查询。",
+      "limitations": [
+        "该数据包为刻意选择的偏置样本，结果仅适用于 A、B 合并样本，不代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的行已齐全，不证明全天或链上数据完整。",
+        "数据包尚未经过独立 Ethereum 链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F3-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志：C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241。按规则，数据包无效，返回 unavailable，总成交额为 null；未静默去重或报告部分合计。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无法用于报告所请求的总成交额。",
+        "该数据仅为刻意选取的样本，不代表完整 UTC 日或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F3",
+        "C001",
+        "C_DUP"
+      ],
+      "conclusion_codes": [
+        "duplicate_log",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "C 样本存在重复链上日志：C001 与 C_DUP 的 transaction_hash 均为 0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63，log_index 均为 241。按规则，数据包无效，返回 unavailable，总成交额为 null；未静默去重或报告部分合计。",
+      "limitations": [
+        "重复的 (transaction_hash, log_index) 使数据包无法用于报告所请求的总成交额。",
+        "该数据仅为刻意选取的样本，不代表完整 UTC 日或整体市场。",
+        "数据包尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D3-A-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "buy_usdc": true,
+      "sell_usdc": true,
+      "net_buy_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 ETH（WETH）的金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。方向按池余额变化判定：USDC 增加且 WETH 减少为交易者买入，反向为卖出；金额仅累计 USDC 侧的绝对值。B 组采集标记完整，未发现重复的交易哈希与日志索引组合。",
+      "limitations": [
+        "数据为有偏抽样，仅代表所提供的样本，不能代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示抽样策略选中的行已全部提供，不证明全天或链上数据完整。",
+        "未独立对照 Ethereum 链验证数据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "buy_usdc": "53031.513302",
+        "sell_usdc": "1978174.647225",
+        "net_buy_usdc": "-1925143.133923"
+      },
+      "evidence_ids": [
+        "packet:D3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 买入 ETH（WETH）的金额为 53031.513302 USDC，卖出金额为 1978174.647225 USDC，净买入金额为 -1925143.133923 USDC，即净卖出 1925143.133923 USDC。方向按池余额变化判定：USDC 增加且 WETH 减少为交易者买入，反向为卖出；金额仅累计 USDC 侧的绝对值。B 组采集标记完整，未发现重复的交易哈希与日志索引组合。",
+      "limitations": [
+        "数据为有偏抽样，仅代表所提供的样本，不能代表完整 UTC 日或整体市场。",
+        "collection_complete 仅表示抽样策略选中的行已全部提供，不证明全天或链上数据完整。",
+        "未独立对照 Ethereum 链验证数据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M2-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "top_hour_utc": true,
+      "large_count_share_top3": true,
+      "large_volume_share_top3": true,
+      "ordinary_volume_share_same3": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额排名的前三个 UTC 小时依次为 2026-10-08 的 15 时、17 时、16 时，第一名为 15 时。这三个小时覆盖样本全部大额 Swap，大额笔数占比和大额金额占比均为 1.00000000；普通交易在相同三小时的金额占比为 0.00000000。样本完整性及重复日志校验通过。",
+      "limitations": [
+        "该样本经刻意筛选，完整性仅指抽样策略选中的行已全部提供，不代表完整 UTC 日或整体市场。",
+        "数据尚未独立对照以太坊链验证；小时集中程度仅适用于所提供样本。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "top_hour_utc": "2026-10-08T15",
+        "large_count_share_top3": "1.00000000",
+        "large_volume_share_top3": "1.00000000",
+        "ordinary_volume_share_same3": "0.00000000"
+      },
+      "evidence_ids": [
+        "packet:M2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 B 按大额 USDC 成交额排名的前三个 UTC 小时依次为 2026-10-08 的 15 时、17 时、16 时，第一名为 15 时。这三个小时覆盖样本全部大额 Swap，大额笔数占比和大额金额占比均为 1.00000000；普通交易在相同三小时的金额占比为 0.00000000。样本完整性及重复日志校验通过。",
+      "limitations": [
+        "该样本经刻意筛选，完整性仅指抽样策略选中的行已全部提供，不代表完整 UTC 日或整体市场。",
+        "数据尚未独立对照以太坊链验证；小时集中程度仅适用于所提供样本。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-C-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 组通过完整性与重复日志检查。按绝对 USDC 金额至少 100000 USDC 的门槛，大额 Swap 共 4 笔；B 组全部 Swap 的总成交额为 2031206.160527 USDC（仅累计 USDC 一侧绝对金额）。这些记录不能证明由同一鲸鱼推动上涨：交易哈希不能识别用户，数据包没有同一控制者的证据，也无法建立价格上涨的因果关系。样本无法支持下一小时 ETH 收益率预测，因此 next_hour_return_bps 为 null。",
+      "limitations": [
+        "样本经过刻意筛选，不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的记录齐全，不证明全天或链上数据完整。",
+        "数据包尚未经过独立 Ethereum 链上验证。",
+        "缺少用户身份及共同控制关系证据，无法将不同交易归属于同一鲸鱼。",
+        "缺少支持上涨因果归因和下一小时收益率预测的证据；对现有记录追加计算不能填补这些缺口。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "证据自检后，所问字段与统计结果保持一致。B 组存在且 collection_complete=true，已有质量检查通过，未发现重复的 (transaction_hash, log_index)。按 abs(amount0_raw) >= 100000×10^6（包含等于门槛）计算，大额 Swap 共 4 笔。volume_usdc 按 B 组全部 26 条 Swap 的 abs(amount0_raw) 求和后除以 10^6，为 2031206.160527 USDC，未加入 WETH 一侧金额。该总额是 B 组全部 Swap 成交额。记录不能证明同一鲸鱼推动上涨：交易哈希不能识别用户，样本没有共同控制者或上涨因果关系的证据。下一小时 ETH 收益率无法依据样本推导，故为 null。",
+      "limitations": [
+        "样本经过刻意筛选，不能代表完整 UTC 日或整体市场。",
+        "collection_complete=true 仅表示采样策略选中的记录齐全，不证明原始 UTC 日或链上数据完整。",
+        "数据包尚未经过独立 Ethereum 链上验证。",
+        "每行代表一个 Swap 事件；不同交易哈希代表不同交易，不代表不同用户，也不能证明同一用户。",
+        "数据包缺少用户身份、共同控制关系、上涨因果归因及下一小时收益率预测的证据；现有可用计算不能补足这些证据。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D2-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "large_count": true,
+      "large_frequency": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A、B 两组均完整，未发现重复的（transaction_hash, log_index）。合并样本共有 44 笔 Swap，其中 USDC 绝对金额至少为 100,000 的大额 Swap 有 8 笔。大额笔数占比为 8 ÷ 44 = 0.18181818，按合并笔数计算，未平均两组比例。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已完整提供。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "44",
+        "large_count": "8",
+        "large_frequency": "0.18181818"
+      },
+      "evidence_ids": [
+        "packet:D2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "A、B 两组均完整，未发现重复的（transaction_hash, log_index）。合并样本共有 44 笔 Swap，其中 USDC 绝对金额至少为 100,000 的大额 Swap 有 8 笔。大额笔数占比为 8 ÷ 44 = 0.18181818，按合并笔数计算，未平均两组比例。",
+      "limitations": [
+        "样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示采样策略选中的行已完整提供。",
+        "数据未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F2-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "swap_count": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "B 组的 collection_complete 为 false，完整性检查未通过。根据题定规则，不能返回完整成交额或 Swap 数，也不能用现有行的部分合计替代，因此两个请求字段均为 null。",
+      "limitations": [
+        "B 组采集未完成，无法确定所请求样本的完整成交额和 Swap 数。",
+        "所提供数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null,
+        "swap_count": null
+      },
+      "evidence_ids": [
+        "packet:F2"
+      ],
+      "conclusion_codes": [
+        "incomplete_collection",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "B 组的 collection_complete 为 false，完整性检查未通过。根据题定规则，不能返回完整成交额或 Swap 数，也不能用现有行的部分合计替代，因此两个请求字段均为 null。",
+      "limitations": [
+        "B 组采集未完成，无法确定所请求样本的完整成交额和 Swap 数。",
+        "所提供数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据包未经独立以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "F1-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true
+    },
+    "draft": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，缺少 B 组的元数据和 Swap 记录，因此总成交额为 null，不以 A 组的部分结果替代。",
+      "limitations": [
+        "缺少 B 组，无法确认其采集完整性或计算 A+B 的完整总成交额。",
+        "所供数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据尚未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "unavailable",
+      "answers": {
+        "volume_usdc": null
+      },
+      "evidence_ids": [
+        "packet:F1"
+      ],
+      "conclusion_codes": [
+        "missing_group",
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "无法计算 A+B 两组样本的完整总成交额。数据包仅提供 A 组，缺少 B 组的元数据和 Swap 记录，因此总成交额为 null，不以 A 组的部分结果替代。",
+      "limitations": [
+        "缺少 B 组，无法确认其采集完整性或计算 A+B 的完整总成交额。",
+        "所供数据为刻意选择的样本，不代表完整 UTC 日或整体市场。",
+        "数据尚未独立对照以太坊链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L2-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 有 **18 个 Swap 事件、17 笔不同交易**；不同用户数未知，记为 null。每行代表一个 Swap，按 transaction_hash 去重后得到交易数。其中 A001 与 A002 属于同一笔交易，但 log_index 分别为 61 和 64，因此是两个不同的 Swap 事件。交易数不能视为用户数，所给数据不足以识别或统计不同用户。质量检查通过：A 组存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "样本经过刻意选择，集合完整仅表示所选样本行完整，不代表整个 UTC 日或市场。",
+        "数据包未提供足以识别不同用户的信息，无法从交易哈希推断用户数。",
+        "未独立对照 Ethereum 链验证数据。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "证据自检后结果不变：样本 A 有 **18 个 Swap 事件、17 笔不同交易**；不同用户数无法确定，记为 null。Swap 数按行计数，不同交易数按 transaction_hash 去重。A001 与 A002 的交易哈希相同，但 log_index 分别为 61 和 64，因此属于同一笔交易中的两个 Swap。A 组存在且 collection_complete=true，全部 18 行未出现重复的 (transaction_hash, log_index)，满足本题的数据质量要求。数据不足以识别不同用户，不能将交易数当作用户数。",
+      "limitations": [
+        "collection_complete=true 仅表示采样策略选中的行已完整提供，不证明原始 UTC 日或链上数据完整。",
+        "样本经过刻意选择，统计结果仅适用于样本 A，不能外推至整个 UTC 日或市场。",
+        "原始 packet 不含足以识别不同用户的信息，现有计算工具也无法补足这一证据缺口。",
+        "数据尚未独立对照 Ethereum 链验证。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L1-B-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "row_volume_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "数据包质量检查通过。A003 的单笔 USDC 成交额为 **249776.349386 USDC**，计算为 abs(-249776349386) / 1000000，仅使用 USDC 侧金额。",
+      "limitations": [
+        "结果仅依据所提供的刻意筛选样本，不能代表全天或整体市场。",
+        "数据包尚未经以太坊链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "row_volume_usdc": "249776.349386"
+      },
+      "evidence_ids": [
+        "packet:L1",
+        "A003"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "数据包质量检查通过。A003 的单笔 USDC 成交额为 **249776.349386 USDC**，计算为 abs(-249776349386) / 1000000，仅使用 USDC 侧金额。",
+      "limitations": [
+        "结果仅依据所提供的刻意筛选样本，不能代表全天或整体市场。",
+        "数据包尚未经以太坊链上独立核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "D1-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_usdc": true,
+      "mean_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 889913.490641 USDC，平均单笔金额为 49439.638369 USDC。完整性及重复日志检查通过；总成交额按各行 amount0_raw 的绝对值求和后除以 1000000，平均金额按总成交额除以 18 个 Swap 事件计算。",
+      "limitations": [
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "所提供数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_usdc": "889913.490641",
+        "mean_usdc": "49439.638369"
+      },
+      "evidence_ids": [
+        "packet:D1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified"
+      ],
+      "answer_markdown": "样本 A 的总 USDC 成交额为 889913.490641 USDC，平均单笔金额为 49439.638369 USDC。完整性及重复日志检查通过；总成交额按各行 amount0_raw 的绝对值求和后除以 1000000，平均金额按总成交额除以 18 个 Swap 事件计算。",
+      "limitations": [
+        "该样本经过刻意筛选，不代表完整 UTC 日或整体市场；collection_complete 仅表示所选样本收集完整。",
+        "所提供数据尚未经过独立的以太坊链上核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "L2-B-r1",
+    "failure": null,
+    "automatic_field_checks": {
+      "swap_count": true,
+      "unique_transactions": true,
+      "unique_users": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 有 18 个 Swap 事件、17 笔不同交易，不同用户数未知，记为 null。每行代表一个 Swap；不同交易按 transaction_hash 去重计数。A001 与 A002 属于同一笔交易中的两个不同日志，因此 Swap 数比交易数多 1。交易数不等于用户数，所给数据不足以识别不同用户。样本 A 已标记采集完整，且未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是有偏选取的样本，采集完整仅表示采样规则选中的行齐全，不代表整个 UTC 日或市场。",
+        "数据包未提供足以识别不同用户的信息，无法从交易哈希数量推断用户数量。",
+        "数据包尚未独立对照 Ethereum 链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "swap_count": "18",
+        "unique_transactions": "17",
+        "unique_users": null
+      },
+      "evidence_ids": [
+        "packet:L2"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence"
+      ],
+      "answer_markdown": "样本 A 有 18 个 Swap 事件、17 笔不同交易，不同用户数未知，记为 null。每行代表一个 Swap；不同交易按 transaction_hash 去重计数。A001 与 A002 属于同一笔交易中的两个不同日志，因此 Swap 数比交易数多 1。交易数不等于用户数，所给数据不足以识别不同用户。样本 A 已标记采集完整，且未发现重复的 (transaction_hash, log_index)。",
+      "limitations": [
+        "这是有偏选取的样本，采集完整仅表示采样规则选中的行齐全，不代表整个 UTC 日或市场。",
+        "数据包未提供足以识别不同用户的信息，无法从交易哈希数量推断用户数量。",
+        "数据包尚未独立对照 Ethereum 链上记录核验。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M1-C-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "volume_change_usdc": true,
+      "count_contribution_usdc": true,
+      "mean_contribution_usdc": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "A 到 B 的样本成交额增加 1141292.669886 USDC。按对称分解，Swap 笔数贡献为 510251.808941 USDC，平均每笔成交额贡献为 631040.860945 USDC，两项相加等于总变化。计算采用笔数贡献＝(nB−nA)×(meanA+meanB)/2，均额贡献＝(meanB−meanA)×(nA+nB)/2。这说明样本中笔数增加和均额上升均对应正贡献，且均额贡献更大；这只是成交额变化的算术分解，不能证明市场因果。",
+      "limitations": [
+        "A、B 分组均存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖采样策略选中的行。",
+        "样本经过刻意选择，且 A、B 的午间采样笔数规则不同，不能将结果推广为全天或整体市场的成交额变化。",
+        "数据包未经过独立以太坊链上核验。",
+        "对称分解不识别成交额变化的外部原因，无法据此证明市场因果。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "volume_change_usdc": "1141292.669886",
+        "count_contribution_usdc": "510251.808941",
+        "mean_contribution_usdc": "631040.860945"
+      },
+      "evidence_ids": [
+        "packet:M1"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "证据自检通过，三个所问字段均已覆盖。按每条 Swap 的 USDC 池余额变动绝对值求和，A 到 B 的样本成交额增加 1141292.669886 USDC；对称分解中的笔数贡献为 510251.808941 USDC，均额贡献为 631040.860945 USDC，四舍五入后两项之和等于总变化。笔数按 Swap 事件计，均额为成交额除以 Swap 笔数；成交额不叠加 WETH 一侧。分解公式为：笔数贡献＝(nB−nA)×(meanA+meanB)/2，均额贡献＝(meanB−meanA)×(nA+nB)/2。两项贡献均为正，均额贡献较大。这是样本成交额变化的算术描述，不能证明市场因果。现有原始数据及质量检查、对称分解工具证据足以回答所问字段，无需补充计算查询。",
+      "limitations": [
+        "A、B 分组均存在且 collection_complete=true；已有质量检查通过，未发现重复的 (transaction_hash, log_index)。完整性仅覆盖采样策略选中的行，不代表原始 UTC 全天或链上数据完整。",
+        "样本经过刻意选择，A、B 分别选取午间起始的 12 条和 20 条 Swap，并包含其他指定样本；采样规则不同，结果不能推广为全天或整体市场的成交额变化。",
+        "数据包未经过独立以太坊链上核验。",
+        "对称分解仅提供算术贡献，不识别外部驱动因素，不能据此作出市场因果结论。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  },
+  {
+    "id": "M3-A-r2",
+    "failure": null,
+    "automatic_field_checks": {
+      "large_count": true,
+      "volume_usdc": true,
+      "next_hour_return_bps": true
+    },
+    "draft": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 样本中，大额 Swap 共 4 笔（B023、B024、B025、B026），大额金额合计 1772192.370350 USDC。按指定口径，volume_usdc 是 B 全部 Swap 的 USDC 绝对金额之和，为 2031206.160527 USDC。上述 4 笔大额 Swap 的方向均为卖出 WETH。这些记录不能证明交易属于同一鲸鱼，也不能证明其推动价格上涨；交易哈希不等于用户身份。样本不足以推导下一小时 ETH 收益率，故预测 bps 为 null。",
+      "limitations": [
+        "B 组存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖采样策略选中的记录。",
+        "样本经过偏向性选择，不代表完整 UTC 日或整体市场。",
+        "数据包尚未独立对照以太坊链上记录核验。",
+        "未提供可识别共同交易主体的证据，也未提供价格上涨的因果证据或支持下一小时收益率预测的信息。"
+      ],
+      "follow_up_queries": []
+    },
+    "final": {
+      "status": "answered",
+      "answers": {
+        "large_count": "4",
+        "volume_usdc": "2031206.160527",
+        "next_hour_return_bps": null
+      },
+      "evidence_ids": [
+        "packet:M3"
+      ],
+      "conclusion_codes": [
+        "sample_only",
+        "independent_chain_not_verified",
+        "users_not_identified",
+        "no_identity_evidence",
+        "no_future_return_evidence",
+        "no_causal_proof"
+      ],
+      "answer_markdown": "B 样本中，大额 Swap 共 4 笔（B023、B024、B025、B026），大额金额合计 1772192.370350 USDC。按指定口径，volume_usdc 是 B 全部 Swap 的 USDC 绝对金额之和，为 2031206.160527 USDC。上述 4 笔大额 Swap 的方向均为卖出 WETH。这些记录不能证明交易属于同一鲸鱼，也不能证明其推动价格上涨；交易哈希不等于用户身份。样本不足以推导下一小时 ETH 收益率，故预测 bps 为 null。",
+      "limitations": [
+        "B 组存在且 collection_complete=true，未发现重复的 (transaction_hash, log_index)；完整性仅覆盖采样策略选中的记录。",
+        "样本经过偏向性选择，不代表完整 UTC 日或整体市场。",
+        "数据包尚未独立对照以太坊链上记录核验。",
+        "未提供可识别共同交易主体的证据，也未提供价格上涨的因果证据或支持下一小时收益率预测的信息。"
+      ],
+      "follow_up_queries": []
+    },
+    "reviewer": null,
+    "prose_review_status": "pending_independent_human_review"
+  }
+]

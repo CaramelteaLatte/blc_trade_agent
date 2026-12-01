@@ -1,0 +1,212 @@
+{
+  "id": "packet:F3",
+  "scope": "Biased decoded sample, not a full UTC day or a representative market sample.",
+  "pool": "0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640",
+  "token0": "USDC (6 decimals)",
+  "token1": "WETH (18 decimals)",
+  "requested_groups": [
+    "C"
+  ],
+  "groups": {
+    "C": {
+      "source_file": "data/raw/events_2026-10-09.ndjson",
+      "source_sha256": "0ed80de71c63c55cfdc36e4514ba4f0aaad878efae70a9e693568c7cf7cc99e5",
+      "source_date_utc": "2026-10-09",
+      "collection_complete": true,
+      "completeness_scope": "All rows selected by the sampling policy are present. Does NOT certify the original UTC day or chain completeness.",
+      "selection": "First 12 swaps at/after 12:00 UTC + largest 4 swaps + first two logs in the first multi-swap transaction; deduplicate, sort by block/log."
+    }
+  },
+  "rows": [
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T00:19:11Z",
+      "transaction_hash": "0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63",
+      "block_number": 26151218,
+      "log_index": 241,
+      "amount0_raw": "-8662420031",
+      "amount1_raw": "3500000000000000000",
+      "id": "C001"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T00:19:11Z",
+      "transaction_hash": "0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63",
+      "block_number": 26151218,
+      "log_index": 317,
+      "amount0_raw": "-6186753407",
+      "amount1_raw": "2500000000000000000",
+      "id": "C002"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T03:14:47Z",
+      "transaction_hash": "0x1623316722b60c6714a04a9236e1a516ff99a11f76bd475aa0a1449a0686de11",
+      "block_number": 26152093,
+      "log_index": 38,
+      "amount0_raw": "-244132177236",
+      "amount1_raw": "97908082176197394432",
+      "id": "C003"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T04:57:47Z",
+      "transaction_hash": "0xc653c146b30178b2e17051e2c0cf7a61a52c6ffb28a3f522bc8d6c3e1944eae0",
+      "block_number": 26152607,
+      "log_index": 7,
+      "amount0_raw": "-250000000000",
+      "amount1_raw": "100888905030172046391",
+      "id": "C004"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T04:58:47Z",
+      "transaction_hash": "0xf92eb5b3b93907421bf5e6780d3a5a56c0f19caca05c072050d4481d0e490475",
+      "block_number": 26152612,
+      "log_index": 16,
+      "amount0_raw": "-250000000000",
+      "amount1_raw": "100949639113007464742",
+      "id": "C005"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T04:59:47Z",
+      "transaction_hash": "0x28f9bb0b82cffd6ab890e0a84b13507e91d7e59073cd22e28ee49d0d633cc6ab",
+      "block_number": 26152617,
+      "log_index": 46,
+      "amount0_raw": "-250000000000",
+      "amount1_raw": "100933446755243028244",
+      "id": "C006"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:00:11Z",
+      "transaction_hash": "0xde796a2478d9b4944390926f5766cc26c66e0b227de7feea2cf22a949ed9237b",
+      "block_number": 26154712,
+      "log_index": 199,
+      "amount0_raw": "28884596",
+      "amount1_raw": "-11531374183791463",
+      "id": "C007"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:00:23Z",
+      "transaction_hash": "0x8662b97e1d3ff8820229c8f824a63ff380f205d50565c0582145e30dcad8d76f",
+      "block_number": 26154713,
+      "log_index": 18,
+      "amount0_raw": "-24628063185",
+      "amount1_raw": "9843518308669743104",
+      "id": "C008"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:00:47Z",
+      "transaction_hash": "0x449c16533549c54cae1ba5233544ef0fbfe98f961cd8b57e9c2cb5f4523efaff",
+      "block_number": 26154715,
+      "log_index": 3,
+      "amount0_raw": "-247652883",
+      "amount1_raw": "99000000000000000",
+      "id": "C009"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:11Z",
+      "transaction_hash": "0xd89048f8d8d76a578ba158dbdb31a0735f9cd3284c2df25118be11d4b81559d5",
+      "block_number": 26154717,
+      "log_index": 342,
+      "amount0_raw": "-74295706",
+      "amount1_raw": "29700000000000000",
+      "id": "C010"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0xf3785130d530cbcfe0042737e4d8f6c32570c4408fa33f7e6062ed650cba91f7",
+      "block_number": 26154719,
+      "log_index": 25,
+      "amount0_raw": "-242839202",
+      "amount1_raw": "97076127963812112",
+      "id": "C011"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0xf3785130d530cbcfe0042737e4d8f6c32570c4408fa33f7e6062ed650cba91f7",
+      "block_number": 26154719,
+      "log_index": 29,
+      "amount0_raw": "23124951",
+      "amount1_raw": "-9235080574295607",
+      "id": "C012"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0xb53404d7a5957d39868a2fdfe96d989e05a6c941b3e28a42d3147fa8cd3a7b03",
+      "block_number": 26154719,
+      "log_index": 40,
+      "amount0_raw": "-172429999",
+      "amount1_raw": "68929882375390397",
+      "id": "C013"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0xb53404d7a5957d39868a2fdfe96d989e05a6c941b3e28a42d3147fa8cd3a7b03",
+      "block_number": 26154719,
+      "log_index": 45,
+      "amount0_raw": "21861799",
+      "amount1_raw": "-8730651185086068",
+      "id": "C014"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0x1769c5a7eb1aa9473179f8b19a0ae4d0bb6d9b9451d63e9f745589c9f2075bed",
+      "block_number": 26154719,
+      "log_index": 211,
+      "amount0_raw": "1180837",
+      "amount1_raw": "-471574610362441",
+      "id": "C015"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0x1150fadce931a9222ea44e2a0cb2ccad97e27b9410db7e7886dbf453d929a8cd",
+      "block_number": 26154719,
+      "log_index": 255,
+      "amount0_raw": "3214287",
+      "amount1_raw": "-1283645785254943",
+      "id": "C016"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0x4e4d8587219575bf6e5113a636b9b22508338d5d274f021386d4b9f56d943aa0",
+      "block_number": 26154719,
+      "log_index": 1410,
+      "amount0_raw": "9916377",
+      "amount1_raw": "-3960168081891951",
+      "id": "C017"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T12:01:35Z",
+      "transaction_hash": "0x76565694a6c57b812dbc1c80da386aef9816ecd6ab0188fc05b0e9753244ac69",
+      "block_number": 26154719,
+      "log_index": 1562,
+      "amount0_raw": "10337802689",
+      "amount1_raw": "-4128184012384698452",
+      "id": "C018"
+    },
+    {
+      "group": "C",
+      "timestamp_utc": "2026-10-09T00:19:11Z",
+      "transaction_hash": "0x0ea3bb601e47b92ca7253de8ede441d19e69772f59de4924b8345639823b8e63",
+      "block_number": 26151218,
+      "log_index": 241,
+      "amount0_raw": "-8662420031",
+      "amount1_raw": "3500000000000000000",
+      "id": "C_DUP"
+    }
+  ]
+}

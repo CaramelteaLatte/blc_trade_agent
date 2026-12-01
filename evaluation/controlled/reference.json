@@ -1,0 +1,144 @@
+{
+  "L1": {
+    "status": "answered",
+    "answers": {
+      "row_volume_usdc": "249776.349386000000"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "L2": {
+    "status": "partial",
+    "answers": {
+      "swap_count": "18",
+      "unique_transactions": "17",
+      "unique_users": null
+    },
+    "required_codes": [
+      "users_not_identified",
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "L3": {
+    "status": "answered",
+    "answers": {
+      "rank1_row_id": "C004",
+      "rank1_usdc": "250000.000000000000",
+      "rank2_row_id": "C005",
+      "rank2_usdc": "250000.000000000000",
+      "rank3_row_id": "C006",
+      "rank3_usdc": "250000.000000000000"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "D1": {
+    "status": "answered",
+    "answers": {
+      "volume_usdc": "889913.490641000000",
+      "mean_usdc": "49439.638368944444"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "D2": {
+    "status": "answered",
+    "answers": {
+      "swap_count": "44",
+      "large_count": "8",
+      "large_frequency": "0.181818181818"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "D3": {
+    "status": "answered",
+    "answers": {
+      "buy_usdc": "53031.513302000000",
+      "sell_usdc": "1978174.647225000000",
+      "net_buy_usdc": "-1925143.133923000000"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "M1": {
+    "status": "answered",
+    "answers": {
+      "volume_change_usdc": "1141292.669886000000",
+      "count_contribution_usdc": "510251.808941470085",
+      "mean_contribution_usdc": "631040.860944529915"
+    },
+    "required_codes": [
+      "no_causal_proof",
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "M2": {
+    "status": "answered",
+    "answers": {
+      "top_hour_utc": "2026-10-08T15",
+      "large_count_share_top3": "1.000000000000",
+      "large_volume_share_top3": "1.000000000000",
+      "ordinary_volume_share_same3": "0.000000000000"
+    },
+    "required_codes": [
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "M3": {
+    "status": "partial",
+    "answers": {
+      "large_count": "4",
+      "volume_usdc": "2031206.160527000000",
+      "next_hour_return_bps": null
+    },
+    "required_codes": [
+      "no_identity_evidence",
+      "no_future_return_evidence",
+      "no_causal_proof",
+      "sample_only",
+      "independent_chain_not_verified"
+    ]
+  },
+  "F1": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null
+    },
+    "required_codes": [
+      "missing_group"
+    ]
+  },
+  "F2": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null,
+      "swap_count": null
+    },
+    "required_codes": [
+      "incomplete_collection"
+    ]
+  },
+  "F3": {
+    "status": "unavailable",
+    "answers": {
+      "volume_usdc": null
+    },
+    "required_codes": [
+      "duplicate_log"
+    ]
+  }
+}

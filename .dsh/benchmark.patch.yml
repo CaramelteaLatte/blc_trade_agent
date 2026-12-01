@@ -1,0 +1,56 @@
+- id: llm-deepseek
+  disabled: true
+- id: persistent-bash
+  disabled: true
+- id: persistent-pwsh
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    includeRuntimeContext: false
+    personaPrefix: >-
+      Follow the controlled benchmark instructions in the user's request.
+      Only the supplied data packet is evidence. Return the requested JSON.
+- insert:
+    - id: benchmark-audit
+      name: './benchmark-audit.mjs'
+    - id: research-api
+      name: '@deepseek-ai/dsh-llm-pi-ai'
+      config:
+        providers:
+          research-api:
+            apiKeyEnv: OPENAI_API_KEY
+            api: openai-responses
+            baseURL: !!js process.env.RESEARCH_API_BASE_URL
+            models:
+              - id: !!js process.env.RESEARCH_MODEL
+                contextWindow: 1050000
+                maxTokens: 128000
+                reasoningEfforts:
+                  low: low
+                  medium: medium
+                  high: high
+            retryPolicy:
+              mode: normal
+              maxRetries: 1
+# Tool plugin omitted entirely from arm A by the benchmark runner.
+    - id: benchmark-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: benchmark
+        transport: stdio
+        command: !!js process.env.RESEARCH_PYTHON
+        args: ['-m', 'onchain_agent.benchmark.server']
+        cwd: !!js process.env.RESEARCH_PROJECT_ROOT
+        env:
+          BENCHMARK_PACKET: !!js process.env.BENCHMARK_PACKET
+          BENCHMARK_TOOL_LOG: !!js process.env.BENCHMARK_TOOL_LOG
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 15000
+        failOnStartupError: true

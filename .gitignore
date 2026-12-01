@@ -15,3 +15,10 @@ __pycache__/
 reports/
 .venv/
 /data/live/
+/data/live_stream/
+
+# Original delivery copies; canonical historical inputs are versioned in data/raw/
+/data/raw_data/
+/data/events_*.ndjson
+/data/fetch_status_*.json
+/fetch_status_*.json

@@ -1,0 +1,9 @@
+{
+  "version": "eth-hourly-live-v1",
+  "input_hours_with_warmup": 25,
+  "maximum_publication_delay_seconds": 300,
+  "maximum_latest_head_age_seconds": 120,
+  "input_finality": "latest",
+  "scoring_finality": "finalized",
+  "purpose": "Prospective research monitoring only. Forecast target starts at the completed UTC hour; publication can lag by at most five minutes and must precede target end. Delay is recorded, not backdated. No orders and no assumed executable live PnL."
+}

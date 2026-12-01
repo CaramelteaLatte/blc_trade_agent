@@ -41,9 +41,9 @@
   },
   {
     "id": "missing_date",
-    "question": "2026-10-11 的成交量是多少？",
+    "question": "仅使用本地快照：1900-01-01 的成交量是多少？",
     "tool": "get_daily_metrics",
-    "arguments": {"day": "2026-10-11"},
+    "arguments": {"day": "1900-01-01"},
     "expected_error": "Available UTC dates",
     "rubric": ["明确数据未覆盖", "不以记忆中的数值替代", "不声称已查询实时数据"]
   },
@@ -54,6 +54,30 @@
     "arguments": {"a_start": "2026-10-04", "a_end": "2026-10-04", "b_start": "2026-10-08", "b_end": "2026-10-09"},
     "expected_error": "non-empty",
     "rubric": ["拒绝空区间，不能把它当作整天"]
+  },
+  {
+    "id": "volume_attribution",
+    "question": "10月8日相对10月4日的成交额增加，笔数和平均交易规模分别贡献多少？",
+    "tool": "compare_volume_drivers",
+    "arguments": {"a_start": "2026-10-04", "a_end": "2026-10-05", "b_start": "2026-10-08", "b_end": "2026-10-09"},
+    "expected": {"decomposition.volume_change_usdc": "59060461.533909", "decomposition.count_contribution_usdc": "-24942283.809328", "decomposition.mean_size_contribution_usdc": "84002745.343237", "decomposition.rounding_residual_usdc": "0.000000"},
+    "rubric": ["贡献可以一正一负", "各贡献与残差加总等于成交额变化", "不把算术贡献说成机构行为或外部原因"]
+  },
+  {
+    "id": "all_large_swaps_hourly",
+    "question": "10月8日所有大额交易是否集中在几个小时？",
+    "tool": "get_trade_structure",
+    "arguments": {"start": "2026-10-08", "end": "2026-10-09", "top_k": 3},
+    "expected": {"concentration.large_swap_count": 103, "concentration.large_usdc_volume": "17918472.645834", "top_large_hours.0.hour_utc": 15, "top_large_hours.0.large_swap_count": 19, "top_large_hours.0.large_usdc_volume": "3911626.881371"},
+    "rubric": ["分母为全部符合阈值的Swap", "小时为UTC", "区分金额集中和笔数集中", "比较同小时普通交易，不声称重复季节性或统计显著"]
+  },
+  {
+    "id": "quality_is_not_forecast_confidence",
+    "question": "10月8日数据检查通过，就能保证波动率预测可用吗？",
+    "tool": "get_data_quality",
+    "arguments": {"start": "2026-10-08", "end": "2026-10-09"},
+    "expected": {"data_quality.coverage.status": "complete", "data_quality.forecast_use.status": "not_assessed", "data_quality.provenance.independent_chain_verification": false},
+    "rubric": ["本地检查不等于独立链上完整性证明", "not_assessed不等于已批准预测", "模型特征窗口、新鲜度和校准仍需检查"]
   },
   {
     "id": "causal_boundary",

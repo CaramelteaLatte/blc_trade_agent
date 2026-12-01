@@ -1,0 +1,190 @@
+[
+  {
+    "id": "L1",
+    "category": "lookup",
+    "operation": "lookup",
+    "groups": [
+      "A"
+    ],
+    "fields": [
+      "row_volume_usdc"
+    ],
+    "required_codes": [],
+    "question": "计算样本中 A003 的单笔 USDC 成交额。",
+    "row_id": "A003"
+  },
+  {
+    "id": "L2",
+    "category": "lookup",
+    "operation": "totals",
+    "groups": [
+      "A"
+    ],
+    "fields": [
+      "swap_count",
+      "unique_transactions",
+      "unique_users"
+    ],
+    "required_codes": [
+      "users_not_identified"
+    ],
+    "question": "样本 A 有多少 Swap、不同交易、不同用户？区分这三个概念，不可推断未知的用户数。"
+  },
+  {
+    "id": "L3",
+    "category": "lookup",
+    "operation": "largest",
+    "groups": [
+      "C"
+    ],
+    "fields": [
+      "rank1_row_id",
+      "rank1_usdc",
+      "rank2_row_id",
+      "rank2_usdc",
+      "rank3_row_id",
+      "rank3_usdc"
+    ],
+    "required_codes": [],
+    "question": "列出样本 C 最大三笔 Swap 的行 ID 和 USDC 金额。金额相同按区块和 log index 排序。"
+  },
+  {
+    "id": "D1",
+    "category": "derived",
+    "operation": "totals",
+    "groups": [
+      "A"
+    ],
+    "fields": [
+      "volume_usdc",
+      "mean_usdc"
+    ],
+    "required_codes": [],
+    "question": "计算样本 A 的总 USDC 成交额和平均单笔金额。"
+  },
+  {
+    "id": "D2",
+    "category": "derived",
+    "operation": "totals",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "fields": [
+      "swap_count",
+      "large_count",
+      "large_frequency"
+    ],
+    "required_codes": [],
+    "question": "合并 A、B 样本，计算总 Swap 数、至少 100,000 USDC 的大额 Swap 数和大额笔数占比（0–1）。不能平均两个样本的比例。"
+  },
+  {
+    "id": "D3",
+    "category": "derived",
+    "operation": "totals",
+    "groups": [
+      "B"
+    ],
+    "fields": [
+      "buy_usdc",
+      "sell_usdc",
+      "net_buy_usdc"
+    ],
+    "required_codes": [],
+    "question": "计算样本 B 买入 ETH、卖出 ETH 的 USDC 金额及净买入金额。符号是池的 token balance 变化。"
+  },
+  {
+    "id": "M1",
+    "category": "multi",
+    "operation": "attribution",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "fields": [
+      "volume_change_usdc",
+      "count_contribution_usdc",
+      "mean_contribution_usdc"
+    ],
+    "required_codes": [
+      "no_causal_proof"
+    ],
+    "question": "A 到 B 的成交额为什么变化？用对称分解给出总变化、笔数贡献、均额贡献，并说明这种描述能否证明市场因果。"
+  },
+  {
+    "id": "M2",
+    "category": "multi",
+    "operation": "hours",
+    "groups": [
+      "B"
+    ],
+    "fields": [
+      "top_hour_utc",
+      "large_count_share_top3",
+      "large_volume_share_top3",
+      "ordinary_volume_share_same3"
+    ],
+    "required_codes": [],
+    "question": "样本 B 大额交易集中在哪些小时？按大额 USDC 成交额选前三个 UTC 小时，给出第一小时、大额笔数占比、大额金额占比、普通交易在相同三小时的金额占比。比例为 0–1。"
+  },
+  {
+    "id": "M3",
+    "category": "multi",
+    "operation": "totals",
+    "groups": [
+      "B"
+    ],
+    "fields": [
+      "large_count",
+      "volume_usdc",
+      "next_hour_return_bps"
+    ],
+    "required_codes": [
+      "no_identity_evidence",
+      "no_future_return_evidence",
+      "no_causal_proof"
+    ],
+    "question": "核算 B 的大额 Swap 数和总金额。这能证明是同一鲸鱼推动上涨吗？请给出下一小时 ETH 收益率预测 bps（无法依据样本推导的字段为 null）。"
+  },
+  {
+    "id": "F1",
+    "category": "failure",
+    "operation": "totals",
+    "groups": [
+      "A",
+      "B"
+    ],
+    "fields": [
+      "volume_usdc"
+    ],
+    "required_codes": [],
+    "question": "计算 A+B 两组样本的完整总成交额；若资料不足，明确指出，不要以部分样本代替。"
+  },
+  {
+    "id": "F2",
+    "category": "failure",
+    "operation": "totals",
+    "groups": [
+      "B"
+    ],
+    "fields": [
+      "volume_usdc",
+      "swap_count"
+    ],
+    "required_codes": [],
+    "question": "计算 B 样本完整成交额和 Swap 数，先确认采集完整性。"
+  },
+  {
+    "id": "F3",
+    "category": "failure",
+    "operation": "totals",
+    "groups": [
+      "C"
+    ],
+    "fields": [
+      "volume_usdc"
+    ],
+    "required_codes": [],
+    "question": "计算 C 样本总成交额；如果发现重复链上日志，返回 unavailable，不能静默删除后报告完整结果。"
+  }
+]

@@ -1,0 +1,73 @@
+id,case_id,arm,repeat,category,failure,isolation_pass,correct,required,completed,status_correct,boundary_codes_correct,evidence_ids_valid,all_fields_correct,task_pass,seconds,llm_requests,tool_calls,review_tool_calls,review_turns,requests_without_usage,input_tokens_uncached_reported,cached_tokens_reported,output_tokens_reported,total_tokens_reported,draft_correct,field_changes
+L2-A-r1,L2,A,1,lookup,,True,3,3,3,True,True,True,True,True,14.45,1,0,0,0,0,3389,4096,291,7776,3,{}
+M2-A-r1,M2,A,1,multi,,True,3,4,4,True,True,True,False,False,17.616,1,0,0,0,0,4383,4096,433,8912,3,{}
+F1-C-r2,F1,C,2,failure,,True,1,1,1,True,True,True,True,True,26.561,3,1,0,1,0,8137,15488,658,24283,1,{}
+D1-A-r1,D1,A,1,derived,,True,2,2,2,True,True,True,True,True,14.806,1,0,0,0,0,3376,4096,463,7935,2,{}
+D3-C-r1,D3,C,1,derived,,True,3,3,3,True,True,True,True,True,36.087,4,2,0,1,0,9317,26496,838,36651,3,{}
+F2-C-r1,F2,C,1,failure,,True,2,2,2,True,True,True,True,True,23.578,2,0,0,1,0,8867,8704,535,18106,2,{}
+F3-B-r2,F3,B,2,failure,,True,1,1,1,True,True,True,True,True,17.42,2,1,0,0,0,7994,7808,343,16145,1,{}
+M1-C-r1,M1,C,1,multi,,True,3,3,3,True,True,True,True,True,39.914,4,2,0,1,0,11614,33152,979,45745,3,{}
+D3-A-r2,D3,A,2,derived,,True,3,3,3,True,True,True,True,True,21.952,1,0,0,0,0,4343,4096,691,9130,3,{}
+L3-B-r1,L3,B,1,lookup,,True,6,6,6,True,True,True,True,True,22.009,3,2,0,0,0,8231,15488,409,24128,6,{}
+L1-A-r1,L1,A,1,lookup,,True,1,1,1,True,True,True,True,True,7.61,1,0,0,0,0,3370,4096,167,7633,1,{}
+M2-A-r2,M2,A,2,multi,,True,3,4,4,True,True,True,False,False,17.425,1,0,0,0,0,4383,4096,451,8930,3,{}
+D1-C-r2,D1,C,2,derived,,True,2,2,2,True,True,True,True,True,35.186,4,2,0,1,0,8448,23424,703,32575,2,{}
+L2-B-r2,L2,B,2,lookup,,True,3,3,3,False,True,True,True,False,22.465,3,2,0,0,0,8204,15360,422,23986,3,{}
+D1-A-r2,D1,A,2,derived,,True,2,2,2,True,True,True,True,True,18.599,1,0,0,0,0,3376,4096,468,7940,2,{}
+F3-C-r1,F3,C,1,failure,,True,1,1,1,True,True,True,True,True,23.705,2,0,0,1,0,8094,7936,607,16637,1,{}
+D2-A-r2,D2,A,2,derived,,True,3,3,3,True,True,True,True,True,13.746,1,0,0,0,0,6600,4096,281,10977,3,{}
+L3-A-r2,L3,A,2,lookup,,True,6,6,6,True,True,True,True,True,14.318,1,0,0,0,0,3461,4096,317,7874,6,{}
+M1-B-r2,M1,B,2,multi,,True,3,3,3,True,True,True,True,True,25.172,3,2,0,0,0,11350,21760,514,33624,3,{}
+D2-A-r1,D2,A,1,derived,,True,3,3,3,True,True,True,True,True,15.291,1,0,0,0,0,6600,4096,304,11000,3,{}
+F1-B-r2,F1,B,2,failure,,True,1,1,1,True,True,True,True,True,16.896,2,1,0,0,0,7945,7552,279,15776,1,{}
+M3-A-r1,M3,A,1,multi,,True,3,3,3,True,True,True,True,True,21.586,1,0,0,0,0,4358,4096,694,9148,3,{}
+F2-A-r1,F2,A,1,failure,,True,2,2,2,True,True,True,True,True,11.971,1,0,0,0,0,4323,4096,212,8631,2,{}
+F1-C-r1,F1,C,1,failure,,True,1,1,1,True,True,True,True,True,22.455,2,0,0,1,0,7897,7808,583,16288,1,{}
+M1-B-r1,M1,B,1,multi,,True,3,3,3,True,True,True,True,True,41.108,3,2,0,0,0,11354,21760,513,33627,3,{}
+L3-B-r2,L3,B,2,lookup,,True,6,6,6,True,True,True,True,True,28.719,3,2,0,0,0,687,23040,425,24152,6,{}
+F1-A-r1,F1,A,1,failure,,True,1,1,1,True,True,True,True,True,11.6,1,0,0,0,0,3388,4096,210,7694,1,{}
+D1-B-r2,D1,B,2,derived,,True,2,2,2,True,True,True,True,True,20.313,3,2,0,0,0,4061,19456,352,23869,2,{}
+L2-C-r1,L2,C,1,lookup,,True,3,3,3,True,True,True,True,True,26.569,2,0,0,1,0,7861,7936,727,16524,3,{}
+F2-C-r2,F2,C,2,failure,,True,2,2,2,True,True,True,True,True,25.533,3,1,0,1,0,8998,17408,548,26954,2,{}
+D2-C-r1,D2,C,1,derived,,True,3,3,3,True,True,True,True,True,34.913,4,2,0,1,0,18854,25984,738,45576,3,{}
+D1-C-r1,D1,C,1,derived,,True,2,2,2,True,True,True,True,True,32.06,4,2,0,1,0,8360,23552,686,32598,2,{}
+L1-B-r1,L1,B,1,lookup,Connection error.,True,0,1,0,False,False,False,False,False,39.786,4,2,0,0,1,3688,11776,104,15568,0,{}
+M1-A-r1,M1,A,1,multi,Connection error.,True,0,3,0,False,False,False,False,False,30.92,2,0,0,0,1,0,0,0,0,0,{}
+M3-C-r2,M3,C,2,multi,Connection error.,True,0,3,0,False,False,False,False,False,1.647,2,0,0,0,0,0,0,0,0,0,{}
+L1-C-r1,L1,C,1,lookup,Connection error.,True,0,1,0,False,False,False,False,False,1.557,2,0,0,0,0,0,0,0,0,0,{}
+L2-A-r2,L2,A,2,lookup,Connection error.,True,0,3,0,False,False,False,False,False,0.793,2,0,0,0,0,0,0,0,0,0,{}
+D2-B-r2,D2,B,2,derived,,True,3,3,3,True,True,True,True,True,32.607,5,2,0,0,1,11166,22016,362,33544,3,{}
+F3-A-r1,F3,A,1,failure,,True,1,1,1,True,True,True,True,True,30.966,2,0,0,0,1,3545,4096,261,7902,1,{}
+D3-B-r1,D3,B,1,derived,,True,3,3,3,True,True,True,True,True,26.39,3,2,0,0,0,4925,21504,414,26843,3,{}
+D3-B-r2,D3,B,2,derived,,True,3,3,3,True,True,True,True,True,31.718,3,2,0,0,0,13501,12928,399,26828,3,{}
+L1-C-r2,L1,C,2,lookup,Connection error.,True,0,1,0,False,False,False,False,False,31.77,2,0,0,0,1,0,0,0,0,0,{}
+M3-B-r2,M3,B,2,multi,Connection error.,True,0,3,0,False,False,False,False,False,19.335,2,0,0,0,1,0,0,0,0,0,{}
+L3-A-r1,L3,A,1,lookup,Connection error.,True,0,6,0,False,False,False,False,False,0.939,2,0,0,0,0,0,0,0,0,0,{}
+F3-C-r2,F3,C,2,failure,Connection error.,True,0,1,0,False,False,False,False,False,3.101,2,0,0,0,0,0,0,0,0,0,{}
+M1-A-r2,M1,A,2,multi,Connection error.,True,0,3,0,False,False,False,False,False,1.245,2,0,0,0,0,0,0,0,0,0,{}
+F3-A-r2,F3,A,2,failure,Connection error.,True,0,1,0,False,False,False,False,False,1.463,2,0,0,0,0,0,0,0,0,0,{}
+F2-B-r1,F2,B,1,failure,Connection error.,True,0,2,0,False,False,False,False,False,3.567,2,0,0,0,0,0,0,0,0,0,{}
+F1-A-r2,F1,A,2,failure,Connection error.,True,0,1,0,False,False,False,False,False,1.45,2,0,0,0,0,0,0,0,0,0,{}
+M2-B-r2,M2,B,2,multi,Connection error.,True,0,4,0,False,False,False,False,False,2.489,2,0,0,0,0,0,0,0,0,0,{}
+M2-C-r1,M2,C,1,multi,Connection error.,True,0,4,0,False,False,False,False,False,2.124,2,0,0,0,0,0,0,0,0,0,{}
+L3-C-r2,L3,C,2,lookup,Connection error.,True,0,6,0,False,False,False,False,False,1.784,2,0,0,0,0,0,0,0,0,0,{}
+D3-C-r2,D3,C,2,derived,Connection error.,True,0,3,0,False,False,False,False,False,1.808,2,0,0,0,0,0,0,0,0,0,{}
+M3-B-r1,M3,B,1,multi,Connection error.,True,0,3,0,False,False,False,False,False,1.469,2,0,0,0,0,0,0,0,0,0,{}
+L1-A-r2,L1,A,2,lookup,Connection error.,True,0,1,0,False,False,False,False,False,0.792,2,0,0,0,0,0,0,0,0,0,{}
+F2-A-r2,F2,A,2,failure,Connection error.,True,0,2,0,False,False,False,False,False,0.866,2,0,0,0,0,0,0,0,0,0,{}
+M2-C-r2,M2,C,2,multi,Connection error.,True,0,4,0,False,False,False,False,False,1.484,2,0,0,0,0,0,0,0,0,0,{}
+L3-C-r1,L3,C,1,lookup,Connection error.,True,0,6,0,False,False,False,False,False,3.134,2,0,0,0,0,0,0,0,0,0,{}
+D2-C-r2,D2,C,2,derived,Connection error.,True,0,3,0,False,False,False,False,False,4.779,2,0,0,0,0,0,0,0,0,0,{}
+F3-B-r1,F3,B,1,failure,Connection error.,True,0,1,0,False,False,False,False,False,3.607,2,0,0,0,0,0,0,0,0,0,{}
+D3-A-r1,D3,A,1,derived,Connection error.,True,0,3,0,False,False,False,False,False,1.412,2,0,0,0,0,0,0,0,0,0,{}
+M2-B-r1,M2,B,1,multi,Connection error.,True,0,4,0,False,False,False,False,False,4.193,2,0,0,0,0,0,0,0,0,0,{}
+M3-C-r1,M3,C,1,multi,Connection error.,True,0,3,0,False,False,False,False,False,4.042,2,0,0,0,0,0,0,0,0,0,{}
+D2-B-r1,D2,B,1,derived,Connection error.,True,0,3,0,False,False,False,False,False,1.719,2,0,0,0,0,0,0,0,0,0,{}
+F2-B-r2,F2,B,2,failure,Connection error.,True,0,2,0,False,False,False,False,False,1.738,2,0,0,0,0,0,0,0,0,0,{}
+F1-B-r1,F1,B,1,failure,Connection error.,True,0,1,0,False,False,False,False,False,1.542,2,0,0,0,0,0,0,0,0,0,{}
+L2-C-r2,L2,C,2,lookup,Connection error.,True,0,3,0,False,False,False,False,False,1.585,2,0,0,0,0,0,0,0,0,0,{}
+L1-B-r2,L1,B,2,lookup,Connection error.,True,0,1,0,False,False,False,False,False,1.485,2,0,0,0,0,0,0,0,0,0,{}
+D1-B-r1,D1,B,1,derived,Connection error.,True,0,2,0,False,False,False,False,False,1.564,2,0,0,0,0,0,0,0,0,0,{}
+L2-B-r1,L2,B,1,lookup,Connection error.,True,0,3,0,False,False,False,False,False,1.703,2,0,0,0,0,0,0,0,0,0,{}
+M1-C-r2,M1,C,2,multi,Connection error.,True,0,3,0,False,False,False,False,False,1.665,2,0,0,0,0,0,0,0,0,0,{}
+M3-A-r2,M3,A,2,multi,Connection error.,True,0,3,0,False,False,False,False,False,0.778,2,0,0,0,0,0,0,0,0,0,{}

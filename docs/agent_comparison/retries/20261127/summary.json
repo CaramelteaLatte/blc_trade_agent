@@ -1,0 +1,34 @@
+{
+  "kind": "user_requested_failed_only_retry",
+  "attempted": 36,
+  "successful": 36,
+  "failed": 0,
+  "arms": {
+    "A": {
+      "attempted": 10,
+      "successful": 10,
+      "correct": 26,
+      "required": 26,
+      "task_pass": 8,
+      "median_seconds": 14.282
+    },
+    "B": {
+      "attempted": 13,
+      "successful": 13,
+      "correct": 30,
+      "required": 30,
+      "task_pass": 11,
+      "median_seconds": 18.14
+    },
+    "C": {
+      "attempted": 13,
+      "successful": 13,
+      "correct": 41,
+      "required": 41,
+      "task_pass": 11,
+      "median_seconds": 29.262
+    }
+  },
+  "all_tool_audits_pass": true,
+  "interpretation": "Selected recovery attempts, not an independently sampled A/B/C comparison. Original scores and failures are retained."
+}

@@ -10,12 +10,13 @@ from pathlib import Path
 from mcp.server.mcpserver import MCPServer
 
 from .data_tools import Dataset, ROOT
+from .data_quality import rpc_quality
 from .memory import Memory
 from . import live_data
 from .progress import record_progress
 from . import research, research_questions
 
-mcp = MCPServer("onchain", instructions="Use the onchain-research skill. For current/recent data call get_live_metrics or get_live_day_metrics; historical local tools only cover October 1–10 2026. RPC results include cutoff, finality and coverage. Never substitute old snapshots for missing live data.")
+mcp = MCPServer("onchain", instructions="Use the onchain-research skill. Read dynamic local_raw_coverage from read_memory or get_data_coverage. For historical dates use local raw tools first; get_period_metrics returns daily and aggregate metrics for a UTC [start,end) range. Explicit dates default to UTC unless the user specifies a timezone. For current/recent data or explicit refresh use live tools. Never substitute snapshots for requested live data. Read data_quality in metric tool results: explain missing/invalid periods and suggested actions. forecast_use=blocked forbids a forecast from these inputs; not_assessed is not approval or confidence. Volatility does not predict return direction or justify an ETH buy/sell signal.")
 _log_lock = threading.Lock()
 
 
@@ -38,15 +39,47 @@ def record(name: str, arguments: dict, result: dict) -> dict:
 def invoke(name: str, arguments: dict) -> dict:
     try:
         result = getattr(dataset(), name)(**arguments)
-    except ValueError as exc:
-        result = {"status": "unavailable", "reason": str(exc), "facts": [], "source_refs": []}
+    except (ValueError, OSError) as exc:
+        result = {"status": "unavailable", "data_mode": "local_raw", "reason": str(exc),
+                  "facts": [], "source_refs": [],
+                  "data_quality": dataset().failure_quality(name, arguments, exc)}
     return record(name, arguments, result)
 
 
 @mcp.tool()
+def get_data_coverage() -> dict:
+    """List local raw UTC dates and missing fetch status files. Inventory only; queried days are validated on demand."""
+    return invoke("get_data_coverage", {})
+
+
+@mcp.tool()
+def get_data_quality(start: str, end: str) -> dict:
+    """Inspect raw coverage and consistency for UTC [start,end), at most 366 days. No forecast; not_assessed is not model approval. No RPC."""
+    return invoke("get_data_quality", {"start": start, "end": end})
+
+
+@mcp.tool()
+def get_trade_structure(start: str, end: str, top_k: int = 3) -> dict:
+    """Analyze 1–31 UTC days: trade-size distribution, signed buy/sell flow, all large swaps and their top 1–6 date-hour bins. Compares large and ordinary volume concentration. End exclusive. No RPC or predictions."""
+    return invoke("get_trade_structure", {"start": start, "end": end, "top_k": top_k})
+
+
+@mcp.tool()
+def compare_volume_drivers(a_start: str, a_end: str, b_start: str, b_end: str) -> dict:
+    """Explain volume change B minus A using exact raw totals: symmetric count/mean-size contributions plus trade-size-bin contributions. UTC [start,end), each <=31 days. Statistical composition, not causal proof."""
+    return invoke("compare_volume_drivers", {"a_start": a_start, "a_end": a_end, "b_start": b_start, "b_end": b_end})
+
+
+@mcp.tool()
 def get_daily_metrics(day: str) -> dict:
-    """Get audited daily pool metrics. day is YYYY-MM-DD UTC, available 2026-10-01 through 2026-10-10."""
+    """Compute one UTC day's metrics directly from local raw logs. day: YYYY-MM-DD. Check dynamic local coverage; no RPC or processed inputs."""
     return invoke("get_daily_metrics", {"day": day})
+
+
+@mcp.tool()
+def get_period_metrics(start: str, end: str) -> dict:
+    """Compute local raw metrics and daily rows for a complete UTC [start,end) range, dates YYYY-MM-DD. To include Oct 3 through Oct 26 use start=2026-10-03, end=2026-10-27. Missing/invalid days return unavailable, never silent partial totals. No RPC."""
+    return invoke("get_period_metrics", {"start": start, "end": end})
 
 
 @mcp.tool()
@@ -66,7 +99,10 @@ def invoke_live(name: str, arguments: dict) -> dict:
         result = getattr(live_data, name)(**arguments, progress=record_progress)
     except ValueError as exc:
         result = {"status": "unavailable", "data_mode": "on_demand_rpc", "reason": str(exc),
-                  "facts": [], "source_refs": [], "collection_complete": False}
+                  "facts": [], "source_refs": [], "collection_complete": False,
+                  "data_quality": getattr(exc, "data_quality", None) or rpc_quality(
+                      {"finality": arguments.get("finality"), "request_arguments": arguments},
+                      error_code=getattr(exc, "code", "rpc_failure"), error_message=str(exc))}
     return record(name, arguments, result)
 
 
@@ -105,12 +141,63 @@ def get_research_questions() -> dict:
 
 
 @mcp.tool()
+def get_forecast_study() -> dict:
+    """Read the frozen 81-day model experiment's November holdout scores, calibrated interval coverage and assumed-cost backtest. Never trains/refits or opens an unevaluated test. Different from the original ten-day pilot."""
+    try:
+        from .forecasting import get_study
+        result = get_study()
+    except (ValueError, OSError, ImportError) as exc:
+        result = {"status": "unavailable", "data_mode": "forecast_evaluation", "study_complete": False,
+                  "reason": str(exc), "facts": [], "source_refs": []}
+    return record("get_forecast_study", {}, result)
+
+
+@mcp.tool()
+def get_eth_forecast(as_of: str) -> dict:
+    """Historical replay at an explicit timezone-aware whole hour after model calibration. Uses only preceding 24h inputs, no future labels, no test scores, no fitting/RPC. Returns one-hour volatility/return point estimates, intervals and buy/sell/observe research signal under stated costs. Missing/stale inputs return unavailable; never relabel an old replay as now."""
+    try:
+        from .forecasting import forecast_at
+        result = forecast_at(as_of)
+    except (ValueError, OSError, ImportError) as exc:
+        result = {"status": "unavailable", "data_mode": "historical_forecast", "forecast_complete": False,
+                  "as_of_requested": as_of, "research_signal": "unavailable", "reason": str(exc),
+                  "facts": [], "source_refs": []}
+    return record("get_eth_forecast", {"as_of": as_of}, result)
+
+
+@mcp.tool()
+def get_live_eth_forecast() -> dict:
+    """Collect/resume a 25h RPC window and publish a frozen hourly research prediction within five minutes of the UTC boundary. Outside that window warms the cache and returns waiting_for_boundary, not a backdated forecast. Latest inputs provisional; issued_at differs from as_of. May take up to 600 seconds; never places orders."""
+    try:
+        from .online_forecasting import issue_live
+        result = issue_live(progress=record_progress)
+    except (ValueError, OSError, ImportError) as exc:
+        result = {"status": "unavailable", "data_mode": "prospective_forecast", "forecast_complete": False,
+                  "reason": str(exc), "research_signal": "unavailable", "facts": [], "source_refs": []}
+    return record("get_live_eth_forecast", {}, result)
+
+
+@mcp.tool()
+def get_online_forecast_status(limit: int = 24) -> dict:
+    """Read up to 168 most recent immutable live research forecasts and saved finalized scores. No RPC. Distinguish pending, failed, simulated and actual records; a few samples do not validate coverage or profitability."""
+    try:
+        from .online_forecasting import online_status
+        result = online_status(limit=limit)
+    except (ValueError, OSError, ImportError) as exc:
+        result = {"status": "unavailable", "data_mode": "online_evaluation", "study_complete": False,
+                  "reason": str(exc), "facts": [], "source_refs": []}
+    return record("get_online_forecast_status", {"limit": limit}, result)
+
+
+@mcp.tool()
 def read_memory(query: str = "", limit: int = 3) -> dict:
     """Read project definitions and prior research notes. Re-query data tools before using past numerical claims."""
     if os.environ.get("RESEARCH_READ_NOTES", "1") == "0":
         limit = 0
     memory = Memory(Path(os.environ.get("RESEARCH_MEMORY_DB", str(ROOT / ".dsh/state/research.sqlite3"))))
-    return record("read_memory", {"query": query, "limit": limit}, memory.read(query, limit))
+    result = memory.read(query, limit)
+    result["project"]["local_raw_coverage"] = dataset().get_data_coverage()
+    return record("read_memory", {"query": query, "limit": limit}, result)
 
 
 if __name__ == "__main__":

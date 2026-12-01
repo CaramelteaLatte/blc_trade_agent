@@ -11,7 +11,8 @@ from decimal import Decimal
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from scripts.audit_data import BURN, MINT, SWAP
+from .raw_data import BURN, MINT, SWAP
+from .data_quality import rpc_quality
 
 from .data_tools import DEFINITIONS, POOL, ROOT, facts_for, parse_date, sha256, summarize
 from .rpc import RpcClient, RpcError, RpcSettings, block_header, quantity
@@ -69,9 +70,9 @@ def metrics_from_logs(logs: list[dict]) -> tuple[dict, list[dict]]:
         try:
             data = bytes.fromhex(log["data"].removeprefix("0x"))
         except (ValueError, KeyError, AttributeError):
-            raise RpcError("Malformed Swap event data.") from None
+            raise RpcError("Malformed Swap event data.", code="invalid_rpc_data") from None
         if len(data) != 160 or len(log["topics"]) != 3:
-            raise RpcError("Swap event does not match the Uniswap v3 ABI.")
+            raise RpcError("Swap event does not match the Uniswap v3 ABI.", code="invalid_rpc_data")
         amount0 = int.from_bytes(data[:32], "big", signed=True)
         swaps.append((abs(amount0), log))
     raw_volume = sum(amount for amount, _ in swaps)
@@ -145,23 +146,23 @@ class LiveCollector:
                 return self.fetch_range(first, middle) + self.fetch_range(middle + 1, last)
             raise
         if not isinstance(result, list):
-            raise RpcError("eth_getLogs did not return an array.")
+            raise RpcError("eth_getLogs did not return an array.", code="invalid_rpc_data")
         for log in result:
             if not isinstance(log, dict) or log.get("address", "").lower() != POOL:
-                raise RpcError("RPC returned logs for an unexpected pool.")
+                raise RpcError("RPC returned logs for an unexpected pool.", code="invalid_rpc_data")
             if not first <= quantity(log.get("blockNumber")) <= last:
-                raise RpcError("RPC returned logs outside the requested block range.")
+                raise RpcError("RPC returned logs outside the requested block range.", code="invalid_rpc_data")
             if log.get("removed") is not False:
-                raise RpcError("RPC returned removed or unconfirmed log metadata; retry the query.")
+                raise RpcError("RPC returned removed or unconfirmed log metadata; retry the query.", code="invalid_rpc_data")
             for field in ("blockHash", "transactionHash"):
                 value = log.get(field)
                 if not isinstance(value, str) or len(value) != 66 or not value.startswith("0x"):
-                    raise RpcError("RPC returned malformed log hashes.")
+                    raise RpcError("RPC returned malformed log hashes.", code="invalid_rpc_data")
             quantity(log.get("logIndex"))
             quantity(log.get("transactionIndex"))
             topics = log.get("topics")
             if not isinstance(topics, list) or not topics or not all(isinstance(t, str) for t in topics):
-                raise RpcError("RPC returned malformed log topics.")
+                raise RpcError("RPC returned malformed log topics.", code="invalid_rpc_data")
         return result
 
     def collect(self, lookback_minutes=60, finality="latest", *, day=None, day_timezone="UTC") -> dict:
@@ -195,15 +196,18 @@ class LiveCollector:
         folder = self.root / run_id
         folder.mkdir(parents=True, exist_ok=False)
         status = {"status": "collecting", "collection_id": run_id, "provider": "Alchemy Ethereum Mainnet",
+                  "request_arguments": {"day": day, "timezone": day_timezone, "lookback_minutes": lookback_minutes, "finality": finality},
                   "pool_metadata": metadata, "requested_period_utc": {"start_inclusive": utc_text(start), "end_exclusive": utc_text(requested_end)},
                   "period_utc": {"start_inclusive": utc_text(start), "end_exclusive": utc_text(end)},
                   "day_timezone": day_timezone if day else None, "requested_day": day,
                   "finality": finality, "anchor": anchor, "requested_blocks": [first, end_block],
+                  "completed_block_ranges": [],
                   "window_complete": end == requested_end, "collection_complete": False,
                   "started_at_utc": datetime.now(timezone.utc).isoformat(),
                   "rpc_limits": {"block_span": self.rpc.settings.block_span, "workers": self.rpc.settings.workers,
                                  "deadline_seconds": self.rpc.settings.deadline_seconds, "max_requests": self.rpc.settings.max_requests},
                   "source_sha256": {"onchain_agent/live_data.py": sha256(Path(__file__)),
+                                    "onchain_agent/data_quality.py": sha256(ROOT / "onchain_agent/data_quality.py"),
                                     "onchain_agent/rpc.py": sha256(ROOT / "onchain_agent/rpc.py")}}
         write_json(folder / "manifest.json", status)
         logs, seen, duplicates, chunks = [], {}, 0, 0
@@ -217,16 +221,17 @@ class LiveCollector:
                 for offset in range(0, len(ranges), self.rpc.settings.workers):
                     group = ranges[offset:offset + self.rpc.settings.workers]
                     futures = [executor.submit(self.fetch_range, a, b) for a, b in group]
-                    for future in futures:
+                    for (range_first, range_last), future in zip(group, futures):
                         for log in future.result():
                             key = (log["transactionHash"], quantity(log["logIndex"]))
                             if key in seen:
                                 if seen[key] != log:
-                                    raise RpcError("Conflicting duplicate logs; retry after chain reorganization settles.")
+                                    raise RpcError("Conflicting duplicate logs; retry after chain reorganization settles.",
+                                                   code="conflicting_logs")
                                 duplicates += 1
                                 continue
                             if "blockTimestamp" in log and not start <= quantity(log["blockTimestamp"]) < end:
-                                raise RpcError("Log timestamp is outside the requested interval.")
+                                raise RpcError("Log timestamp is outside the requested interval.", code="invalid_rpc_data")
                             seen[key] = log
                             logs.append(log)
                             line = (json.dumps(log, separators=(",", ":")) + "\n").encode()
@@ -234,6 +239,9 @@ class LiveCollector:
                             if len(logs) > 100000 or total_bytes > 128 * 1024 * 1024:
                                 raise RpcError("Snapshot size limit reached; no partial metrics returned. Choose a shorter window.")
                             stream.write(line)
+                        # A successful empty response also covers its block range.
+                        # A failed split range is conservatively left unconfirmed.
+                        status["completed_block_ranges"].append([range_first, range_last])
                         chunks += 1
                     if time.monotonic() - last_progress >= 5 or chunks == len(ranges):
                         self.progress(f"采集区块批次 {chunks}/{len(ranges)}，已收到 {len(logs)} 条事件")
@@ -243,13 +251,15 @@ class LiveCollector:
                           if 0 <= n <= anchor["number"]}
             # Recheck after all other RPC reads; latest-chain results remain provisional.
             if block_header(self.rpc, anchor["number"])["hash"] != anchor["hash"]:
-                raise RpcError("Chain anchor changed during collection; discard this partial snapshot and retry.")
+                raise RpcError("Chain anchor changed during collection; discard this partial snapshot and retry.",
+                               code="chain_reorganization")
             values, trades = metrics_from_logs(logs)
             os.replace(partial, folder / "events.ndjson")
             digest = sha256(folder / "events.ndjson")
             status.update(status="complete", collection_complete=True, logs=len(logs), duplicates_removed=duplicates,
                           completed_chunks=chunks, snapshot_sha256=digest, boundary_blocks=boundaries,
                           rpc_request_count=self.rpc.request_count, finished_at_utc=datetime.now(timezone.utc).isoformat())
+            status["data_quality"] = rpc_quality(status)
             write_json(folder / "manifest.json", status)
             result = self.result(status, values, trades, folder)
             write_json(folder / "metrics.json", result)
@@ -259,8 +269,10 @@ class LiveCollector:
             message = str(exc) if isinstance(exc, RpcError) else f"Collection failed ({type(exc).__name__}); no partial metrics returned."
             status.update(status="failed", error=message, logs=len(logs), completed_chunks=chunks,
                           collection_complete=False, rpc_request_count=self.rpc.request_count)
+            code = getattr(exc, "code", "collection_failure")
+            status["data_quality"] = rpc_quality(status, error_code=code, error_message=message)
             write_json(folder / "manifest.json", status)
-            raise RpcError(message) from None
+            raise RpcError(message, code=code, data_quality=status["data_quality"]) from None
 
     def result(self, status, values, trades, folder) -> dict:
         snapshot_id = "live:" + status["collection_id"]
@@ -291,6 +303,7 @@ class LiveCollector:
                 "chain_head_utc": utc_text(status["anchor"]["timestamp"]), "anchor": status["anchor"],
                 "collected_at_utc": status["finished_at_utc"], "finality": status["finality"],
                 "window_complete": status["window_complete"], "collection_complete": True,
+                "data_quality": status["data_quality"],
                 "pool_metadata": status["pool_metadata"], "metrics": values, "largest_swaps": trades,
                 "definitions": {**DEFINITIONS,
                     "usdc_volume": "Sum of abs(Swap.amount0_raw) / 1e6; token0 address and 6 decimals checked via RPC at the recorded block."},

@@ -1,0 +1,477 @@
+{
+  "frozen_at_utc": "2026-11-26T12:58:48.024617+00:00",
+  "protocol_version": "agent-comparison-v1",
+  "settings": {
+    "provider": "research-api",
+    "api": "responses",
+    "base_url": "https://sing.hku.icu/v1",
+    "model_catalog_url": "https://sing.hku.icu/v1/models",
+    "model": "gpt-6.1-sol",
+    "api_key_configured": true
+  },
+  "python": "3.13.3 (main, Apr  8 2025, 13:54:08) [Clang 17.0.0 (clang-1700.0.13.3)]",
+  "sdk": "0.2.1rc2",
+  "runtime": "0.2.1rc2",
+  "hashes": {
+    ".dsh/benchmark-audit.mjs": "70a95b325eec31705b674fb940cf826cee104aa1659ef0989a144cd6134cf11f",
+    ".dsh/benchmark.patch.yml": "18037dc8fb0ee79919441d653a5432b765b481bf19ec35f3ac6cb1f5db4e73ee",
+    "evaluation/controlled/cases.json": "de63425cbe1e72953d479a349d233524505ad61a101ff30150dbec45ef7dfdf1",
+    "evaluation/controlled/instructions.md": "ba432fd79bc0b4a1ab749198f6023f63ca62c488fac19a8e4c7b33e0f27ec57f",
+    "evaluation/controlled/packets/D1.json": "b4194c1ebb46453e775937831021755985bd5fd8b4fb7a62e48c12e2f65d5470",
+    "evaluation/controlled/packets/D2.json": "971e486b9dcf685f23932011e309bd4a1a4540f9099a738946a413243930daf0",
+    "evaluation/controlled/packets/D3.json": "6809ce71c14a07b822b5909b6ed97e8fa74d29b33b6cd9b23a6942245e08a857",
+    "evaluation/controlled/packets/F1.json": "c8206881e374273174729625b65e7bc744081a99e1348470f1eed1eefc876464",
+    "evaluation/controlled/packets/F2.json": "9d15e62a317d0cc3a9ada34187b4832eba8f0de62b52c4deb39944d829a397d0",
+    "evaluation/controlled/packets/F3.json": "3ee44c240242fa42498fde33398f4ec7754befdb215fec4dc6541086c3703bb8",
+    "evaluation/controlled/packets/L1.json": "31ebaee4cdfad96c2ccf87ab6dd9768c5eef24e75b8d6b9832d26f7ce445709b",
+    "evaluation/controlled/packets/L2.json": "91686cad8fd04a91fd7b8daccedfe3501514802821200888acbf8958bddcc8ee",
+    "evaluation/controlled/packets/L3.json": "dde0b2996bba365b3ebccc2ecde33bcf8cc9574c19822d373ef92fb8551115ef",
+    "evaluation/controlled/packets/M1.json": "3905214dab5ea5b274457f012658eaf8077801e2993968269325c601325709a5",
+    "evaluation/controlled/packets/M2.json": "585fab72e5d694362616e028fb66e654f9902ad4a63b2376e0105a22559d1a43",
+    "evaluation/controlled/packets/M3.json": "56d90487467db841edbff4657b09966866dde04c2fa5961386de7cddbe1dd7fc",
+    "evaluation/controlled/protocol.json": "18782024314af5294bb5fe61ba0205449c9a2f01c393efa6e53a5b387bf465c9",
+    "evaluation/controlled/reference.json": "b7a0b5556f893bbcdd0cff2aa2198e858af3daa4f4b18ee9600b0280f6b379c5",
+    "onchain_agent/benchmark/__init__.py": "5bcc78749c1731da0604fda438e25245d5e3fc663754c5f6e00bed768cc8cf1a",
+    "onchain_agent/benchmark/build.py": "706270a5fba3dfaea053df14704038cd9441f250c02de786b78860b3f2353bab",
+    "onchain_agent/benchmark/reference.py": "fa7f05ea0aa64f742fcd7dcea5aacf4798ac9585824cfb3f57a29dc5e804dd5b",
+    "onchain_agent/benchmark/report.py": "0a87bd9727d9e8da5144fea0e1692f9705598ae634ab7106c04fa9550f9400d6",
+    "onchain_agent/benchmark/runner.py": "d7406c0f4fb85ca884b54b805d0065b51061e91d395e41d08c3b7daa4b1f3d14",
+    "onchain_agent/benchmark/scoring.py": "1e2990e66895bb5ada12f0d66ca75c4a7b86abb5376108da9ac760dfa2267e45",
+    "onchain_agent/benchmark/server.py": "c07a1f9c04967fd839d1a536dbe3a4a9e381f815336dc6635666ec1be43ffa3e",
+    "onchain_agent/benchmark/tools.py": "8295bd62674598559003000deb7bc6968c90c8a3a054c81e21f6e33aea0b1cd9"
+  },
+  "order": [
+    {
+      "id": "L2-A-r1",
+      "case_id": "L2",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "M2-A-r1",
+      "case_id": "M2",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "F1-C-r2",
+      "case_id": "F1",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "D1-A-r1",
+      "case_id": "D1",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "D3-C-r1",
+      "case_id": "D3",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "F2-C-r1",
+      "case_id": "F2",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "F3-B-r2",
+      "case_id": "F3",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "M1-C-r1",
+      "case_id": "M1",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "D3-A-r2",
+      "case_id": "D3",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "L3-B-r1",
+      "case_id": "L3",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "L1-A-r1",
+      "case_id": "L1",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "M2-A-r2",
+      "case_id": "M2",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "D1-C-r2",
+      "case_id": "D1",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "L2-B-r2",
+      "case_id": "L2",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "D1-A-r2",
+      "case_id": "D1",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "F3-C-r1",
+      "case_id": "F3",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "D2-A-r2",
+      "case_id": "D2",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "L3-A-r2",
+      "case_id": "L3",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "M1-B-r2",
+      "case_id": "M1",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "D2-A-r1",
+      "case_id": "D2",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "F1-B-r2",
+      "case_id": "F1",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "M3-A-r1",
+      "case_id": "M3",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "F2-A-r1",
+      "case_id": "F2",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "F1-C-r1",
+      "case_id": "F1",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "M1-B-r1",
+      "case_id": "M1",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "L3-B-r2",
+      "case_id": "L3",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "F1-A-r1",
+      "case_id": "F1",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "D1-B-r2",
+      "case_id": "D1",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "L2-C-r1",
+      "case_id": "L2",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "F2-C-r2",
+      "case_id": "F2",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "D2-C-r1",
+      "case_id": "D2",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "D1-C-r1",
+      "case_id": "D1",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "L1-B-r1",
+      "case_id": "L1",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "M1-A-r1",
+      "case_id": "M1",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "M3-C-r2",
+      "case_id": "M3",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "L1-C-r1",
+      "case_id": "L1",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "L2-A-r2",
+      "case_id": "L2",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "D2-B-r2",
+      "case_id": "D2",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "F3-A-r1",
+      "case_id": "F3",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "D3-B-r1",
+      "case_id": "D3",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "D3-B-r2",
+      "case_id": "D3",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "L1-C-r2",
+      "case_id": "L1",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "M3-B-r2",
+      "case_id": "M3",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "L3-A-r1",
+      "case_id": "L3",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "F3-C-r2",
+      "case_id": "F3",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "M1-A-r2",
+      "case_id": "M1",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "F3-A-r2",
+      "case_id": "F3",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "F2-B-r1",
+      "case_id": "F2",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "F1-A-r2",
+      "case_id": "F1",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "M2-B-r2",
+      "case_id": "M2",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "M2-C-r1",
+      "case_id": "M2",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "L3-C-r2",
+      "case_id": "L3",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "D3-C-r2",
+      "case_id": "D3",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "M3-B-r1",
+      "case_id": "M3",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "L1-A-r2",
+      "case_id": "L1",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "F2-A-r2",
+      "case_id": "F2",
+      "arm": "A",
+      "repeat": 2
+    },
+    {
+      "id": "M2-C-r2",
+      "case_id": "M2",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "L3-C-r1",
+      "case_id": "L3",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "D2-C-r2",
+      "case_id": "D2",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "F3-B-r1",
+      "case_id": "F3",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "D3-A-r1",
+      "case_id": "D3",
+      "arm": "A",
+      "repeat": 1
+    },
+    {
+      "id": "M2-B-r1",
+      "case_id": "M2",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "M3-C-r1",
+      "case_id": "M3",
+      "arm": "C",
+      "repeat": 1
+    },
+    {
+      "id": "D2-B-r1",
+      "case_id": "D2",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "F2-B-r2",
+      "case_id": "F2",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "F1-B-r1",
+      "case_id": "F1",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "L2-C-r2",
+      "case_id": "L2",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "L1-B-r2",
+      "case_id": "L1",
+      "arm": "B",
+      "repeat": 2
+    },
+    {
+      "id": "D1-B-r1",
+      "case_id": "D1",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "L2-B-r1",
+      "case_id": "L2",
+      "arm": "B",
+      "repeat": 1
+    },
+    {
+      "id": "M1-C-r2",
+      "case_id": "M1",
+      "arm": "C",
+      "repeat": 2
+    },
+    {
+      "id": "M3-A-r2",
+      "case_id": "M3",
+      "arm": "A",
+      "repeat": 2
+    }
+  ]
+}

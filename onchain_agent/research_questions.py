@@ -301,7 +301,7 @@ def run_questions(*, plan_path=PLAN, base_plan_path=BASE_PLAN, data_dir=None, ou
         write_csv(folder / name, records)
     (folder / "report.md").write_text(render_report(analysis), encoding="utf-8")
     code = [Path(__file__), ROOT / "onchain_agent/research.py", ROOT / "onchain_agent/data_tools.py",
-            ROOT / "scripts/audit_data.py", ROOT / "requirements.txt"]
+            ROOT / "onchain_agent/raw_data.py", ROOT / "scripts/audit_data.py", ROOT / "requirements.txt"]
     write_json(folder / "manifest.json", {"status": "complete", "run_id": run_id, "python": sys.version,
                "data_sources": sources, "questions_plan_sha256": digests[0], "base_plan_sha256": digests[1],
                "source_sha256": {str(p.relative_to(ROOT)): sha256(p) for p in code},

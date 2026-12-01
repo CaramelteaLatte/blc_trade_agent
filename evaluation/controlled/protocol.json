@@ -1,0 +1,20 @@
+{
+  "version": "agent-comparison-v1",
+  "groups": {"A": "LLM only", "B": "LLM + tools", "C": "LLM + tools + evidence review"},
+  "repetitions": 2,
+  "case_count": 12,
+  "reasoning_effort": "low",
+  "max_output_tokens_per_request": 3000,
+  "max_llm_requests_per_trial": 8,
+  "max_tool_calls_per_trial": 8,
+  "max_review_rounds": 2,
+  "max_queries_per_review": 2,
+  "review_policy": "C always receives one public evidence-review turn after its initial draft, then at most two batches of two novel packet queries and revisions. No reference answers or grader feedback are sent to the model. This is a sealed-packet adapter of the production bounded review policy, not the unmodified production pipeline.",
+  "trial_timeout_seconds": 360,
+  "transport_retries": 1,
+  "run_order_seed": 20261126,
+  "money_cost": "Not estimated without verified gateway billing. Record reported token counts and missing usage instead.",
+  "primary_measure": "Required answer-slot accuracy across all scheduled trials, with failures scored as zero.",
+  "secondary_measures": ["answer-slot completion", "explicit scope/causality codes", "correct rejection on unavailable cases", "valid evidence references", "latency", "tool calls", "tokens", "within-C draft-to-final changes"],
+  "limitations": ["12 designed tasks and two repeated runs are a pilot, not a general benchmark.", "Structured boundary codes do not establish that every prose claim is supported; separate qualitative review remains necessary.", "C receives explicit review instructions and can spend extra requests within the same overall budget; it is not a compute-matched intervention.", "Reference computation is a separate SQLite implementation, not yet independently reviewed by a human teammate.", "Only a sealed decoded event sample is visible. Results do not measure full-day query routing, RPC performance, or forecast accuracy."]
+}

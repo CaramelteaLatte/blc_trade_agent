@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-11-30T07:47:02.914148+00:00",
+  "passed": true,
+  "issues": [],
+  "agent_trials": 162,
+  "failed_agent_trials": 0,
+  "corruption_records": 2304,
+  "distinct_clean_labels": 48,
+  "calibration_records": 648,
+  "checks": [
+    "Original model and v1 benchmark unchanged",
+    "Registered v2 case/reference/code/input hashes unchanged",
+    "Tool catalog and two-stage limits",
+    "Clean fault-study labels unchanged across variants",
+    "Raw source hashes unchanged",
+    "Matured-label timestamps and identical point predictions",
+    "Previously exposed dates excluded from interval scoring"
+  ]
+}

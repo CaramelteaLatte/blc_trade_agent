@@ -1,0 +1,298 @@
+{
+  "kind": "user_requested_failed_only_retry",
+  "source_directory": "reports/agent_comparison/agent-comparison-v1",
+  "created_at_utc": "2026-11-26T16:08:17.346801+00:00",
+  "concurrency": 2,
+  "selection": "Every source result with a nonempty failure, in the original frozen order. One new attempt per selected ID.",
+  "selected": [
+    {
+      "id": "L1-B-r1",
+      "case_id": "L1",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "f4b5b74715df73ef97c782ead5533f730e1af02c7c8dfdd2f8204e50645c348a"
+    },
+    {
+      "id": "M1-A-r1",
+      "case_id": "M1",
+      "arm": "A",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "058d7b13535c063381b6ee296001c743db8dd850c125a749388e154e8eb5cfd7"
+    },
+    {
+      "id": "M3-C-r2",
+      "case_id": "M3",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "51aef12b54506c0310c0cc2a002c3208e379c323a4d9c582a05a636eb8a6fda8"
+    },
+    {
+      "id": "L1-C-r1",
+      "case_id": "L1",
+      "arm": "C",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "bc529fc88821b87ca17f9eaa8735460cfe1c7cda80e58e397b5b9a090c16c323"
+    },
+    {
+      "id": "L2-A-r2",
+      "case_id": "L2",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "4f2a778cad4cb1ad55f42d2c22fa21dc3e95ac43cea8d5174beb476332221752"
+    },
+    {
+      "id": "L1-C-r2",
+      "case_id": "L1",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "81dcb1bc742cfe657c0211ec96493aa7eaf1e72b49f1ba74aee889f6e2ff3022"
+    },
+    {
+      "id": "M3-B-r2",
+      "case_id": "M3",
+      "arm": "B",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "20e0519227172cdd57bd0dc98e6b4082a4b698590a1d5ddeb6aef5f8f8ce503e"
+    },
+    {
+      "id": "L3-A-r1",
+      "case_id": "L3",
+      "arm": "A",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "04cde68b42ff9033ab35329f420703dfa48f63b75bfeee2046fbf5d2000483de"
+    },
+    {
+      "id": "F3-C-r2",
+      "case_id": "F3",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "736971b61d2b339245188014b11ed8d844ebb2e1577fd00b70e75e2df283c2fe"
+    },
+    {
+      "id": "M1-A-r2",
+      "case_id": "M1",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "44c64330a24150356d1b8d7b5574295b766a424dc5961b1d75b19e6b8e3269d0"
+    },
+    {
+      "id": "F3-A-r2",
+      "case_id": "F3",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "c004fe2576d2013a386749e737d01ab5110acacfe94671d1954b7e2103fc8dde"
+    },
+    {
+      "id": "F2-B-r1",
+      "case_id": "F2",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "24b107867758fb022938cb82a26e20da5150b6250075398e4d9498e4af8867e1"
+    },
+    {
+      "id": "F1-A-r2",
+      "case_id": "F1",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "5a7dfeb2a38bdb73b232d09490bedc34bc2329c88bb732cc6871a28a0e5191d2"
+    },
+    {
+      "id": "M2-B-r2",
+      "case_id": "M2",
+      "arm": "B",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "00d73310c3364c673b3be42453b2bcca3ce93512fc8dcd38b1b2325821888a6d"
+    },
+    {
+      "id": "M2-C-r1",
+      "case_id": "M2",
+      "arm": "C",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "5b496216a97559fa0e4b3de8a7b4c2d81edf0cec6488679bf7f2662e5d5dcb28"
+    },
+    {
+      "id": "L3-C-r2",
+      "case_id": "L3",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "31063ab8f620fb52332f036fdcf0631731de17e5b973c57b20ba1e9b446956c9"
+    },
+    {
+      "id": "D3-C-r2",
+      "case_id": "D3",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "62ea82fbd6c12afa1522689c8205ae6b026408f80d74ad4588b1578c6aff8acd"
+    },
+    {
+      "id": "M3-B-r1",
+      "case_id": "M3",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "72ce8c61c4db637aac958310dd37f977fab206fa56bca712ac8c5a492f3640dc"
+    },
+    {
+      "id": "L1-A-r2",
+      "case_id": "L1",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "c2a5e7badc569b92455beb2bb343b86e979c54429558f9ff77e36b97fdaee0aa"
+    },
+    {
+      "id": "F2-A-r2",
+      "case_id": "F2",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "2ae364d6d1890d48c46ff6b29ed83049332d7a2faf5e3f81c97ae0c98482602c"
+    },
+    {
+      "id": "M2-C-r2",
+      "case_id": "M2",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "9c101f48227b6a52ad89db29a7ef83c13977441adbf6266ea66e07092b7afd41"
+    },
+    {
+      "id": "L3-C-r1",
+      "case_id": "L3",
+      "arm": "C",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "aaa25f8fa7b29541f30c4bcf8b9425489d7aabcd34dcc99f34c7c5b25b0f7f4f"
+    },
+    {
+      "id": "D2-C-r2",
+      "case_id": "D2",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "ed119947869a1fd1911b38548fa77b328f4291d94d1be9ae1c426f9be5a73931"
+    },
+    {
+      "id": "F3-B-r1",
+      "case_id": "F3",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "3a5a9ff807e8a9ecbbc2ab0e49d479d4cadb820147793ab4ccab8a57faeee9bd"
+    },
+    {
+      "id": "D3-A-r1",
+      "case_id": "D3",
+      "arm": "A",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "713127b39b8380a71be0760d947e4f4807b5806d4ecf9e67a65b774e4c4787f0"
+    },
+    {
+      "id": "M2-B-r1",
+      "case_id": "M2",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "5e9fc2077dac8304d55c70d33c38cd25b4a72ab6f311c2aaefdf1847dbfe7edf"
+    },
+    {
+      "id": "M3-C-r1",
+      "case_id": "M3",
+      "arm": "C",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "370ac612f155a9c7e8ffca6fca98c5fa85ca8aa6e8a822101f527a0ea0894fac"
+    },
+    {
+      "id": "D2-B-r1",
+      "case_id": "D2",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "d4eca7247699b6a96f5f5fdc855af0a94f14251deeaa9a6631d8d4025331b99a"
+    },
+    {
+      "id": "F2-B-r2",
+      "case_id": "F2",
+      "arm": "B",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "fa8f914daaa0d833b08b583583433174c6c585115d039d2228dfdab95968c8f5"
+    },
+    {
+      "id": "F1-B-r1",
+      "case_id": "F1",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "0ef84686f5fdb08eb176078a04566ba55858be7c70dc93f64ee5e8a5ee138020"
+    },
+    {
+      "id": "L2-C-r2",
+      "case_id": "L2",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "0ae2840e58d3f77215ee919db3fc65dab29b0935cc078fd0c7ce3abf8ef07aa9"
+    },
+    {
+      "id": "L1-B-r2",
+      "case_id": "L1",
+      "arm": "B",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "d476611a751fb08c15c1a8a923dd7ec92bcbb41490164bd637f953d4263ff7b0"
+    },
+    {
+      "id": "D1-B-r1",
+      "case_id": "D1",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "595ead0d74f59714f6823cb4c4ba952f6f5d4c3165529db9ef0137fa5f75961c"
+    },
+    {
+      "id": "L2-B-r1",
+      "case_id": "L2",
+      "arm": "B",
+      "repeat": 1,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "51b66619ef182e3a26aadc436d04a27ca1bd4bcdefba4e2431b80e39cde16236"
+    },
+    {
+      "id": "M1-C-r2",
+      "case_id": "M1",
+      "arm": "C",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "ec9c7ad278d6c29f22cd208a65e9728b20386243aff445cbe6e0656d01e45ec1"
+    },
+    {
+      "id": "M3-A-r2",
+      "case_id": "M3",
+      "arm": "A",
+      "repeat": 2,
+      "original_failure": "Connection error.",
+      "original_result_sha256": "8db0fa112871f963e529fede486c91ea6dae2dcae60ce06dc6f345fbe1b5a1c2"
+    }
+  ],
+  "retry_script_sha256": "851cd69a1c6c726072e6333b2a58b498685d80a9c5d007111f2ac860c03156a8"
+}

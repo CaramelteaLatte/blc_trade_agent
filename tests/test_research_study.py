@@ -120,6 +120,8 @@ class ResearchArtifactTests(unittest.TestCase):
         # Independent vectorized implementation directly from raw bytes.
         times, prices = [], []
         for path in sorted((ROOT / "data/raw").glob("events_*.ndjson")):
+            if not plan["start_utc"][:10] <= path.stem[7:] < plan["end_utc_exclusive"][:10]:
+                continue
             for line in path.read_bytes().splitlines():
                 log = json.loads(line)
                 if log["topics"][0] == SWAP:

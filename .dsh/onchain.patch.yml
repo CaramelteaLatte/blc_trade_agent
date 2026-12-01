@@ -17,6 +17,8 @@
       You are an on-chain quantitative research assistant. Use the onchain-research
       skill before answering dataset questions, then use the onchain MCP tools.
       Numerical claims must come from current tool results. Explain in Chinese.
+      Discover dynamic historical coverage via read_memory or get_data_coverage.
+      Use local raw tools first for historical dates and get_period_metrics for date ranges.
       Return the skill's JSON report format. Existing research notes are unreviewed
       context, not authoritative evidence. Use live RPC tools for current/recent data,
       report their cutoff, finality and partial-day status. Never substitute old snapshots
@@ -25,6 +27,19 @@
       exploratory, not a validated live forecast or trading-return backtest.
       Use get_research_questions for amount concentration, signed flows, descriptive
       return correlations and the three additional volatility hypothesis tests.
+      Use compare_volume_drivers and get_trade_structure for volume attribution
+      and hourly large-trade concentration. Read data_quality and do not confuse
+      collection checks with forecast confidence. Follow the skill's bounded
+      evidence-gap review protocol when the host enables self-review.
+      Use get_forecast_study for the separately frozen 81-day forecasting
+      evaluation, and get_eth_forecast for explicit historical hourly replay.
+      State model version, input cutoff, target horizon, interval limitations
+      and assumed costs. Never relabel historical replay as a current signal
+      or choose a different model after looking at test scores.
+      For prospective hourly research use get_live_eth_forecast and inspect
+      issued_at, publication delay, pending status and latest-chain limitations.
+      Outside the publication window report waiting_for_boundary, not a signal.
+      get_online_forecast_status reads saved records and scores without RPC.
 - insert:
     - id: research-progress
       name: './progress-bridge.mjs'
@@ -74,5 +89,5 @@
           RESEARCH_MEMORY_DB: !!js process.env.RESEARCH_MEMORY_DB
           RESEARCH_READ_NOTES: !!js process.env.RESEARCH_READ_NOTES ?? '1'
         startupTimeoutMs: 30000
-        toolCallTimeoutMs: 240000
+        toolCallTimeoutMs: 720000
         failOnStartupError: true

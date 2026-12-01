@@ -1,0 +1,15 @@
+{
+  "registered_at_utc": "2026-11-30T06:39:57.297298+00:00",
+  "plan_sha256": "a0084b6f610d08c521e555e9b13cfc49917c564c087e33b2f369a406e48584c9",
+  "frozen_forecast_bundle_sha256": "3d5e77f707278ce2d9ae18ba7e01d47c8500ab2ac007cc01f52a7548e4ba65de",
+  "forecast_core_sha256": {
+    "onchain_agent/forecast_features.py": "2577f701628dc77c6c07d614a6926094d83b6739dfe7c3c51d4237f7156f39b6",
+    "onchain_agent/forecast_models.py": "12a38c146942b6a3d39ae9265629d5891a9a77f668aef7ec7560512e28b6bcf7",
+    "onchain_agent/forecasting.py": "f1ab6b25f7f6549911ac11865af106c109e2a8ecf5090d7340370b3f2981871d",
+    "onchain_agent/research.py": "779b0629561f38a9abee406c8aa53f3fceee09b39f07eaa49e0ec1136c8356ad",
+    "onchain_agent/raw_data.py": "d8805f35e79705a751d13fda4b2010638099af3f59b63597d5817c476f62ba18",
+    "onchain_agent/data_tools.py": "ca4679c9fdaeb85786185219fb63e756f0ab4026e095e5106027da9f14cad59f",
+    "onchain_agent/data_quality.py": "82661dc42304d40ccd858709c9383b2de99706192bf6bfc94e7a947605aafea5"
+  },
+  "preexisting_exposure": "September-November 20 historical results already opened; November 24-25 inspected by online engineering. Remaining planned days not yet loaded for this experiment."
+}
