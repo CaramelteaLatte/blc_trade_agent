@@ -1,6 +1,10 @@
 # Prospective ETH research monitoring
 
-**2026-12-01 模式更新（滚动模式待真实端到端验收）：** 默认的 `get_live_eth_forecast()` / `forecast-live` 已切换为 `rolling`，可在任意时刻请求最新链上截止时间之后 60 分钟的实验预测。使用 25 小时采集窗口构造前 24 小时特征；若采集期间输入超过 120 秒新鲜度限制，最多进行三轮采集/刷新，仍过旧则明确拒绝预测。返回实际覆盖、链头、finality、完整性、预测和近期交易背景。该模式复用冻结的整点模型，但滚动时段的独立准确率及区间覆盖评估尚未完成。本次上传前只完成专项离线测试，没有把原整点模式的真实联调记作滚动验收。
+**文档更新：2026-12-02（北京时间）。滚动模式已完成真实 RPC + LLM 端到端运行。** 默认的 `get_live_eth_forecast()` / `forecast-live` 使用 `rolling`，可在任意时刻请求最新链上截止时间之后 60 分钟的实验预测。使用 25 小时采集窗口构造前 24 小时特征；若采集期间输入超过 120 秒新鲜度限制，最多进行三轮采集/刷新，仍过旧则明确拒绝预测。返回实际覆盖、链头、finality、完整性、预测和近期交易背景。该模式复用冻结的整点模型，滚动时段的独立准确率及区间覆盖评估尚未完成。
+
+2026-12-01 的真实运行 `20261201T134402Z-a1a22413` 采集 6,452 条事件，使用 77 次 RPC 请求、复用 695 批缓存，未记录 HTTP 429；采集约 37.862 秒，完整问答约 98.905 秒，8 条结构化数值核验通过。预测目标为 UTC `[2026-12-01 13:43:59, 14:43:59)`，实际于 13:44:48 发布：波动率约 **0.5302%**，参考区间 **0.2077%–0.8527%**，研究信号为 **observe**。这是已保存的历史验证样例，不是当前市场建议。证据见[本机报告](../../reports/20261201T134402Z-a1a22413/report.md)及同目录工具结果。
+
+截至本次检查，本机有 2 条真实滚动记录、0 条滚动评分；原整点实验有 2 条真实记录、1 条已评分。`pending` 表示尚未保存评分，不一定表示目标尚未结束。全套 153 项测试、11 道离线工具题通过；功能成功不等于预测效果已验证。
 
 ```bash
 # 默认：随时请求滚动预测（数值工具，不调用 LLM）
@@ -16,15 +20,15 @@
 .venv/bin/python -m onchain_agent score-forecasts --mode hourly
 ```
 
-滚动记录位于 `reports/online_forecasts/rolling/`；原整点记录继续位于 `reports/online_forecasts/`。MCP 工具也接受 `mode="rolling"` 或 `mode="hourly"`，默认前者。`watch-forecasts` 保留原整点调度。**下文的五分钟发布时间限制、旧联调记录和监测说明均针对原整点模式；旧命令中的 `forecast-live` / `forecast-status` / `score-forecasts` 若用于复现这些记录，应加 `--mode hourly`。** 滚动预测的目标从链上输入截止时刻开始，实际发布晚于该时刻，不能表述为从最终聊天回复起算的全新 60 分钟。
+滚动记录位于 `reports/online_forecasts/rolling/`；原整点记录继续位于 `reports/online_forecasts/`。MCP 工具也接受 `mode="rolling"` 或 `mode="hourly"`，默认前者。`watch-forecasts` 保留原整点调度。**下文的五分钟发布时间限制、旧联调记录和监测说明均针对原整点模式；对应示例已显式指定 `hourly`。** 滚动预测的目标从链上输入截止时刻开始，实际发布晚于该时刻，不能表述为从最终聊天回复起算的全新 60 分钟。
 
 **2026-11-30 补充：** 为 [三项研究实验](../experiments_123/README.md) 另行采集了 UTC 11 月 21–29 日的 9 个完整日窗口，共 56,537 条事件、6,012 次 RPC 调用，复用 806 批缓存，本轮未记录 HTTP 429。数据位于 `data/live_stream/`；随后进行的是历史回放校准，没有新增“当时已发布”的前瞻预测记录。此前用于工程联调的 24、25 日排除在新增区间评分之外。
 
-更新：2026-11-25。已将 **RPC 按需采集 → 输入检查 → 冻结模型推理 → 保存预测 → 到期取得 finalized 结果并评分** 接入程序，并提供有时长上限的监测命令。数值模型仍是 `eth-hourly-v1`；没有重训或修改已打开的 11 月历史测试。
+以下保留 2026-11-25 原整点实验的实现与联调记录。已将 **RPC 按需采集 → 输入检查 → 冻结模型推理 → 保存预测 → 到期取得 finalized 结果并评分** 接入程序，并提供有时长上限的监测命令。数值模型为 `eth-hourly-v1`；原测试结果保持不变。
 
 这是整点研究监测原型，不下单。历史测试的区间覆盖不足、收益预测没有方向优势等限制继续成立。完成数据管线不代表模型已经能可靠预测或盈利。
 
-## 1. 本轮实际验证到了哪里
+## 1. 原整点模式首次联调记录
 
 | 验证 | 结果 | 能说明什么 |
 | --- | --- | --- |
@@ -52,22 +56,22 @@
 # 尚无冻结模型时，先按历史研究 README 执行 train-forecast / evaluate-forecast
 
 # 采集/复用当前整点之前 25h，尝试发布一次；不训练、不下单
-.venv/bin/python -m onchain_agent forecast-live
+.venv/bin/python -m onchain_agent forecast-live --mode hourly
 
 # 只读已保存记录及成绩，不调用 RPC；另外保存此次状态查询的证据快照
-.venv/bin/python -m onchain_agent forecast-status --limit 24
+.venv/bin/python -m onchain_agent forecast-status --mode hourly --limit 24
 
 # 为已到期记录采集 finalized 标签并评分；未到期不读取标签
-.venv/bin/python -m onchain_agent score-forecasts --limit 24
+.venv/bin/python -m onchain_agent score-forecasts --mode hourly --limit 24
 
 # 前台监测：每 30 秒检查调度，首个真实评分后停，最多 145 分钟
 .venv/bin/python -m onchain_agent watch-forecasts --duration-minutes 145 --poll-seconds 30 --stop-after-scores 1
 
 # Agent 查看已有在线记录；这个问题不启动采集
-.venv/bin/python -m onchain_agent run --no-memory '请读取get_online_forecast_status，说明哪些真实预测已发布、哪些还在等待结果；不要调用RPC，不要把历史成绩当作实时成绩。'
+.venv/bin/python -m onchain_agent run --no-memory '请读取get_online_forecast_status，mode="hourly"，说明原整点实验哪些真实预测已发布、哪些还在等待评分；不要调用RPC，不要把历史成绩当作实时成绩。'
 
 # Agent 尝试采集与发布；错过窗口时应解释等待状态
-.venv/bin/python -m onchain_agent run --no-memory '请用get_live_eth_forecast检查本池下一小时的研究预测，说明输入截止、实际发布时间、目标时段与限制。如果未能发布，明确说明原因。'
+.venv/bin/python -m onchain_agent run --no-memory '请用get_live_eth_forecast，mode="hourly"，检查原整点实验的下一小时研究预测，说明输入截止、实际发布时间、目标时段与限制。如果未能发布，明确说明原因。'
 ```
 
 `forecast-live`：成功退出码 0；等待下一边界为 2；不可用为 1。监测是当前 Python 进程中的有限调度，不安装系统守护程序。时长在调度循环间检查；正在执行的 RPC 会先完成或达到自身超时，因此退出时间可能晚于调度窗口。自己在终端启动时可用 Ctrl-C 停止，已完成批次和已发布记录保留。`monitor/run.json` 保存 PID、开始时间、上限和最终状态；不要重复启动第二个监测器。`--stop-after-scores` 指已经保存的真实评分总数，包含此前运行的记录。
@@ -104,7 +108,7 @@
 
 只根据请求时刻推算“已过发布窗口”，不能替代工具实际返回的状态。首次回填可能较慢；即使修复网络初始化，也不保证赶上当小时发布窗口。
 
-**修复验证：** 144 项测试通过。使用原问题进行了真实 Harness → LLM → RPC → 报告复测：[本机运行记录](../../reports/20261201T122838Z-cb73224f/run.json)。采集 UTC `[2026-11-30 11:00, 2026-12-01 12:00)`，748/748 批次完成，共 6,358 条事件、770 次 RPC 请求、0 次 HTTP 429，采集耗时约 396.543 秒。工具于 12:35:23 UTC 返回 `waiting_for_boundary`，报告正常完成，0 条结构化数值；这验证了采集和状态报告恢复，不是新增预测或预测准确性验收。窗口完整性来自本次采集清单，状态工具对 LLM 暴露的元数据仍较少。
+**该次修复验证：** 当时的 144 项测试通过。使用原问题进行了真实 Harness → LLM → RPC → 报告复测：[本机运行记录](../../reports/20261201T122838Z-cb73224f/run.json)。采集 UTC `[2026-11-30 11:00, 2026-12-01 12:00)`，748/748 批次完成，共 6,358 条事件、770 次 RPC 请求、0 次 HTTP 429，采集耗时约 396.543 秒。工具于 12:35:23 UTC 返回 `waiting_for_boundary`，报告正常完成，0 条结构化数值；这验证了采集和状态报告恢复，不是新增预测或预测准确性验收。窗口完整性来自本次采集清单，当时状态工具对 LLM 暴露的元数据仍较少。最新滚动模式的验证结果见文档开头。
 
 ## 4. 采集、缓存和失败处理
 
@@ -143,9 +147,9 @@ reports/online_forecasts/
 
 哈希和本地时间戳支持复查文件及工作流，**不是外部时间证明或链上存证**。
 
-## 6. 工程验证与 PPT 表述
+## 6. 原整点实验的工程验证与流程图
 
-完整 **120 项测试、11 道离线工具题通过**。新增验证覆盖：
+2026-11-25 原整点实验验收时，**120 项测试、11 道离线工具题通过**；最新测试结果见文档开头。该次新增验证覆盖：
 
 - 空批次缓存、缺时间戳补查、失败续传、缓存损坏与链重组。
 - 连接池限流重试、禁止重定向和凭据脱敏。
@@ -158,7 +162,7 @@ reports/online_forecasts/
 
 真实 GPT‑6.1 Sol 已调用新状态工具：用时 **80.412 秒，6 条结构化数值核验通过**，正确报告零条已发布/已评分记录、错过窗口和下一次尝试时间；没有调用 RPC，也未引用历史成绩充当实时结果。见 [Agent 报告](../../reports/20261125T081209Z-5312febf/report.md) 和 [验证清单](../../reports/development_20261125_online/checks.json)。完整测试需要 `requirements-live.txt` 中的依赖，执行 `.venv/bin/python -m unittest discover -s tests -v`。
 
-PPT 可以加入下图，并把当前真实验收状态写在旁边：
+下图展示原整点实验的流程；默认滚动模式不受其中五分钟发布窗口限制：
 
 ```mermaid
 flowchart LR
@@ -177,5 +181,3 @@ flowchart LR
 建议表述：
 
 > We connected the frozen historical models to a rate-limited, resumable RPC pipeline and a bounded prospective monitoring loop. Forecasts retain their actual publication time, and finalized outcomes are scored later without changing the original prediction. Workflow tests are separated from real-market validation; live accuracy and profitability have not been established.
-
-中期报告仍可使用原有“历史研究已完成、实时部分为后续工作”的阶段性表述；本页属于中期之后的新工程进展，不能据此改写当时的完成状态。

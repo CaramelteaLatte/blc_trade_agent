@@ -1,10 +1,10 @@
 # 交易数据分析与图表说明
 
-这份文档用于中期报告准备，说明项目已经实现的历史交易数据分析能力、图表中的主要发现，以及如何复算和使用图表。图表使用英文，说明使用中文。
+这份文档说明历史交易数据分析能力、图表中的主要发现，以及如何复算和使用图表。图表使用英文，说明使用中文。
 
 **主展示样本为 2026 年 10 月 1—10 日（UTC），总成交额为 351,646,031.648513 USDC，约 3.5165 亿 USDC。** 另提供 10 月 1—31 日的补充版本。所有统计均来自本地 raw 日志，不依赖队友提供的 processed 结果。
 
-更新日期：2026-11-18。返回 [项目主 README](../../README.md)。
+文档更新：2026-12-02；图表统计沿用 2026-11-18 保存的历史分析范围与结果。返回 [项目主 README](../../README.md)。
 
 ## 1. 数据范围与金额口径
 
@@ -142,17 +142,7 @@ USDC volume = sum(abs(Swap.amount0_raw)) / 1,000,000
 
 把每日成交额、交易次数、大额贡献和小时热图放在同一页，适合作为结果总结。展示时强调：项目已能从 raw 日志解码、重算指标、比较交易结构，并给出可追溯的图表和数据。
 
-## 4. 中期报告怎么讲
-
-正文建议按 **01 → 02 → 03 → 05** 展示：先介绍样本规模，再说明次数与交易规模的差异，接着解释大额贡献，最后展示小时级分析。图 04 和 06 可放附录，图 00 可作总结页。
-
-可直接使用的英文描述：
-
-> We implemented a reproducible pipeline for analyzing historical on-chain transactions from raw event logs. For one Uniswap v3 pool over October 1–10, 2026 (UTC), the pipeline processed 73,017 swap events with a total USDC-side volume of 351.65 million USDC. It supports daily aggregation, trade-size analysis, large-swap concentration, hourly activity analysis, and buy/sell direction analysis. In this sample, swaps of at least 100,000 USDC represented approximately 0.514% of events but contributed 18.506% of volume.
-
-这些图表对应“已经实现的历史分析能力”。原项目的历史预测实验应另外展示训练/测试切分、预测误差及基线比较；完整实时分析与预测仍按项目中期口径列为下一阶段工作。
-
-## 5. 如何重新计算与生成
+## 4. 如何重新计算与生成
 
 在项目根目录执行。输入需要包含同池的 `data/raw/events_YYYY-MM-DD.ndjson` 和对应 `fetch_status_YYYY-MM-DD.json`。绘图命令会校验所需日期，缺日或采集未完成时不会输出完整区间统计。
 
@@ -173,7 +163,7 @@ USDC volume = sum(abs(Swap.amount0_raw)) / 1,000,000
 
 实现代码：[transaction_charts.py](../../onchain_agent/transaction_charts.py)；金额、阈值、分箱、方向和时间边界测试：[test_transaction_charts.py](../../tests/test_transaction_charts.py)。
 
-## 6. 文件与验证说明
+## 5. 文件与验证说明
 
 | 文件 | 用途 |
 | --- | --- |
@@ -188,6 +178,6 @@ USDC volume = sum(abs(Swap.amount0_raw)) / 1,000,000
 | `manifest.json` | 原始日志、采集状态、计算源码和输出文件哈希 |
 | `guide.md` | 随图包生成的中文简要说明 |
 
-导出时先用原始整数金额累计，再换算为 USDC；仅在绘图显示时使用舍入值。逐日结果与历史查询工具核对，逐小时及金额分组汇总也与总数核对。两个版本均已检查图片尺寸、PDF 页数、ZIP 完整性和清单哈希；项目完整测试共 70 项通过。
+导出时先用原始整数金额累计，再换算为 USDC；仅在绘图显示时使用舍入值。逐日结果与历史查询工具核对，逐小时及金额分组汇总也与总数核对。两个版本导出时均已检查图片尺寸、PDF 页数、ZIP 完整性和清单哈希；最新全项目验证结果见[主 README](../../README.md#10-验证与常见问题)。
 
 本地校验及文件哈希支持复现和修改检测，不等于独立验证了主网来源或全天日志完整性。当前统计范围是一个池，不能直接外推为整个 Ethereum 或加密市场；图表中的描述性关联也不能单独证明因果关系或可获利策略。
