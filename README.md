@@ -2,13 +2,15 @@
 
 面向 Ethereum 链上数据的量化研究 Agent：用户用自然语言提问，系统查询原始事件或采集最新链上数据，通过 Python 工具计算指标、运行冻结预测模型，再生成可追溯的中文报告。
 
-**文档更新：2026-12-02（北京时间）。** 当前范围固定为 Ethereum Mainnet 上一个 Uniswap v3 USDC/WETH 池：
+**文档更新：2026-12-07（北京时间）。** 实验与在线记录数量仍按各节注明的检查日期报告。当前范围固定为 Ethereum Mainnet 上一个 Uniswap v3 USDC/WETH 池：
 
 ```text
 0x88e6a0c2ddd26feeb64f039a2c41296fcb3f5640
 ```
 
 系统采用 **DeepSeek Harness + LLM API + MCP 工具 + 研究 Skill + SQLite Memory**。默认请求模型为 `gpt-6.1-sol`；LLM 负责理解、调用和解释，指标与预测由程序计算。项目没有微调 LLM，也没有自动下单。
+
+**Final project submission:** [Technical report (Markdown)](docs/final_report/Final_Project_Report.md) · [Compile, deploy and run tests](#25-compile-deploy-and-run-tests). The report leaves student details and individual contributions blank for completion before submission.
 
 ## 1. 当前可以实现什么
 
@@ -32,9 +34,11 @@
 
 ### 2.1 安装
 
-以下命令适用于 macOS/Linux，在项目根目录执行。本机使用 Python 3.13；完整预测依赖对 Python 版本的要求高于基础 Agent，建议使用已验证的 Python 3.13 环境。
+以下命令适用于 macOS/Linux，需预先安装 Git 和 Python 3.13。本机使用 Python 3.13；完整预测依赖对 Python 版本的要求高于基础 Agent，建议使用已验证的 Python 3.13 环境。新环境先克隆仓库，再在项目根目录安装：
 
 ```bash
+git clone https://github.com/CaramelteaLatte/blc_trade_agent.git
+cd blc_trade_agent
 python3.13 -m venv .venv
 .venv/bin/python -m pip install -r requirements-live.txt
 ```
@@ -106,6 +110,70 @@ ALCHEMY_RPC_URL=https://eth-mainnet.g.alchemy.com/v2/your_alchemy_key
 终端显示工具调用、采集进度、等待心跳和服务返回的公开推理摘要；最终报告在数值检查后显示。公开摘要不是完整内部思考，接口未返回摘要时仍显示工具进度。
 
 `run` 不带问题时，执行的是“最近一小时成交量与大额 Swap”演示，**不会默认做预测**。
+
+### 2.5 Compile, deploy and run tests
+
+This section addresses the final-project testing-instruction requirement. Run all commands from the repository root after installing the dependencies in Section 2.1. The supported setup is a local macOS/Linux Python 3.13 environment with write access to the checkout for generated reports and caches.
+
+#### Compile / build
+
+The application is interpreted Python: there is no separate application compilation or Solidity compilation step. Installing `requirements-live.txt` prepares the runtime and the numerical-model dependencies. The pinned Harness SDK supplies its runtime; building the `deepseek-harness/` source submodule is not required to run this application. An optional Python syntax-compilation check is:
+
+```bash
+.venv/bin/python -m compileall -q onchain_agent
+```
+
+Success returns exit code `0` without output. This checks Python syntax, not model accuracy or API connectivity.
+
+#### Deploy / run locally
+
+Deployment means installing and running this CLI on the target machine. There is no custom smart contract to deploy, web server to expose, or persistent service installed by these commands. First verify a fully offline data query; it needs neither LLM nor RPC credentials:
+
+```bash
+.venv/bin/python -m onchain_agent query get_daily_metrics '{"day":"2026-10-08"}'
+```
+
+Expected output is JSON with `status: "ok"`, `usdc_volume: "77325273.742395"` and `swap_count: 8938` in the returned metrics. These are Swap events, not user counts.
+
+To enable natural-language reports, create `.env` from `.env.example` **only if `.env` does not already exist**, then set the LLM configuration described in Section 2.2. For live queries, also set `ALCHEMY_RPC_URL`. Existing settings must be preserved:
+
+```bash
+test -f .env || cp .env.example .env
+# Edit .env with your own configuration before continuing.
+.venv/bin/python -m onchain_agent doctor
+.venv/bin/python -m onchain_agent run '只使用本地raw：2026-10-08的USDC成交额和Swap次数是多少？'
+```
+
+`doctor` checks local configuration without network calls. `run` calls the configured LLM and writes its report and evidence to a timestamped directory under `reports/`. The historical question above does not require RPC. A failed configuration check must be resolved before the networked run.
+
+Live forecasting additionally needs a frozen numerical model. Model artifacts are Git-ignored and are not included in a fresh clone. With the canonical historical data available, prepare and use the model as follows:
+
+```bash
+.venv/bin/python -m onchain_agent train-forecast
+.venv/bin/python -m onchain_agent forecast-live
+.venv/bin/python -m onchain_agent forecast-status
+```
+
+Training is offline; `forecast-live` calls RPC and saves a rolling forecast only when its input checks pass. `forecast-status` reads saved records without RPC. A successful forecast returns exit code `0`; unavailable input returns `1`. The separate hourly mode can return `2` when outside its publication window. The optional `watch-forecasts --duration-minutes 75` command is a bounded foreground hourly monitor that can be stopped with Ctrl-C, not a permanently deployed daemon.
+
+#### Run tests and inspect the results
+
+The following checks run without LLM or RPC calls. Install the full dependencies and retain the canonical `data/raw/` files before running them:
+
+```bash
+# Automated engineering and boundary tests, including simulated RPC.
+.venv/bin/python -m unittest discover -s tests
+
+# Deterministic reference cases; not an LLM-answer benchmark.
+.venv/bin/python -m onchain_agent evaluate
+
+# Local raw/status consistency across all 81 canonical UTC days.
+.venv/bin/python -m onchain_agent quality --start 2026-09-01 --end 2026-11-21
+```
+
+Expected success: `unittest` reports `OK`; `evaluate` returns JSON with `passed: true` for the overall result and all 11 cases; `quality` returns `status: "ok"`. Each command exits with code `0` on success and a nonzero code on failure. Rechecked on 2026-12-07: all 153 tests and 11 cases passed, the 81-day quality check returned `ok`, and the compilation and offline example above succeeded. Existing SQLite resource-close warnings appeared during the passing tests. Check stderr and the failing case on an error; do not interpret missing data as zero activity. Section 10 lists common failures. Local consistency, passing software tests and predictive accuracy remain separate claims.
+
+To evaluate the frozen model itself, explicitly run `.venv/bin/python -m onchain_agent evaluate-forecast` after training. This opens the reserved historical evaluation period; it is not needed for the offline engineering checks above and must not be followed by tuning on the same holdout while still calling it unseen data. Full experiment reproduction instructions are in [docs/experiments_123/REPRODUCE.md](docs/experiments_123/REPRODUCE.md).
 
 ## 3. 常用命令与测试问题
 
