@@ -1,4 +1,4 @@
-# Blockchain-Native AI Research Agent for On-Chain Crypto Quantitative Analysis
+# 区块链原生 AI 量化研究 Agent
 
 面向 Ethereum 链上数据的量化研究 Agent：用户用自然语言提问，系统查询原始事件或采集最新链上数据，通过 Python 工具计算指标、运行冻结预测模型，再生成可追溯的中文报告。
 
@@ -10,7 +10,7 @@
 
 系统采用 **DeepSeek Harness + LLM API + MCP 工具 + 研究 Skill + SQLite Memory**。默认请求模型为 `gpt-6.1-sol`；LLM 负责理解、调用和解释，指标与预测由程序计算。项目没有微调 LLM，也没有自动下单。
 
-**Final project submission:** [Technical report (Markdown)](docs/final_report/Final_Project_Report.md) · [Compile, deploy and run tests](#25-compile-deploy-and-run-tests). The report records the team's stated contributions; any remaining identification fields and agreed workload percentages should be completed before submission.
+**期末项目材料：** [技术报告（Markdown）](docs/final_report/Final_Project_Report.md) · [编译、部署与测试说明](#25-编译部署与测试)。报告已记录团队提供的成员分工；提交前请补齐剩余个人信息，并按团队约定填写工作量比例。
 
 ## 1. 当前可以实现什么
 
@@ -111,42 +111,42 @@ ALCHEMY_RPC_URL=https://eth-mainnet.g.alchemy.com/v2/your_alchemy_key
 
 `run` 不带问题时，执行的是“最近一小时成交量与大额 Swap”演示，**不会默认做预测**。
 
-### 2.5 Compile, deploy and run tests
+### 2.5 编译、部署与测试
 
-This section addresses the final-project testing-instruction requirement. Run all commands from the repository root after installing the dependencies in Section 2.1. The supported setup is a local macOS/Linux Python 3.13 environment with write access to the checkout for generated reports and caches.
+本节对应期末项目对编译、部署和测试说明的要求。请先按第 2.1 节安装依赖，再在仓库根目录执行以下命令。支持的运行环境为 macOS/Linux 和 Python 3.13；项目目录需具备写入权限，以保存生成的报告和缓存。
 
-#### Compile / build
+#### 编译与构建
 
-The application is interpreted Python: there is no separate application compilation or Solidity compilation step. Installing `requirements-live.txt` prepares the runtime and the numerical-model dependencies. The pinned Harness SDK supplies its runtime; building the `deepseek-harness/` source submodule is not required to run this application. An optional Python syntax-compilation check is:
+本项目使用解释执行的 Python，无需单独编译应用，也没有 Solidity 合约编译步骤。安装 `requirements-live.txt` 即可准备运行环境和数值模型依赖。固定版本的 Harness SDK 提供所需运行时，因此运行本项目不需要构建 `deepseek-harness/` 源码子模块。可选的 Python 语法编译检查命令如下：
 
 ```bash
 .venv/bin/python -m compileall -q onchain_agent
 ```
 
-Success returns exit code `0` without output. This checks Python syntax, not model accuracy or API connectivity.
+检查成功时不输出内容，退出码为 `0`。该命令只检查 Python 语法，不验证模型准确率或 API 连通性。
 
-#### Deploy / run locally
+#### 本地部署与运行
 
-Deployment means installing and running this CLI on the target machine. There is no custom smart contract to deploy, web server to expose, or persistent service installed by these commands. First verify a fully offline data query; it needs neither LLM nor RPC credentials:
+本项目的部署方式是在目标机器上安装依赖并运行命令行程序。以下步骤不涉及自定义智能合约部署、网页服务开放或常驻服务安装。首先执行一次完全离线的数据查询，无需配置 LLM 或 RPC 凭据：
 
 ```bash
 .venv/bin/python -m onchain_agent query get_daily_metrics '{"day":"2026-10-08"}'
 ```
 
-Expected output is JSON with `status: "ok"`, `usdc_volume: "77325273.742395"` and `swap_count: 8938` in the returned metrics. These are Swap events, not user counts.
+预期返回 JSON，其中状态为 `status: "ok"`，指标包含 `usdc_volume: "77325273.742395"` 和 `swap_count: 8938`。这里的次数指 Swap 事件数，不是用户数。
 
-To enable natural-language reports, create `.env` from `.env.example` **only if `.env` does not already exist**, then set the LLM configuration described in Section 2.2. For live queries, also set `ALCHEMY_RPC_URL`. Existing settings must be preserved:
+如需生成自然语言报告，请**仅在 `.env` 尚不存在时**从 `.env.example` 创建配置文件，再按第 2.2 节填写 LLM 配置。实时查询还需设置 `ALCHEMY_RPC_URL`。已有配置应保留：
 
 ```bash
 test -f .env || cp .env.example .env
-# Edit .env with your own configuration before continuing.
+# 继续执行前，请编辑 .env，填写自己的配置。
 .venv/bin/python -m onchain_agent doctor
 .venv/bin/python -m onchain_agent run '只使用本地raw：2026-10-08的USDC成交额和Swap次数是多少？'
 ```
 
-`doctor` checks local configuration without network calls. `run` calls the configured LLM and writes its report and evidence to a timestamped directory under `reports/`. The historical question above does not require RPC. A failed configuration check must be resolved before the networked run.
+`doctor` 检查本地配置，不发送网络请求。`run` 调用所配置的 LLM，并将报告和证据写入 `reports/` 下带时间戳的目录。上面的历史问题无需 RPC。若配置检查失败，请先解决问题，再执行联网运行。
 
-Live forecasting additionally needs a frozen numerical model. Model artifacts are Git-ignored and are not included in a fresh clone. With the canonical historical data available, prepare and use the model as follows:
+实时预测还需要冻结的数值模型。模型产物被 Git 忽略，新克隆的仓库不会包含这些文件。规范历史数据就绪后，按以下步骤准备并使用模型：
 
 ```bash
 .venv/bin/python -m onchain_agent train-forecast
@@ -154,26 +154,26 @@ Live forecasting additionally needs a frozen numerical model. Model artifacts ar
 .venv/bin/python -m onchain_agent forecast-status
 ```
 
-Training is offline; `forecast-live` calls RPC and saves a rolling forecast only when its input checks pass. `forecast-status` reads saved records without RPC. A successful forecast returns exit code `0`; unavailable input returns `1`. The separate hourly mode can return `2` when outside its publication window. The optional `watch-forecasts --duration-minutes 75` command is a bounded foreground hourly monitor that can be stopped with Ctrl-C, not a permanently deployed daemon.
+训练过程离线运行；`forecast-live` 调用 RPC，仅在输入检查通过后保存滚动预测。`forecast-status` 读取已保存记录，不调用 RPC。预测成功的退出码为 `0`，输入不可用时为 `1`；单独的整点模式在发布窗口之外可能返回 `2`。可选命令 `watch-forecasts --duration-minutes 75` 提供有时长上限的前台整点监测，可用 Ctrl-C 停止，不会安装永久后台服务。
 
-#### Run tests and inspect the results
+#### 执行测试与检查结果
 
-The following checks run without LLM or RPC calls. Install the full dependencies and retain the canonical `data/raw/` files before running them:
+以下检查不调用 LLM 或 RPC。执行前请安装完整依赖，并保留 `data/raw/` 中的规范数据文件：
 
 ```bash
-# Automated engineering and boundary tests, including simulated RPC.
+# 自动化工程与边界测试，包含模拟 RPC。
 .venv/bin/python -m unittest discover -s tests
 
-# Deterministic reference cases; not an LLM-answer benchmark.
+# 确定性工具参考题，不是 LLM 问答评测。
 .venv/bin/python -m onchain_agent evaluate
 
-# Local raw/status consistency across all 81 canonical UTC days.
+# 检查全部 81 个规范 UTC 日的 raw/status 本地一致性。
 .venv/bin/python -m onchain_agent quality --start 2026-09-01 --end 2026-11-21
 ```
 
-Expected success: `unittest` reports `OK`; `evaluate` returns JSON with `passed: true` for the overall result and all 11 cases; `quality` returns `status: "ok"`. Each command exits with code `0` on success and a nonzero code on failure. Rechecked on 2026-12-07: all 153 tests and 11 cases passed, the 81-day quality check returned `ok`, and the compilation and offline example above succeeded. Existing SQLite resource-close warnings appeared during the passing tests. Check stderr and the failing case on an error; do not interpret missing data as zero activity. Section 10 lists common failures. Local consistency, passing software tests and predictive accuracy remain separate claims.
+成功时，`unittest` 显示 `OK`；`evaluate` 返回的 JSON 中，总体结果及全部 11 道题的 `passed` 均为 `true`；`quality` 返回 `status: "ok"`。各命令成功时退出码为 `0`，失败时为非零值。2026-12-07 重新检查：153 项测试和 11 道工具题全部通过，81 天质量检查返回 `ok`，上述编译检查和离线查询示例也成功执行。测试过程中出现了既有的 SQLite 资源关闭警告。若检查失败，请查看标准错误输出及具体失败项，不要把缺失数据解释为零活动。常见问题见第 10 节。本地一致性、软件测试通过和预测准确率是不同的验证结论。
 
-To evaluate the frozen model itself, explicitly run `.venv/bin/python -m onchain_agent evaluate-forecast` after training. This opens the reserved historical evaluation period; it is not needed for the offline engineering checks above and must not be followed by tuning on the same holdout while still calling it unseen data. Full experiment reproduction instructions are in [docs/experiments_123/REPRODUCE.md](docs/experiments_123/REPRODUCE.md).
+如需评估冻结模型本身，请在训练后显式执行 `.venv/bin/python -m onchain_agent evaluate-forecast`。该命令会打开保留的历史评估时段，并非上述离线工程检查的必需步骤。查看结果后，不应在同一保留集上调参，再继续称其为未见测试数据。完整实验复现步骤见[实验复现说明](docs/experiments_123/REPRODUCE.md)。
 
 ## 3. 常用命令与测试问题
 
@@ -316,22 +316,22 @@ To evaluate the frozen model itself, explicitly run `.venv/bin/python -m onchain
 
 ```mermaid
 flowchart TD
-    Q[Research question] --> A[DeepSeek Harness + LLM]
-    S[Research skill] --> A
-    M[Research memory] -. Context only .-> A
-    A --> T[MCP research tools]
-    R[Local raw events] --> D[Validation and decoding]
-    RPC[Ethereum RPC] --> C[Bounded collection and cache]
+    Q[研究问题] --> A[DeepSeek Harness + LLM]
+    S[研究技能] --> A
+    M[研究记忆] -. 仅作上下文 .-> A
+    A --> T[MCP 研究工具]
+    R[本地原始事件] --> D[校验与解码]
+    RPC[Ethereum RPC] --> C[有界采集与缓存]
     C --> D
     D --> T
-    F[Frozen numerical models] --> T
-    T --> E[Metrics, predictions and evidence]
+    F[冻结数值模型] --> T
+    T --> E[指标、预测与证据]
     E --> A
-    A --> DR[Draft report and evidence gaps]
-    DR --> V[Structured numerical validation]
-    V --> REVIEW[Bounded local follow-up]
+    A --> DR[报告初稿与证据缺口]
+    DR --> V[结构化数值核验]
+    V --> REVIEW[有限本地补查]
     REVIEW --> T
-    V --> OUT[Final report and artifacts]
+    V --> OUT[最终报告与产物]
     OUT --> M
 ```
 
