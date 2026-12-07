@@ -39,15 +39,15 @@ The contribution is domain-specific integration and empirical evaluation: raw-de
 
 The prototype does not execute trades, fine-tune an LLM, identify investor types, or generalize automatically to other pools. A planned testnet hash-recording demonstration remains unimplemented. Its strongest completed result is an inspectable research workflow with documented failure modes, rather than demonstrated trading profitability.
 
-This report is an individual submission describing a shared team project. The attribution fields below are intentionally blank so that each student can record the work actually performed. Technical results elsewhere describe team artifacts and do not assign personal credit.
+This report is an individual submission describing a shared team project. CHEN Yixuan was responsible for building the complete agent, implementing all project-specific code, conducting the experiments addressing the interim feedback, writing the final technical report, and delivering the final presentation. The other two members contributed historical Ethereum data collection and presentation materials, as detailed below. Slide preparation and oral presentation are listed separately to distinguish these responsibilities. Existing third-party frameworks and libraries are not claimed as original project code.
 
 ### 1.4 Team contribution record
 
 | Member name / student ID | Specific work performed | Deliverables / evidence | Workload share |
 | --- | --- | --- | --- |
-| CHEN Yixuan<br />21318371 |  | ________________<br>________________<br>________________ | ________ |
-| JIN Shengbo | ________________<br>________________<br>________________ | ________________<br>________________<br>________________ | ________ |
-| LIN Yue | ________________<br>________________<br>________________ | ________________<br>________________<br>________________ | ________ |
+| CHEN Yixuan<br />21318371 | Built the complete research agent and implemented all project-specific code; conducted the experiments addressing the interim feedback; wrote the final technical report; delivered the final oral presentation. | Agent implementation, integration and tests (`onchain_agent/`, `.dsh/`, `tests/` and project scripts); interim-feedback experiment methods and results (`docs/experiments_123/`); final technical report; final oral presentation. | ________ |
+| JIN Shengbo | Collected the November 2026 Ethereum data used in the project; prepared the interim presentation slides. | November 2026 Ethereum data files and collection records; interim presentation slide deck. | ________ |
+| LIN Yue | Collected the October 2026 Ethereum data used in the project; prepared the final presentation slides; delivered the interim oral presentation. | October 2026 Ethereum data files and collection records; final presentation slide deck; interim oral presentation. | ________ |
 
 ## II. Business & Market Analysis
 
@@ -343,4 +343,4 @@ External sources were accessed on 7 December 2026. Project results refer to reta
 
 ### Submission information to complete
 
-Author name, student ID, project/group number, instructor and submission date are blank on the cover. Complete the team attribution table and personal-contribution fields with actual responsibilities and evidence before individual submission. No workload or personal achievement has been inferred from the shared codebase.
+Complete any remaining blank identification fields before submission. The contribution descriptions record the reported division of work. Workload percentages remain blank because no agreed numerical allocation has been provided.

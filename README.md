@@ -10,7 +10,7 @@
 
 系统采用 **DeepSeek Harness + LLM API + MCP 工具 + 研究 Skill + SQLite Memory**。默认请求模型为 `gpt-6.1-sol`；LLM 负责理解、调用和解释，指标与预测由程序计算。项目没有微调 LLM，也没有自动下单。
 
-**Final project submission:** [Technical report (Markdown)](docs/final_report/Final_Project_Report.md) · [Compile, deploy and run tests](#25-compile-deploy-and-run-tests). The report leaves student details and individual contributions blank for completion before submission.
+**Final project submission:** [Technical report (Markdown)](docs/final_report/Final_Project_Report.md) · [Compile, deploy and run tests](#25-compile-deploy-and-run-tests). The report records the team's stated contributions; any remaining identification fields and agreed workload percentages should be completed before submission.
 
 ## 1. 当前可以实现什么
 
